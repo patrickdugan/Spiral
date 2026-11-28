@@ -9,4 +9,4 @@ Catalog and machine-readable index of local Codex sessions (`~/.codex/sessions` 
 - `scripts/build_codex_index.py` — Reproducible indexer.
 - `scripts/upload_codex_hf.py` — Scrubs, gzips, and uploads transcripts to the private HF dataset.
 
-Currently indexed: **237** sessions (7,027 user turns, 10,847 assistant turns).
+Currently indexed: **237** sessions (7,038 user turns, 10,856 assistant turns).

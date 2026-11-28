@@ -3,8 +3,8 @@
   "dataset_url": "https://huggingface.co/datasets/AlephFunk/spiral-codex-chats",
   "private": true,
   "session_count": 235,
-  "raw_bytes": 12461939422,
-  "compressed_bytes": 5395116267,
+  "raw_bytes": 12465528579,
+  "compressed_bytes": 5395349456,
   "index_uri": "https://huggingface.co/datasets/AlephFunk/spiral-codex-chats/resolve/main/index.jsonl",
   "sessions": [
     {
@@ -13,8 +13,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a21ab9-770e-7bd3-b92d-8da3b539dfe4",
@@ -49,8 +49,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a15da6-7ddb-7150-9832-fe48f6ea5968",
@@ -58,8 +58,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a2065b-4f48-79f1-ad5c-69418b008d5c",
@@ -985,8 +985,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a2031f-c916-7593-be44-7df755f1b039",
@@ -1102,8 +1102,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a20228-0898-7961-b5d0-473008252d4a",
@@ -1183,8 +1183,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a1ff3a-1d33-7513-90d9-629ae85ae7d8",
@@ -1336,8 +1336,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a1ff39-8f22-7171-9417-b4a5ebc23cf0",
@@ -1489,8 +1489,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a1dfa0-6f59-7a90-abc2-ed755e0580e9",
@@ -1597,8 +1597,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a1865f-d3ab-7132-9765-30c1cc330ae3",
@@ -2074,8 +2074,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a15da6-7ddb-7150-9832-fe48f6ea5968",
@@ -2083,8 +2083,8 @@
       "title": "Adict Percolation Interp run status",
       "project": "adict-percolation-interp-status",
       "hf_path": "sessions/2026-11/01a15da6-7ddb-7150-9832-fe48f6ea5968.jsonl.gz",
-      "raw_bytes": 24187061,
-      "gz_bytes": 7345325
+      "raw_bytes": 24513348,
+      "gz_bytes": 7366524
     },
     {
       "session_id": "01a1865f-d3ab-7132-9765-30c1cc330ae3",
