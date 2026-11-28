@@ -2,64 +2,46 @@
   "dataset_repo": "AlephFunk/spiral-claude-chats",
   "dataset_url": "https://huggingface.co/datasets/AlephFunk/spiral-claude-chats",
   "private": true,
-  "session_count": 267,
-  "raw_bytes": 2178407949,
-  "compressed_bytes": 719466716,
+  "session_count": 290,
+  "raw_bytes": 2337523251,
+  "compressed_bytes": 760911391,
   "index_uri": "https://huggingface.co/datasets/AlephFunk/spiral-claude-chats/resolve/main/index.jsonl",
   "sessions": [
     {
-      "session_id": "ec464567-46c0-464d-b886-30f69a477b2e",
+      "session_id": "ee287515-f90f-4698-888d-a0998a8da693",
       "month": "2026-11",
-      "title": "Lightninger agent/algo API + RPC, IronClaw integration",
+      "title": "Mixture-of-Loops Architecture Discovery",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/ee287515-f90f-4698-888d-a0998a8da693.jsonl.gz",
+      "raw_bytes": 9690441,
+      "gz_bytes": 2017914
+    },
+    {
+      "session_id": "8d971c12-5d05-481a-8025-de0d258f7f64",
+      "month": "2026-11",
+      "title": "Security review: TL Rust",
       "project": "Spiral",
-      "hf_path": "sessions/2026-11/ec464567-46c0-464d-b886-30f69a477b2e.jsonl.gz",
-      "raw_bytes": 2216181,
-      "gz_bytes": 534397
+      "hf_path": "sessions/2026-11/8d971c12-5d05-481a-8025-de0d258f7f64.jsonl.gz",
+      "raw_bytes": 5701853,
+      "gz_bytes": 1299396
     },
     {
-      "session_id": "2b87abc0-2672-4120-bc50-6adea00b5d17",
+      "session_id": "919a7561-78ed-41aa-8e61-e89bc150e55b",
       "month": "2026-11",
-      "title": "Bitcoin DeFi Bench evaluation suite",
+      "title": "Native Baby Goblin Floodgates RTX 5080",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/919a7561-78ed-41aa-8e61-e89bc150e55b.jsonl.gz",
+      "raw_bytes": 7480830,
+      "gz_bytes": 1880633
+    },
+    {
+      "session_id": "4e6b89a7-dd15-47a9-bef4-dcc552299e3e",
+      "month": "2026-11",
+      "title": "UTXORef security review",
       "project": "Spiral",
-      "hf_path": "sessions/2026-11/2b87abc0-2672-4120-bc50-6adea00b5d17.jsonl.gz",
-      "raw_bytes": 42819070,
-      "gz_bytes": 11971527
-    },
-    {
-      "session_id": "2ae30031-2822-4645-ac63-cadd6dce416b",
-      "month": "2026-11",
-      "title": "Taiwan AI conference strategy",
-      "project": "Adict",
-      "hf_path": "sessions/2026-11/2ae30031-2822-4645-ac63-cadd6dce416b.jsonl.gz",
-      "raw_bytes": 724400,
-      "gz_bytes": 195365
-    },
-    {
-      "session_id": "f7fb12a1-55b3-48a4-878d-6c726f7bc15d",
-      "month": "2026-11",
-      "title": "Storyworld-driven continual learning pipeline",
-      "project": "BitAgent",
-      "hf_path": "sessions/2026-11/f7fb12a1-55b3-48a4-878d-6c726f7bc15d.jsonl.gz",
-      "raw_bytes": 12032117,
-      "gz_bytes": 3176689
-    },
-    {
-      "session_id": "6fd6b1e7-c249-4ce0-a067-d1a90c60b08e",
-      "month": "2026-11",
-      "title": "Lightninger Nova circuits: V3 clearing + in-circuit TapSighash",
-      "project": "Spiral",
-      "hf_path": "sessions/2026-11/6fd6b1e7-c249-4ce0-a067-d1a90c60b08e.jsonl.gz",
-      "raw_bytes": 3433851,
-      "gz_bytes": 912643
-    },
-    {
-      "session_id": "954aaa4c-0c98-4c5a-9bc6-62472d1b1795",
-      "month": "2026-11",
-      "title": "Adaptive mechanistic memory curriculum hill-climbing",
-      "project": "Adict",
-      "hf_path": "sessions/2026-11/954aaa4c-0c98-4c5a-9bc6-62472d1b1795.jsonl.gz",
-      "raw_bytes": 4839388,
-      "gz_bytes": 1105159
+      "hf_path": "sessions/2026-11/4e6b89a7-dd15-47a9-bef4-dcc552299e3e.jsonl.gz",
+      "raw_bytes": 4477146,
+      "gz_bytes": 1083655
     },
     {
       "session_id": "7a0c4eaf-4d33-467b-b935-d7a114e32758",
@@ -67,17 +49,107 @@
       "title": "SatsHedgeZero HFT-06 Oracle infrastructure",
       "project": "Spiral",
       "hf_path": "sessions/2026-11/7a0c4eaf-4d33-467b-b935-d7a114e32758.jsonl.gz",
-      "raw_bytes": 35850158,
-      "gz_bytes": 11320005
+      "raw_bytes": 41982748,
+      "gz_bytes": 12877061
     },
     {
-      "session_id": "1b198a72-b7a2-46f2-b479-6da3a20416fb",
+      "session_id": "79120fda-64d6-4cef-b6f1-14b897c9a03e",
       "month": "2026-11",
-      "title": "SHZ venue multilateral clearing: audit + implement",
+      "title": "BitVM Arena red team for SatsHedgeZero",
       "project": "Spiral",
-      "hf_path": "sessions/2026-11/1b198a72-b7a2-46f2-b479-6da3a20416fb.jsonl.gz",
-      "raw_bytes": 5604253,
-      "gz_bytes": 1385937
+      "hf_path": "sessions/2026-11/79120fda-64d6-4cef-b6f1-14b897c9a03e.jsonl.gz",
+      "raw_bytes": 3677918,
+      "gz_bytes": 846282
+    },
+    {
+      "session_id": "ca92ef03-b145-47c3-a8c0-24a5aca07678",
+      "month": "2026-11",
+      "title": "TL Wallet Rust security review",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/ca92ef03-b145-47c3-a8c0-24a5aca07678.jsonl.gz",
+      "raw_bytes": 4399306,
+      "gz_bytes": 1060846
+    },
+    {
+      "session_id": "78208943-fb4f-44e7-b281-22569ec16972",
+      "month": "2026-11",
+      "title": "Obligation Ledger Reasoner CPU experiment",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/78208943-fb4f-44e7-b281-22569ec16972.jsonl.gz",
+      "raw_bytes": 9348856,
+      "gz_bytes": 2166843
+    },
+    {
+      "session_id": "c2862820-04d5-4188-8a80-6502aa854e5b",
+      "month": "2026-11",
+      "title": "LDT Research Persona Engineering",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/c2862820-04d5-4188-8a80-6502aa854e5b.jsonl.gz",
+      "raw_bytes": 5904692,
+      "gz_bytes": 1440370
+    },
+    {
+      "session_id": "fc2bac21-8cfe-4b5b-91e6-256edeb52280",
+      "month": "2026-11",
+      "title": "Decision-Directed Compactification and LDT Execution",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/fc2bac21-8cfe-4b5b-91e6-256edeb52280.jsonl.gz",
+      "raw_bytes": 7279855,
+      "gz_bytes": 1706011
+    },
+    {
+      "session_id": "b65620c5-255c-4b75-86f5-6d2794999bd4",
+      "month": "2026-11",
+      "title": "TRM-infused skill gym engineering",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/b65620c5-255c-4b75-86f5-6d2794999bd4.jsonl.gz",
+      "raw_bytes": 6553391,
+      "gz_bytes": 1428688
+    },
+    {
+      "session_id": "792de405-c0c7-4a47-864a-414a7dc60db1",
+      "month": "2026-11",
+      "title": "Adaptive mechanistic memory curriculum hill-climbing",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/792de405-c0c7-4a47-864a-414a7dc60db1.jsonl.gz",
+      "raw_bytes": 4052697,
+      "gz_bytes": 925012
+    },
+    {
+      "session_id": "522eb55d-950a-4e1b-9efd-06eef85d340a",
+      "month": "2026-11",
+      "title": "Native TRM curriculum hill-climbing pilot",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/522eb55d-950a-4e1b-9efd-06eef85d340a.jsonl.gz",
+      "raw_bytes": 3368351,
+      "gz_bytes": 726819
+    },
+    {
+      "session_id": "e9182426-e131-4b6c-a23c-1d8f8eceb140",
+      "month": "2026-11",
+      "title": "Recursive self-improvement gym with Tinker",
+      "project": "LoopedTransformers",
+      "hf_path": "sessions/2026-11/e9182426-e131-4b6c-a23c-1d8f8eceb140.jsonl.gz",
+      "raw_bytes": 10012349,
+      "gz_bytes": 2037978
+    },
+    {
+      "session_id": "dcd7b68a-dbe7-4d63-9a36-c4dfe7880967",
+      "month": "2026-11",
+      "title": "Fix swap PSBT signing in tl-desktop (D1)",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/dcd7b68a-dbe7-4d63-9a36-c4dfe7880967.jsonl.gz",
+      "raw_bytes": 3259993,
+      "gz_bytes": 832732
+    },
+    {
+      "session_id": "61597f23-69ae-4ce1-9e71-7803b68f1526",
+      "month": "2026-11",
+      "title": "YaRN-MCP GDK app",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/61597f23-69ae-4ce1-9e71-7803b68f1526.jsonl.gz",
+      "raw_bytes": 2767923,
+      "gz_bytes": 599114
     },
     {
       "session_id": "7bcff840-f2cd-4185-88d7-7b404db69328",
@@ -85,8 +157,224 @@
       "title": "Bonsai 2 27B adapter training on BitcoinDefiBench",
       "project": "BitAgent",
       "hf_path": "sessions/2026-11/7bcff840-f2cd-4185-88d7-7b404db69328.jsonl.gz",
-      "raw_bytes": 13893768,
-      "gz_bytes": 3175607
+      "raw_bytes": 15944333,
+      "gz_bytes": 3598435
+    },
+    {
+      "session_id": "1a1d5d60-4679-4971-b2b3-3687bedcf235",
+      "month": "2026-11",
+      "title": "HAD-QFT-QPU01 IBM Quantum execution",
+      "project": "tensor-lab",
+      "hf_path": "sessions/2026-11/1a1d5d60-4679-4971-b2b3-3687bedcf235.jsonl.gz",
+      "raw_bytes": 13318486,
+      "gz_bytes": 6168662
+    },
+    {
+      "session_id": "abaabd18-f430-4372-a559-9e928de4f9c3",
+      "month": "2026-11",
+      "title": "Silico data to Hugging Face dataset",
+      "project": "claude-desktop-scratch",
+      "hf_path": "sessions/2026-11/abaabd18-f430-4372-a559-9e928de4f9c3.jsonl.gz",
+      "raw_bytes": 1667501,
+      "gz_bytes": 377292
+    },
+    {
+      "session_id": "fc4e7bf9-7d70-4d70-ae8d-e9ec9605b2a2",
+      "month": "2026-11",
+      "title": "Storyworld GDK app",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/fc4e7bf9-7d70-4d70-ae8d-e9ec9605b2a2.jsonl.gz",
+      "raw_bytes": 4071853,
+      "gz_bytes": 879698
+    },
+    {
+      "session_id": "7ac9b9c3-e821-4c3c-b925-aa5a369b0bd0",
+      "month": "2026-11",
+      "title": "DataGoblin app for GDK",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/7ac9b9c3-e821-4c3c-b925-aa5a369b0bd0.jsonl.gz",
+      "raw_bytes": 10214684,
+      "gz_bytes": 2416170
+    },
+    {
+      "session_id": "6e49277b-b503-41f2-b489-29baf250a7f3",
+      "month": "2026-11",
+      "title": "Train the Data Goblin driver adapter (self_adapter lane)",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/6e49277b-b503-41f2-b489-29baf250a7f3.jsonl.gz",
+      "raw_bytes": 4355004,
+      "gz_bytes": 1121831
+    },
+    {
+      "session_id": "765e5866-6f2b-401d-af8c-699e19fa0052",
+      "month": "2026-11",
+      "title": "Claude.exe process identification",
+      "project": "claude-desktop-scratch",
+      "hf_path": "sessions/2026-11/765e5866-6f2b-401d-af8c-699e19fa0052.jsonl.gz",
+      "raw_bytes": 1238489,
+      "gz_bytes": 318846
+    },
+    {
+      "session_id": "5ab9778c-19c4-4ab2-882b-2540555483c9",
+      "month": "2026-11",
+      "title": "ZKL-25–30 proof-carrying circuit optimization campaign",
+      "project": "D--shz-SatsHedgeZero",
+      "hf_path": "sessions/2026-11/5ab9778c-19c4-4ab2-882b-2540555483c9.jsonl.gz",
+      "raw_bytes": 4314789,
+      "gz_bytes": 1028875
+    },
+    {
+      "session_id": "7bec7faa-c65d-4b45-8cd5-c38c21ab954c",
+      "month": "2026-11",
+      "title": "Lightninger MVP: real deposits, co-signed settlement, withdraw",
+      "project": "D--shz-SatsHedgeZero",
+      "hf_path": "sessions/2026-11/7bec7faa-c65d-4b45-8cd5-c38c21ab954c.jsonl.gz",
+      "raw_bytes": 6892306,
+      "gz_bytes": 1517137
+    },
+    {
+      "session_id": "9ea96a3b-e1c7-40cf-9a97-32fd33721583",
+      "month": "2026-11",
+      "title": "Cashu Proof Grove backend deployment",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/9ea96a3b-e1c7-40cf-9a97-32fd33721583.jsonl.gz",
+      "raw_bytes": 4849213,
+      "gz_bytes": 1076266
+    },
+    {
+      "session_id": "6cebfaaa-1917-49b4-804f-5302d3373d41",
+      "month": "2026-11",
+      "title": "Lightninger MVP: per-maturity settlement daemon + proofs",
+      "project": "D--shz-SatsHedgeZero",
+      "hf_path": "sessions/2026-11/6cebfaaa-1917-49b4-804f-5302d3373d41.jsonl.gz",
+      "raw_bytes": 5346052,
+      "gz_bytes": 1253885
+    },
+    {
+      "session_id": "463c1b7d-b4a1-4330-b241-64a385cde3af",
+      "month": "2026-11",
+      "title": "Batched DLC settlement into a BitVM3 batcher (testnet4)",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/463c1b7d-b4a1-4330-b241-64a385cde3af.jsonl.gz",
+      "raw_bytes": 6189614,
+      "gz_bytes": 1465239
+    },
+    {
+      "session_id": "2ae30031-2822-4645-ac63-cadd6dce416b",
+      "month": "2026-11",
+      "title": "Taiwan AI conference strategy",
+      "project": "Adict",
+      "hf_path": "sessions/2026-11/2ae30031-2822-4645-ac63-cadd6dce416b.jsonl.gz",
+      "raw_bytes": 7436095,
+      "gz_bytes": 2982212
+    },
+    {
+      "session_id": "ef79970f-fd39-4de9-92d2-cd1f66726531",
+      "month": "2026-11",
+      "title": "Port to 5080",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/ef79970f-fd39-4de9-92d2-cd1f66726531.jsonl.gz",
+      "raw_bytes": 8235870,
+      "gz_bytes": 2173598
+    },
+    {
+      "session_id": "cb64ed78-68f7-4092-8d8f-e5cd00f70fc1",
+      "month": "2026-11",
+      "title": "PGC-QPU04 campaign execution",
+      "project": "tensor-lab",
+      "hf_path": "sessions/2026-11/cb64ed78-68f7-4092-8d8f-e5cd00f70fc1.jsonl.gz",
+      "raw_bytes": 2590079,
+      "gz_bytes": 528465
+    },
+    {
+      "session_id": "f7fb12a1-55b3-48a4-878d-6c726f7bc15d",
+      "month": "2026-11",
+      "title": "Storyworld-driven continual learning pipeline",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/f7fb12a1-55b3-48a4-878d-6c726f7bc15d.jsonl.gz",
+      "raw_bytes": 13035804,
+      "gz_bytes": 3377561
+    },
+    {
+      "session_id": "6fd6b1e7-c249-4ce0-a067-d1a90c60b08e",
+      "month": "2026-11",
+      "title": "Lightninger Nova circuits: V3 clearing + in-circuit TapSighash",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/6fd6b1e7-c249-4ce0-a067-d1a90c60b08e.jsonl.gz",
+      "raw_bytes": 7116287,
+      "gz_bytes": 1682836
+    },
+    {
+      "session_id": "1e77c323-9eaa-414a-aa1f-7232d7721b45",
+      "month": "2026-11",
+      "title": "Lightninger testnet4 demo: real DLC deposit + co-signed CETs",
+      "project": "D--shz-SatsHedgeZero",
+      "hf_path": "sessions/2026-11/1e77c323-9eaa-414a-aa1f-7232d7721b45.jsonl.gz",
+      "raw_bytes": 2556370,
+      "gz_bytes": 621436
+    },
+    {
+      "session_id": "8cfb4dbf-2a11-480f-8823-5736d5752028",
+      "month": "2026-11",
+      "title": "BitAgentApp",
+      "project": "BitAgent",
+      "hf_path": "sessions/2026-11/8cfb4dbf-2a11-480f-8823-5736d5752028.jsonl.gz",
+      "raw_bytes": 6092681,
+      "gz_bytes": 2175950
+    },
+    {
+      "session_id": "194f87de-bac0-4680-8604-fdc3a981816f",
+      "month": "2026-11",
+      "title": "Quantum operational identifiability research",
+      "project": "tensor-lab",
+      "hf_path": "sessions/2026-11/194f87de-bac0-4680-8604-fdc3a981816f.jsonl.gz",
+      "raw_bytes": 3092533,
+      "gz_bytes": 680901
+    },
+    {
+      "session_id": "ec464567-46c0-464d-b886-30f69a477b2e",
+      "month": "2026-11",
+      "title": "Lightninger agent/algo API + RPC, IronClaw integration",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/ec464567-46c0-464d-b886-30f69a477b2e.jsonl.gz",
+      "raw_bytes": 6822959,
+      "gz_bytes": 1478281
+    },
+    {
+      "session_id": "f9fafcd9-9f2a-4ae6-8d32-1dc4949e2262",
+      "month": "2026-11",
+      "title": "OpenSilico",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/f9fafcd9-9f2a-4ae6-8d32-1dc4949e2262.jsonl.gz",
+      "raw_bytes": 63843343,
+      "gz_bytes": 23364190
+    },
+    {
+      "session_id": "2b87abc0-2672-4120-bc50-6adea00b5d17",
+      "month": "2026-11",
+      "title": "Bitcoin DeFi Bench evaluation suite",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/2b87abc0-2672-4120-bc50-6adea00b5d17.jsonl.gz",
+      "raw_bytes": 44410843,
+      "gz_bytes": 12294367
+    },
+    {
+      "session_id": "954aaa4c-0c98-4c5a-9bc6-62472d1b1795",
+      "month": "2026-11",
+      "title": "Adaptive mechanistic memory curriculum hill-climbing",
+      "project": "Adict",
+      "hf_path": "sessions/2026-11/954aaa4c-0c98-4c5a-9bc6-62472d1b1795.jsonl.gz",
+      "raw_bytes": 4841049,
+      "gz_bytes": 1105504
+    },
+    {
+      "session_id": "1b198a72-b7a2-46f2-b479-6da3a20416fb",
+      "month": "2026-11",
+      "title": "SHZ venue multilateral clearing: audit + implement",
+      "project": "Spiral",
+      "hf_path": "sessions/2026-11/1b198a72-b7a2-46f2-b479-6da3a20416fb.jsonl.gz",
+      "raw_bytes": 5605005,
+      "gz_bytes": 1386180
     },
     {
       "session_id": "a3d1e5d2-bba6-4060-a023-85c793dbcf25",
@@ -114,60 +402,6 @@
       "hf_path": "sessions/2026-11/fa94fe93-ad19-48f7-a91c-08d1136a3575.jsonl.gz",
       "raw_bytes": 2767709,
       "gz_bytes": 867866
-    },
-    {
-      "session_id": "522eb55d-950a-4e1b-9efd-06eef85d340a",
-      "month": "2026-11",
-      "title": "Native TRM curriculum hill-climbing pilot",
-      "project": "LoopedTransformers",
-      "hf_path": "sessions/2026-11/522eb55d-950a-4e1b-9efd-06eef85d340a.jsonl.gz",
-      "raw_bytes": 3274973,
-      "gz_bytes": 701490
-    },
-    {
-      "session_id": "8d971c12-5d05-481a-8025-de0d258f7f64",
-      "month": "2026-11",
-      "title": "Security review: TL Rust",
-      "project": "Spiral",
-      "hf_path": "sessions/2026-11/8d971c12-5d05-481a-8025-de0d258f7f64.jsonl.gz",
-      "raw_bytes": 3971766,
-      "gz_bytes": 906471
-    },
-    {
-      "session_id": "792de405-c0c7-4a47-864a-414a7dc60db1",
-      "month": "2026-11",
-      "title": "Adaptive mechanistic memory curriculum hill-climbing",
-      "project": "LoopedTransformers",
-      "hf_path": "sessions/2026-11/792de405-c0c7-4a47-864a-414a7dc60db1.jsonl.gz",
-      "raw_bytes": 3946940,
-      "gz_bytes": 895822
-    },
-    {
-      "session_id": "ca92ef03-b145-47c3-a8c0-24a5aca07678",
-      "month": "2026-11",
-      "title": "TL Wallet Rust security review",
-      "project": "Spiral",
-      "hf_path": "sessions/2026-11/ca92ef03-b145-47c3-a8c0-24a5aca07678.jsonl.gz",
-      "raw_bytes": 3575851,
-      "gz_bytes": 850648
-    },
-    {
-      "session_id": "78208943-fb4f-44e7-b281-22569ec16972",
-      "month": "2026-11",
-      "title": "Obligation Ledger Reasoner CPU experiment",
-      "project": "LoopedTransformers",
-      "hf_path": "sessions/2026-11/78208943-fb4f-44e7-b281-22569ec16972.jsonl.gz",
-      "raw_bytes": 8929620,
-      "gz_bytes": 2067388
-    },
-    {
-      "session_id": "fc2bac21-8cfe-4b5b-91e6-256edeb52280",
-      "month": "2026-11",
-      "title": "Decision-Directed Compactification and LDT Execution",
-      "project": "LoopedTransformers",
-      "hf_path": "sessions/2026-11/fc2bac21-8cfe-4b5b-91e6-256edeb52280.jsonl.gz",
-      "raw_bytes": 7182734,
-      "gz_bytes": 1672816
     },
     {
       "session_id": "65d571a9-5d9d-431d-aa26-ac72b5d6f059",
@@ -204,15 +438,6 @@
       "hf_path": "sessions/2026-11/0cc64e2d-35f4-4825-ac27-d9a8b7fb46a3.jsonl.gz",
       "raw_bytes": 5087394,
       "gz_bytes": 1355222
-    },
-    {
-      "session_id": "194f87de-bac0-4680-8604-fdc3a981816f",
-      "month": "2026-11",
-      "title": "Quantum operational identifiability research",
-      "project": "tensor-lab",
-      "hf_path": "sessions/2026-11/194f87de-bac0-4680-8604-fdc3a981816f.jsonl.gz",
-      "raw_bytes": 2582295,
-      "gz_bytes": 577856
     },
     {
       "session_id": "cb287573-6d9b-47b0-a582-7eeaa490346a",
@@ -310,8 +535,8 @@
       "title": "LBF-20M gym reproducible report",
       "project": "LoopedTransformers",
       "hf_path": "sessions/2026-11/9f96215a-85d4-4974-9b99-ea3a65390281.jsonl.gz",
-      "raw_bytes": 7284666,
-      "gz_bytes": 1666655
+      "raw_bytes": 7286025,
+      "gz_bytes": 1666820
     },
     {
       "session_id": "21c94c94-7dff-4fe1-9c09-0de056fcd72d",
@@ -384,15 +609,6 @@
       "hf_path": "sessions/2026-11/27930b06-c95d-4ead-8d16-bdd05b332ea5.jsonl.gz",
       "raw_bytes": 4408279,
       "gz_bytes": 1058181
-    },
-    {
-      "session_id": "ef79970f-fd39-4de9-92d2-cd1f66726531",
-      "month": "2026-11",
-      "title": "Port to 5080",
-      "project": "BitAgent",
-      "hf_path": "sessions/2026-11/ef79970f-fd39-4de9-92d2-cd1f66726531.jsonl.gz",
-      "raw_bytes": 8111360,
-      "gz_bytes": 2133067
     },
     {
       "session_id": "ba531e91-296a-4b85-8d9f-17aa5f53a953",
@@ -969,15 +1185,6 @@
       "hf_path": "sessions/2026-11/d7e3604f-ba9c-4f56-a78a-ace85b06e033.jsonl.gz",
       "raw_bytes": 16852207,
       "gz_bytes": 4706574
-    },
-    {
-      "session_id": "f9fafcd9-9f2a-4ae6-8d32-1dc4949e2262",
-      "month": "2026-11",
-      "title": "OpenSilico",
-      "project": "Spiral",
-      "hf_path": "sessions/2026-11/f9fafcd9-9f2a-4ae6-8d32-1dc4949e2262.jsonl.gz",
-      "raw_bytes": 61936923,
-      "gz_bytes": 22975774
     },
     {
       "session_id": "188a2ef5-2508-4628-903e-9217c3386a67",

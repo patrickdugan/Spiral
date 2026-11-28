@@ -12,4 +12,4 @@ Catalog and machine-readable index of local Claude Code & Claude Desktop session
 python Claude/scripts/build_claude_index.py
 ```
 
-Currently indexed: **267** sessions (12,033 user turns, 173,699 assistant turns).
+Currently indexed: **290** sessions (12,825 user turns, 188,177 assistant turns).

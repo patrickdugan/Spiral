@@ -1,15 +1,15 @@
 # Claude Chat Index
 
-- **Total indexed sessions**: 267
-- **Total user / assistant turns**: 12,033 / 173,699
-- **Total local transcript size**: 2.03 GB (raw `.jsonl` transcripts kept local)
-- **Date range**: 2026-09-30 to 2026-11-27
+- **Total indexed sessions**: 290
+- **Total user / assistant turns**: 12,825 / 188,177
+- **Total local transcript size**: 2.18 GB (raw `.jsonl` transcripts kept local)
+- **Date range**: 2026-09-30 to 2026-11-28
 
 ## Sessions by Month
 
 | Month | Sessions |
 |---|---|
-| 2026-11 | 121 |
+| 2026-11 | 144 |
 | 2026-10 | 145 |
 | 2026-09 | 1 |
 
@@ -17,31 +17,37 @@
 
 | Model | Sessions |
 |---|---|
-| `claude-opus-5-5` | 137 |
-| `claude-sonnet-5-5` | 62 |
+| `claude-opus-5-5` | 154 |
+| `claude-sonnet-5-5` | 64 |
 | `claude-fable-5-1` | 37 |
 | `claude-opus-4-8` | 11 |
-| `claude-mythos-5-2` | 7 |
-| `claude-haiku-5-5` | 5 |
+| `claude-mythos-5-2` | 10 |
+| `claude-haiku-5-5` | 6 |
 | `claude-mythos-5-1` | 3 |
 | `claude-sonnet-5` | 2 |
 | `<synthetic>` | 2 |
 
 ## Sessions by Project / Repo
 
-### Spiral (131 sessions)
+### Spiral (136 sessions)
 
 | Date (UTC) | Title | Turns (U/A) | Model | Session ID |
 |---|---|---:|---|---|
-| 2026-11-27 | Lightninger agent/algo API + RPC, IronClaw integration | 5/55 | `claude-opus-5-5` | `ec464567` |
-| 2026-11-27 | Bitcoin DeFi Bench evaluation suite | 139/3526 | `claude-opus-5-5` | `2b87abc0` |
-| 2026-11-27 | Lightninger Nova circuits: V3 clearing + in-circuit TapSighash | 4/204 | `claude-opus-5-5` | `6fd6b1e7` |
-| 2026-11-27 | SatsHedgeZero HFT-06 Oracle infrastructure | 200/2893 | `claude-opus-5-5` | `7a0c4eaf` |
+| 2026-11-28 | Security review: TL Rust | 21/503 | `claude-mythos-5-2` | `8d971c12` |
+| 2026-11-28 | UTXORef security review | 9/322 | `claude-mythos-5-2` | `4e6b89a7` |
+| 2026-11-28 | SatsHedgeZero HFT-06 Oracle infrastructure | 276/3351 | `claude-opus-5-5` | `7a0c4eaf` |
+| 2026-11-28 | BitVM Arena red team for SatsHedgeZero | 9/236 | `claude-mythos-5-2` | `79120fda` |
+| 2026-11-28 | TL Wallet Rust security review | 13/239 | `claude-mythos-5-2` | `ca92ef03` |
+| 2026-11-28 | Fix swap PSBT signing in tl-desktop (D1) | 6/153 | `claude-mythos-5-2` | `dcd7b68a` |
+| 2026-11-28 | Cashu Proof Grove backend deployment | 16/466 | `claude-opus-5-5` | `9ea96a3b` |
+| 2026-11-28 | Batched DLC settlement into a BitVM3 batcher (testnet4) | 25/564 | `claude-opus-5-5` | `463c1b7d` |
+| 2026-11-27 | Lightninger Nova circuits: V3 clearing + in-circuit TapSighash | 12/625 | `claude-opus-5-5` | `6fd6b1e7` |
+| 2026-11-27 | Lightninger agent/algo API + RPC, IronClaw integration | 9/625 | `claude-opus-5-5` | `ec464567` |
+| 2026-11-27 | OpenSilico | 349/4429 | `claude-opus-5-5` | `f9fafcd9` |
+| 2026-11-27 | Bitcoin DeFi Bench evaluation suite | 149/3769 | `claude-opus-5-5` | `2b87abc0` |
 | 2026-11-27 | SHZ venue multilateral clearing: audit + implement | 20/442 | `claude-opus-5-5` | `1b198a72` |
 | 2026-11-27 | Port FROST oracle member signer from Python to Rust | 6/188 | `claude-opus-5-5` | `a3d1e5d2` |
 | 2026-11-27 | Lightninger BTC/USDT spot swap market | 4/296 | `claude-opus-5-5` | `c28de44e` |
-| 2026-11-27 | Security review: TL Rust | 9/296 | `claude-mythos-5-2` | `8d971c12` |
-| 2026-11-27 | TL Wallet Rust security review | 10/184 | `claude-mythos-5-2` | `ca92ef03` |
 | 2026-11-27 | Lightninger options/combos/dual collateral + router F1 fix | 18/256 | `claude-opus-5-5` | `e608b868` |
 | 2026-11-27 | Lightninger venue + UI for DLC options (C2+C3 API) | 7/370 | `claude-opus-5-5` | `0cc64e2d` |
 | 2026-11-27 | RGB/Utexo: unblock live regtest gates (RGB-01b/c/e, RGB-02) | 6/373 | `claude-opus-5-5` | `cb287573` |
@@ -88,7 +94,6 @@
 | 2026-11-07 | BitVM2 Nova Verifier | 15/793 | `claude-opus-5-5` | `f6ce8e8c` |
 | 2026-11-07 | Security review for issue 75 | 12/136 | `claude-mythos-5-1` | `761102ac` |
 | 2026-11-06 | Resume tradelayer-wallet FE stack Rust port | 106/1561 | `claude-opus-5-5` | `d7e3604f` |
-| 2026-11-06 | OpenSilico | 323/4203 | `claude-opus-5-5` | `f9fafcd9` |
 | 2026-11-03 | D6 two-sided scan handoff | 6/45 | `claude-sonnet-5-5` | `2a162fb2` |
 | 2026-11-03 | Draft local fix patches for p2poolv2 F1/F3/S1/S2 | 11/570 | `claude-opus-5-5` | `7b92879c` |
 | 2026-11-03 | p2poolv2 consensus/P2P security review | 14/535 | `claude-opus-5-5` | `d1594b5e` |
@@ -165,16 +170,21 @@
 | 2026-10-01 | BitVM Arena development | 1/36 | `claude-fable-5-1` | `22788052` |
 | 2026-10-01 | Red Team Gladiatorics safety platform | 1/26 | `claude-fable-5-1` | `a91ca475` |
 
-### BitAgent (40 sessions)
+### BitAgent (45 sessions)
 
 | Date (UTC) | Title | Turns (U/A) | Model | Session ID |
 |---|---|---:|---|---|
-| 2026-11-27 | Storyworld-driven continual learning pipeline | 138/1141 | `claude-sonnet-5` | `f7fb12a1` |
-| 2026-11-27 | Bonsai 2 27B adapter training on BitcoinDefiBench | 134/1346 | `claude-opus-5-5` | `7bcff840` |
+| 2026-11-28 | YaRN-MCP GDK app | 2/213 | `claude-opus-5-5` | `61597f23` |
+| 2026-11-28 | Bonsai 2 27B adapter training on BitcoinDefiBench | 157/1586 | `claude-opus-5-5` | `7bcff840` |
+| 2026-11-28 | Storyworld GDK app | 6/359 | `claude-opus-5-5` | `fc4e7bf9` |
+| 2026-11-28 | DataGoblin app for GDK | 36/1005 | `claude-opus-5-5` | `7ac9b9c3` |
+| 2026-11-28 | Train the Data Goblin driver adapter (self_adapter lane) | 38/395 | `claude-opus-5-5` | `6e49277b` |
+| 2026-11-27 | Port to 5080 | 60/869 | `claude-opus-5-5` | `ef79970f` |
+| 2026-11-27 | Storyworld-driven continual learning pipeline | 192/1274 | `claude-sonnet-5` | `f7fb12a1` |
+| 2026-11-27 | BitAgentApp | 5/434 | `claude-opus-5-5` | `8cfb4dbf` |
 | 2026-11-27 | GDK app with Pocket Goblin | 16/676 | `claude-opus-5-5` | `d91c6c81` |
 | 2026-11-26 | Pocket Goblin port to Titan | 7/225 | `claude-opus-5-5` | `21c94c94` |
 | 2026-11-26 | Expose Pocket Goblin repair sessions over ACP | 2/243 | `claude-opus-5-5` | `0267a420` |
-| 2026-11-25 | Port to 5080 | 58/865 | `claude-opus-5-5` | `ef79970f` |
 | 2026-11-25 | Mathematical Instrument Transfer MIT-09 | 13/318 | `claude-opus-5-5` | `3b7c7983` |
 | 2026-11-21 | MCP Gym learned routing policies | 41/2534 | `claude-opus-5-5` | `9077dd33` |
 | 2026-11-21 | Lean-CGRT HRM audit and setup | 185/2708 | `claude-opus-5-5` | `722a4bcf` |
@@ -210,10 +220,12 @@
 | 2026-10-01 | BitAgent codex session | 20/550 | `claude-opus-5-5` | `7d7bc296` |
 | 2026-10-01 | BitAgent ChatGPT plugin | 1/229 | `claude-fable-5-1` | `7758cfe3` |
 
-### claude-desktop-scratch (39 sessions)
+### claude-desktop-scratch (41 sessions)
 
 | Date (UTC) | Title | Turns (U/A) | Model | Session ID |
 |---|---|---:|---|---|
+| 2026-11-28 | Silico data to Hugging Face dataset | 8/127 | `claude-haiku-5-5` | `abaabd18` |
+| 2026-11-28 | Claude.exe process identification | 11/58 | `claude-opus-5-5` | `765e5866` |
 | 2026-11-27 | Tradelayer.org website redesign | 4/123 | `claude-opus-5-5` | `fa94fe93` |
 | 2026-11-26 | Offload C to Google Drive | 110/510 | `claude-haiku-5-5` | `f0930b3e` |
 | 2026-11-25 | ChatGPT threads Chrome automation | 8/166 | `claude-haiku-5-5` | `f60a508c` |
@@ -258,7 +270,7 @@
 
 | Date (UTC) | Title | Turns (U/A) | Model | Session ID |
 |---|---|---:|---|---|
-| 2026-11-27 | Taiwan AI conference strategy | 2/15 | `claude-opus-5-5` | `2ae30031` |
+| 2026-11-27 | Taiwan AI conference strategy | 22/457 | `claude-opus-5-5` | `2ae30031` |
 | 2026-11-27 | Adaptive mechanistic memory curriculum hill-climbing | 88/433 | `claude-opus-5-5` | `954aaa4c` |
 | 2026-11-27 | Macroscopic interpretability theory for AI control | 29/271 | `claude-opus-5-5` | `65d571a9` |
 | 2026-11-24 | Activation steering controller research | 18/390 | `claude-opus-5-5` | `8a29eb98` |
@@ -280,14 +292,19 @@
 | 2026-10-08 | CoupBench eval simulation | 23/607 | `claude-opus-4-8` | `8fd963ec` |
 | 2026-10-02 | Git on PATH | 1/12 | `claude-sonnet-5-5` | `e88a2246` |
 
-### LoopedTransformers (15 sessions)
+### LoopedTransformers (20 sessions)
 
 | Date (UTC) | Title | Turns (U/A) | Model | Session ID |
 |---|---|---:|---|---|
-| 2026-11-27 | Native TRM curriculum hill-climbing pilot | 8/269 | `claude-opus-5-5` | `522eb55d` |
-| 2026-11-27 | Adaptive mechanistic memory curriculum hill-climbing | 10/358 | `claude-opus-5-5` | `792de405` |
-| 2026-11-27 | Obligation Ledger Reasoner CPU experiment | 19/903 | `claude-opus-5-5` | `78208943` |
-| 2026-11-27 | Decision-Directed Compactification and LDT Execution | 33/655 | `claude-opus-5-5` | `fc2bac21` |
+| 2026-11-28 | Mixture-of-Loops Architecture Discovery | 13/1026 | `claude-opus-5-5` | `ee287515` |
+| 2026-11-28 | Native Baby Goblin Floodgates RTX 5080 | 43/796 | `claude-opus-5-5` | `919a7561` |
+| 2026-11-28 | Obligation Ledger Reasoner CPU experiment | 21/941 | `claude-opus-5-5` | `78208943` |
+| 2026-11-28 | LDT Research Persona Engineering | 32/499 | `claude-opus-5-5` | `c2862820` |
+| 2026-11-28 | Decision-Directed Compactification and LDT Execution | 35/659 | `claude-opus-5-5` | `fc2bac21` |
+| 2026-11-28 | TRM-infused skill gym engineering | 89/633 | `claude-opus-5-5` | `b65620c5` |
+| 2026-11-28 | Adaptive mechanistic memory curriculum hill-climbing | 12/367 | `claude-opus-5-5` | `792de405` |
+| 2026-11-28 | Native TRM curriculum hill-climbing pilot | 10/278 | `claude-opus-5-5` | `522eb55d` |
+| 2026-11-28 | Recursive self-improvement gym with Tinker | 71/1107 | `claude-opus-5-5` | `e9182426` |
 | 2026-11-26 | LBF-20M gym reproducible report | 92/723 | `claude-sonnet-5-5` | `9f96215a` |
 | 2026-11-26 | Aleph 10M pretraining run on Colab | 254/959 | `claude-sonnet-5-5` | `d91e7d1f` |
 | 2026-11-25 | VAD research program recovery and completion | 9/378 | `claude-sonnet-5-5` | `27930b06` |
@@ -312,13 +329,24 @@
 | 2026-10-18 | Fix units stuck running in place (invisible quicksand) | 7/235 | `claude-opus-5-5` | `f4d5db3a` |
 | 2026-10-18 | Fix towers ignoring abandoned former targets | 5/176 | `claude-opus-5-5` | `2fd4d5c0` |
 
-### tensor-lab (3 sessions)
+### tensor-lab (5 sessions)
 
 | Date (UTC) | Title | Turns (U/A) | Model | Session ID |
 |---|---|---:|---|---|
-| 2026-11-27 | Quantum operational identifiability research | 10/208 | `claude-sonnet-5-5` | `194f87de` |
+| 2026-11-28 | HAD-QFT-QPU01 IBM Quantum execution | 30/795 | `claude-sonnet-5-5` | `1a1d5d60` |
+| 2026-11-27 | PGC-QPU04 campaign execution | 23/284 | `claude-sonnet-5-5` | `cb64ed78` |
+| 2026-11-27 | Quantum operational identifiability research | 27/281 | `claude-sonnet-5-5` | `194f87de` |
 | 2026-11-25 | AHR-01 quantum experiment push | 27/293 | `claude-sonnet-5-5` | `64cb45c2` |
 | 2026-11-10 | QC-23 IBM Quantum hardware validation | 4/189 | `claude-sonnet-5-5` | `3bd2b3be` |
+
+### D--shz-SatsHedgeZero (4 sessions)
+
+| Date (UTC) | Title | Turns (U/A) | Model | Session ID |
+|---|---|---:|---|---|
+| 2026-11-28 | ZKL-25–30 proof-carrying circuit optimization campaign | 6/399 | `claude-opus-5-5` | `5ab9778c` |
+| 2026-11-28 | Lightninger MVP: real deposits, co-signed settlement, withdraw | 26/714 | `claude-opus-5-5` | `7bec7faa` |
+| 2026-11-28 | Lightninger MVP: per-maturity settlement daemon + proofs | 14/553 | `claude-opus-5-5` | `6cebfaaa` |
+| 2026-11-27 | Lightninger testnet4 demo: real DLC deposit + co-signed CETs | 11/208 | `claude-opus-5-5` | `1e77c323` |
 
 ### vramorama (2 sessions)
 
