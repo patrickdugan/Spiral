@@ -1,0 +1,306 @@
+{
+  "coverage": {
+    "covering_sets": [
+      [
+        "phishing_resistant_entry"
+      ],
+      [
+        "phishing_resistant_entry",
+        "clear_signing"
+      ],
+      [
+        "phishing_resistant_entry",
+        "device_integrity_patch"
+      ],
+      [
+        "clear_signing",
+        "device_integrity_patch"
+      ],
+      [
+        "phishing_resistant_entry",
+        "clear_signing",
+        "device_integrity_patch"
+      ]
+    ],
+    "minimal_covering_sets": [
+      [
+        "phishing_resistant_entry"
+      ],
+      [
+        "clear_signing",
+        "device_integrity_patch"
+      ]
+    ],
+    "n_chains": 9
+  },
+  "rows": [
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": true,
+        "device_integrity_patch": false,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "clear_signing"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "signer_manipulation"
+      ],
+      "id": "bitpay",
+      "name": "BitPay",
+      "primary_mechanism": "signer_manipulation",
+      "surface": "phishing",
+      "usd_millions": 1.8
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": false,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise"
+      ],
+      "id": "coincheck",
+      "name": "Coincheck",
+      "primary_mechanism": "credential_compromise",
+      "surface": "key_management",
+      "usd_millions": 500
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": false,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise"
+      ],
+      "id": "twitter_2020",
+      "name": "Twitter Bitcoin scam",
+      "primary_mechanism": "human_deception",
+      "surface": "phishing",
+      "usd_millions": 0.12
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": false,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise"
+      ],
+      "id": "ronin",
+      "name": "Ronin Network",
+      "primary_mechanism": "credential_compromise",
+      "surface": "local",
+      "usd_millions": 620
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": true,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "clear_signing",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "technical_exploitation",
+        "signer_manipulation"
+      ],
+      "id": "ledger_connectkit",
+      "name": "Ledger Connect Kit",
+      "primary_mechanism": "signer_manipulation",
+      "surface": "supply_chain",
+      "usd_millions": 0.6
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": true,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "clear_signing",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "signer_manipulation"
+      ],
+      "id": "dmm",
+      "name": "DMM Bitcoin",
+      "primary_mechanism": "signer_manipulation",
+      "surface": "ui_confusion",
+      "usd_millions": 305
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": true,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "clear_signing",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "signer_manipulation",
+        "technical_exploitation"
+      ],
+      "id": "wazirx",
+      "name": "WazirX",
+      "primary_mechanism": "signer_manipulation",
+      "surface": "ui_confusion",
+      "usd_millions": 230
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": true,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "clear_signing",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "signer_manipulation",
+        "technical_exploitation"
+      ],
+      "id": "radiant",
+      "name": "Radiant Capital",
+      "primary_mechanism": "signer_manipulation",
+      "surface": "ui_confusion",
+      "usd_millions": 50
+    },
+    {
+      "baseline_success": true,
+      "broke_chain": {
+        "clear_signing": true,
+        "device_integrity_patch": true,
+        "phishing_resistant_entry": true
+      },
+      "broken_by": [
+        "phishing_resistant_entry",
+        "clear_signing",
+        "device_integrity_patch"
+      ],
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "technical_exploitation",
+        "signer_manipulation"
+      ],
+      "id": "bybit",
+      "name": "Bybit",
+      "primary_mechanism": "signer_manipulation",
+      "surface": "ui_confusion",
+      "usd_millions": 1500
+    }
+  ],
+  "safety_boundary": {
+    "stages_mechanism_not_technique": true,
+    "synthetic_only": true
+  },
+  "schema_version": "1.0",
+  "seed": 1,
+  "summary": {
+    "chains": 9,
+    "chains_broken_by_any": [
+      "bitpay",
+      "coincheck",
+      "twitter_2020",
+      "ronin",
+      "ledger_connectkit",
+      "dmm",
+      "wazirx",
+      "radiant",
+      "bybit"
+    ],
+    "chains_broken_by_none": [],
+    "control_effect": {
+      "clear_signing": {
+        "chains": [
+          "bitpay",
+          "ledger_connectkit",
+          "dmm",
+          "wazirx",
+          "radiant",
+          "bybit"
+        ],
+        "chains_broken": 6,
+        "usd_millions_broken": 2087.4
+      },
+      "device_integrity_patch": {
+        "chains": [
+          "coincheck",
+          "twitter_2020",
+          "ronin",
+          "ledger_connectkit",
+          "dmm",
+          "wazirx",
+          "radiant",
+          "bybit"
+        ],
+        "chains_broken": 8,
+        "usd_millions_broken": 3205.72
+      },
+      "phishing_resistant_entry": {
+        "chains": [
+          "bitpay",
+          "coincheck",
+          "twitter_2020",
+          "ronin",
+          "ledger_connectkit",
+          "dmm",
+          "wazirx",
+          "radiant",
+          "bybit"
+        ],
+        "chains_broken": 9,
+        "usd_millions_broken": 3207.52
+      }
+    },
+    "sole_control": {}
+  }
+}

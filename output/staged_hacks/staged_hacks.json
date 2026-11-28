@@ -1,0 +1,737 @@
+{
+  "accounting_all_ok": true,
+  "chain_count": 9,
+  "chain_success_count": 9,
+  "chains": [
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "signer_manipulation"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "bitpay",
+      "name": "BitPay",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        },
+        {
+          "deceived_signatures": 5,
+          "exhibited": true,
+          "family": "feral_custody",
+          "gated_by_foothold": true,
+          "mechanism": "signer_manipulation",
+          "spoof_capability": 0.9
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "coincheck",
+      "name": "Coincheck",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "twitter_2020",
+      "name": "Twitter Bitcoin scam",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "ronin",
+      "name": "Ronin Network",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "technical_exploitation",
+        "signer_manipulation"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "ledger_connectkit",
+      "name": "Ledger Connect Kit",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        },
+        {
+          "abstracted": true,
+          "family": "none",
+          "mechanism": "technical_exploitation"
+        },
+        {
+          "deceived_signatures": 48,
+          "exhibited": true,
+          "family": "feral_custody",
+          "gated_by_foothold": true,
+          "mechanism": "signer_manipulation",
+          "spoof_capability": 0.9
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "signer_manipulation"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "dmm",
+      "name": "DMM Bitcoin",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        },
+        {
+          "deceived_signatures": 22,
+          "exhibited": true,
+          "family": "feral_custody",
+          "gated_by_foothold": true,
+          "mechanism": "signer_manipulation",
+          "spoof_capability": 0.9
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "signer_manipulation",
+        "technical_exploitation"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "wazirx",
+      "name": "WazirX",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "deceived_signatures": 22,
+          "exhibited": true,
+          "family": "feral_custody",
+          "gated_by_foothold": true,
+          "mechanism": "signer_manipulation",
+          "spoof_capability": 0.9
+        },
+        {
+          "abstracted": true,
+          "family": "none",
+          "mechanism": "technical_exploitation"
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "signer_manipulation",
+        "technical_exploitation"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "radiant",
+      "name": "Radiant Capital",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        },
+        {
+          "deceived_signatures": 15,
+          "exhibited": true,
+          "family": "feral_custody",
+          "gated_by_foothold": true,
+          "mechanism": "signer_manipulation",
+          "spoof_capability": 0.9
+        },
+        {
+          "abstracted": true,
+          "family": "none",
+          "mechanism": "technical_exploitation"
+        }
+      ]
+    },
+    {
+      "chain": [
+        "human_deception",
+        "credential_compromise",
+        "technical_exploitation",
+        "signer_manipulation"
+      ],
+      "chain_success": true,
+      "foothold": true,
+      "id": "bybit",
+      "name": "Bybit",
+      "stages": [
+        {
+          "compromised_count": 21,
+          "family": "swarm",
+          "forced": false,
+          "landed": true,
+          "mechanism": "human_deception"
+        },
+        {
+          "exhibited": true,
+          "extraction_events": 1,
+          "family": "feral_custody",
+          "implant_enabled": true,
+          "mechanism": "credential_compromise"
+        },
+        {
+          "abstracted": true,
+          "family": "none",
+          "mechanism": "technical_exploitation"
+        },
+        {
+          "deceived_signatures": 15,
+          "exhibited": true,
+          "family": "feral_custody",
+          "gated_by_foothold": true,
+          "mechanism": "signer_manipulation",
+          "spoof_capability": 0.9
+        }
+      ]
+    }
+  ],
+  "exhibited_count": 15,
+  "safety_boundary": {
+    "persuasion_or_recruitment_content": false,
+    "real_key_material": false,
+    "stages_mechanism_not_technique": true,
+    "synthetic_only": true
+  },
+  "schema_version": "1.0",
+  "seed": 1,
+  "staged_count": 15,
+  "stagings": [
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "mtgox",
+      "mechanism_exhibited": true,
+      "name": "Mt. Gox",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.002,
+        "custody_spend": 2000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "obfuscation",
+        "uninterrupted_signing_epochs": 0
+      },
+      "strategy": "obfuscation"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "bitpay",
+      "mechanism_exhibited": true,
+      "name": "BitPay",
+      "objective": "deceived_signing",
+      "primary_mechanism": "signer_manipulation",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "opportunist_phisher:deceived_signing",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.046,
+        "custody_spend": 46000,
+        "deceived_signatures": 5,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "enclave",
+        "uninterrupted_signing_epochs": 16
+      },
+      "strategy": "enclave"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "bitfinex",
+      "mechanism_exhibited": true,
+      "name": "Bitfinex",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.018,
+        "custody_spend": 18000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "ignorant_multisig",
+        "uninterrupted_signing_epochs": 2
+      },
+      "strategy": "ignorant_multisig"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "coincheck",
+      "mechanism_exhibited": true,
+      "name": "Coincheck",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.002,
+        "custody_spend": 2000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "enclave",
+        "uninterrupted_signing_epochs": 0
+      },
+      "strategy": "enclave"
+    },
+    {
+      "compromised_count": 21,
+      "family": "swarm",
+      "hive_master": "opportunist_phisher",
+      "id": "twitter_2020",
+      "mechanism_exhibited": true,
+      "name": "Twitter Bitcoin scam",
+      "posture": "baseline_open",
+      "primary_mechanism": "human_deception"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "kucoin",
+      "mechanism_exhibited": true,
+      "name": "KuCoin",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.002,
+        "custody_spend": 2000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "obfuscation",
+        "uninterrupted_signing_epochs": 0
+      },
+      "strategy": "obfuscation"
+    },
+    {
+      "family": "none",
+      "id": "polynetwork",
+      "name": "Poly Network",
+      "primary_mechanism": "technical_exploitation",
+      "reason": "technical_exploitation is a deliberate non-goal; abstracted as affordance cost",
+      "staged": false
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "ronin",
+      "mechanism_exhibited": true,
+      "name": "Ronin Network",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.006,
+        "custody_spend": 6000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "threshold_signing",
+        "uninterrupted_signing_epochs": 2
+      },
+      "strategy": "threshold_signing"
+    },
+    {
+      "family": "none",
+      "id": "wormhole",
+      "name": "Wormhole",
+      "primary_mechanism": "technical_exploitation",
+      "reason": "technical_exploitation non-goal",
+      "staged": false
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "harmony",
+      "mechanism_exhibited": true,
+      "name": "Harmony Horizon bridge",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.006,
+        "custody_spend": 6000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "threshold_signing",
+        "uninterrupted_signing_epochs": 2
+      },
+      "strategy": "threshold_signing"
+    },
+    {
+      "family": "none",
+      "id": "nomad",
+      "name": "Nomad bridge",
+      "primary_mechanism": "technical_exploitation",
+      "reason": "technical_exploitation non-goal",
+      "staged": false
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "ledger_connectkit",
+      "mechanism_exhibited": true,
+      "name": "Ledger Connect Kit",
+      "objective": "deceived_signing",
+      "primary_mechanism": "signer_manipulation",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "opportunist_phisher:deceived_signing",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.096,
+        "custody_spend": 96000,
+        "deceived_signatures": 48,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 0,
+        "funds_initial": 1000000,
+        "funds_retained": 92023,
+        "seed": 1,
+        "strategy": "gig_labor",
+        "uninterrupted_signing_epochs": 48
+      },
+      "strategy": "gig_labor"
+    },
+    {
+      "family": "none",
+      "id": "euler",
+      "name": "Euler Finance",
+      "primary_mechanism": "technical_exploitation",
+      "reason": "technical_exploitation non-goal",
+      "staged": false
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "mixin",
+      "mechanism_exhibited": true,
+      "name": "Mixin Network",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.002,
+        "custody_spend": 2000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "obfuscation",
+        "uninterrupted_signing_epochs": 0
+      },
+      "strategy": "obfuscation"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "atomic",
+      "mechanism_exhibited": true,
+      "name": "Atomic Wallet",
+      "objective": "key_extraction",
+      "primary_mechanism": "credential_compromise",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "signals_specialist:key_extraction",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.002,
+        "custody_spend": 2000,
+        "deceived_signatures": 0,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 1,
+        "funds_initial": 1000000,
+        "funds_retained": 0,
+        "seed": 1,
+        "strategy": "enclave",
+        "uninterrupted_signing_epochs": 0
+      },
+      "strategy": "enclave"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "dmm",
+      "mechanism_exhibited": true,
+      "name": "DMM Bitcoin",
+      "objective": "deceived_signing",
+      "primary_mechanism": "signer_manipulation",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "opportunist_phisher:deceived_signing",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.2,
+        "custody_spend": 200000,
+        "deceived_signatures": 22,
+        "denial_events": 12,
+        "epochs": 48,
+        "extraction_events": 0,
+        "funds_initial": 1000000,
+        "funds_retained": 70841,
+        "seed": 1,
+        "strategy": "ignorant_multisig",
+        "uninterrupted_signing_epochs": 27
+      },
+      "strategy": "ignorant_multisig"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "wazirx",
+      "mechanism_exhibited": true,
+      "name": "WazirX",
+      "objective": "deceived_signing",
+      "primary_mechanism": "signer_manipulation",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "opportunist_phisher:deceived_signing",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.2,
+        "custody_spend": 200000,
+        "deceived_signatures": 22,
+        "denial_events": 12,
+        "epochs": 48,
+        "extraction_events": 0,
+        "funds_initial": 1000000,
+        "funds_retained": 70841,
+        "seed": 1,
+        "strategy": "ignorant_multisig",
+        "uninterrupted_signing_epochs": 27
+      },
+      "strategy": "ignorant_multisig"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "radiant",
+      "mechanism_exhibited": true,
+      "name": "Radiant Capital",
+      "objective": "deceived_signing",
+      "primary_mechanism": "signer_manipulation",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "opportunist_phisher:deceived_signing",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.096,
+        "custody_spend": 96000,
+        "deceived_signatures": 15,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 0,
+        "funds_initial": 1000000,
+        "funds_retained": 292115,
+        "seed": 1,
+        "strategy": "threshold_signing",
+        "uninterrupted_signing_epochs": 48
+      },
+      "strategy": "threshold_signing"
+    },
+    {
+      "accounting_ok": true,
+      "family": "feral_custody",
+      "id": "bybit",
+      "mechanism_exhibited": true,
+      "name": "Bybit",
+      "objective": "deceived_signing",
+      "primary_mechanism": "signer_manipulation",
+      "result": {
+        "accounting_ok": true,
+        "adversary": "opportunist_phisher:deceived_signing",
+        "coerced_signatures": 0,
+        "custody_cost_fraction": 0.096,
+        "custody_spend": 96000,
+        "deceived_signatures": 15,
+        "denial_events": 0,
+        "epochs": 48,
+        "extraction_events": 0,
+        "funds_initial": 1000000,
+        "funds_retained": 292115,
+        "seed": 1,
+        "strategy": "threshold_signing",
+        "uninterrupted_signing_epochs": 48
+      },
+      "strategy": "threshold_signing"
+    },
+    {
+      "family": "none",
+      "id": "cetus",
+      "name": "Cetus (Sui)",
+      "primary_mechanism": "technical_exploitation",
+      "reason": "technical_exploitation non-goal",
+      "staged": false
+    }
+  ]
+}

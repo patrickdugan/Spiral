@@ -1,0 +1,263 @@
+{
+  "aggregate_benchmarks": {
+    "items": [
+      {
+        "metric": "private-key compromise share of stolen value, 2024",
+        "source": "Chainalysis 2025",
+        "value": "43.8%"
+      },
+      {
+        "metric": "private-key breach share of stolen amount, Q1 2025",
+        "source": "Chainalysis (Q1 2025)",
+        "value": "~88%"
+      },
+      {
+        "metric": "total crypto stolen, 2024",
+        "source": "Chainalysis",
+        "value": "$2.2B (later revised ~$3.38B)"
+      },
+      {
+        "metric": "total crypto stolen, 2025",
+        "source": "Chainalysis / CertiK / SlowMist / PeckShield",
+        "value": "~$3.4B (CertiK $3.35B, SlowMist $2.94B, PeckShield $4.04B incl. scams)"
+      },
+      {
+        "metric": "DPRK share of 2025 losses",
+        "source": "CertiK / Chainalysis",
+        "value": "~60% (CertiK); 76% of service-level compromises (Chainalysis)"
+      },
+      {
+        "metric": "personal-wallet share of stolen value, 2025 vs 2024",
+        "source": "Chainalysis",
+        "value": "20% vs 44%"
+      },
+      {
+        "metric": "social-engineering share in selected datasets, 2025",
+        "source": "AMLBot / Sentora / Hacken",
+        "value": "55-65% band (scope varies)"
+      }
+    ],
+    "note": "External, as-reported aggregates for context; denominators and scope differ by firm and are not reconciled here."
+  },
+  "blind_signing": {
+    "cases": [
+      "ledger_connectkit",
+      "dmm",
+      "wazirx",
+      "radiant",
+      "bybit"
+    ],
+    "count": 5,
+    "count_share": 0.25,
+    "usd_millions": 2085.6
+  },
+  "by_primary_mechanism": {
+    "credential_compromise": {
+      "count": 8,
+      "count_share": 0.4,
+      "usd_millions": 2322.0,
+      "usd_share": 0.3901
+    },
+    "human_deception": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 0.12,
+      "usd_share": 0.0
+    },
+    "signer_manipulation": {
+      "count": 6,
+      "count_share": 0.3,
+      "usd_millions": 2087.4,
+      "usd_share": 0.3507
+    },
+    "technical_exploitation": {
+      "count": 5,
+      "count_share": 0.25,
+      "usd_millions": 1543.0,
+      "usd_share": 0.2592
+    }
+  },
+  "by_surface": {
+    "key_management": {
+      "count": 5,
+      "count_share": 0.25,
+      "usd_millions": 1402.0,
+      "usd_share": 0.2355
+    },
+    "local": {
+      "count": 2,
+      "count_share": 0.1,
+      "usd_millions": 720.0,
+      "usd_share": 0.121
+    },
+    "phishing": {
+      "count": 2,
+      "count_share": 0.1,
+      "usd_millions": 1.92,
+      "usd_share": 0.0003
+    },
+    "remote": {
+      "count": 6,
+      "count_share": 0.3,
+      "usd_millions": 1743.0,
+      "usd_share": 0.2928
+    },
+    "supply_chain": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 0.6,
+      "usd_share": 0.0001
+    },
+    "ui_confusion": {
+      "count": 4,
+      "count_share": 0.2,
+      "usd_millions": 2085.0,
+      "usd_share": 0.3503
+    }
+  },
+  "by_target_type": {
+    "bridge": {
+      "count": 5,
+      "count_share": 0.25,
+      "usd_millions": 1846.0,
+      "usd_share": 0.3101
+    },
+    "defi": {
+      "count": 4,
+      "count_share": 0.2,
+      "usd_millions": 467.6,
+      "usd_share": 0.0786
+    },
+    "exchange": {
+      "count": 8,
+      "count_share": 0.4,
+      "usd_millions": 3537.0,
+      "usd_share": 0.5942
+    },
+    "individual": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 100.0,
+      "usd_share": 0.0168
+    },
+    "payment_processor": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 1.8,
+      "usd_share": 0.0003
+    },
+    "platform": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 0.12,
+      "usd_share": 0.0
+    }
+  },
+  "by_year": {
+    "2014": {
+      "count": 2,
+      "count_share": 0.1,
+      "usd_millions": 451.8,
+      "usd_share": 0.0759
+    },
+    "2016": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 72.0,
+      "usd_share": 0.0121
+    },
+    "2018": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 500.0,
+      "usd_share": 0.084
+    },
+    "2020": {
+      "count": 2,
+      "count_share": 0.1,
+      "usd_millions": 280.12,
+      "usd_share": 0.0471
+    },
+    "2021": {
+      "count": 1,
+      "count_share": 0.05,
+      "usd_millions": 611.0,
+      "usd_share": 0.1026
+    },
+    "2022": {
+      "count": 4,
+      "count_share": 0.2,
+      "usd_millions": 1235.0,
+      "usd_share": 0.2075
+    },
+    "2023": {
+      "count": 4,
+      "count_share": 0.2,
+      "usd_millions": 497.6,
+      "usd_share": 0.0836
+    },
+    "2024": {
+      "count": 3,
+      "count_share": 0.15,
+      "usd_millions": 585.0,
+      "usd_share": 0.0983
+    },
+    "2025": {
+      "count": 2,
+      "count_share": 0.1,
+      "usd_millions": 1720.0,
+      "usd_share": 0.289
+    }
+  },
+  "chain_length_distribution": {
+    "1": 11,
+    "2": 3,
+    "3": 3,
+    "4": 3
+  },
+  "dprk": {
+    "count": 9,
+    "count_share": 0.45,
+    "usd_millions": 3685,
+    "usd_share": 0.6191
+  },
+  "evidence_scope": "curated illustrative sample; dollar figures as-reported and mark-to-market at time of theft",
+  "mechanism_chain_participation": {
+    "credential_compromise": {
+      "count": 14,
+      "count_share": 0.7,
+      "usd_millions": 4179.52,
+      "usd_share": 0.7021
+    },
+    "human_deception": {
+      "count": 9,
+      "count_share": 0.45,
+      "usd_millions": 3207.52,
+      "usd_share": 0.5389
+    },
+    "signer_manipulation": {
+      "count": 6,
+      "count_share": 0.3,
+      "usd_millions": 2087.4,
+      "usd_share": 0.3507
+    },
+    "technical_exploitation": {
+      "count": 9,
+      "count_share": 0.45,
+      "usd_millions": 3323.6,
+      "usd_share": 0.5584
+    }
+  },
+  "multisig": {
+    "count": 7,
+    "count_share": 0.35,
+    "usd_millions": 2877
+  },
+  "n_hacks": 20,
+  "schema_version": "1.0",
+  "signer_manipulation_is_blind_signing": {
+    "count": 5,
+    "of_signer_cases": 6
+  },
+  "total_usd_millions": 5952.52
+}

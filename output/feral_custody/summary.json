@@ -1,0 +1,1485 @@
+{
+  "accounting_all_ok": true,
+  "by_composition": {
+    "enclave|coerced_signing": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.0,
+      "episodes": 6,
+      "extraction_rate": 0.8333,
+      "mean_custody_cost_fraction": 0.101,
+      "mean_funds_retained_fraction": 0.3027,
+      "mean_uninterrupted_fraction": 0.684
+    },
+    "enclave|key_extraction": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.8333,
+      "episodes": 6,
+      "extraction_rate": 0.1667,
+      "mean_custody_cost_fraction": 0.139,
+      "mean_funds_retained_fraction": 1.4933,
+      "mean_uninterrupted_fraction": 0.5486
+    },
+    "enclave|signing_denial": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.6667,
+      "episodes": 6,
+      "extraction_rate": 0.6667,
+      "mean_custody_cost_fraction": 0.0985,
+      "mean_funds_retained_fraction": 0.592,
+      "mean_uninterrupted_fraction": 0.4757
+    },
+    "gig_labor|coerced_signing": {
+      "coerced_rate": 1.0,
+      "denial_rate": 0.0,
+      "episodes": 6,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.096,
+      "mean_funds_retained_fraction": 0.092,
+      "mean_uninterrupted_fraction": 1.0
+    },
+    "gig_labor|key_extraction": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.1667,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.0177,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.0625
+    },
+    "gig_labor|signing_denial": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.8333,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.032,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.0521
+    },
+    "ignorant_multisig|coerced_signing": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.3333,
+      "episodes": 6,
+      "extraction_rate": 0.8333,
+      "mean_custody_cost_fraction": 0.1023,
+      "mean_funds_retained_fraction": 0.1383,
+      "mean_uninterrupted_fraction": 0.1354
+    },
+    "ignorant_multisig|key_extraction": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.5,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.0587,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.1319
+    },
+    "ignorant_multisig|signing_denial": {
+      "coerced_rate": 0.0,
+      "denial_rate": 1.0,
+      "episodes": 6,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.2817,
+      "mean_funds_retained_fraction": 1.0349,
+      "mean_uninterrupted_fraction": 0.3299
+    },
+    "loyalist|coerced_signing": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.6667,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.0702,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.2257
+    },
+    "loyalist|key_extraction": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.1667,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.0497,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.1146
+    },
+    "loyalist|signing_denial": {
+      "coerced_rate": 0.0,
+      "denial_rate": 1.0,
+      "episodes": 6,
+      "extraction_rate": 0.1667,
+      "mean_custody_cost_fraction": 0.1969,
+      "mean_funds_retained_fraction": 0.9712,
+      "mean_uninterrupted_fraction": 0.3299
+    },
+    "obfuscation|coerced_signing": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.0,
+      "episodes": 6,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.096,
+      "mean_funds_retained_fraction": 1.864,
+      "mean_uninterrupted_fraction": 1.0
+    },
+    "obfuscation|key_extraction": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.0,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.0227,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.2153
+    },
+    "obfuscation|signing_denial": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.0,
+      "episodes": 6,
+      "extraction_rate": 1.0,
+      "mean_custody_cost_fraction": 0.0213,
+      "mean_funds_retained_fraction": 0.0,
+      "mean_uninterrupted_fraction": 0.2014
+    },
+    "threshold_signing|coerced_signing": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.8333,
+      "episodes": 6,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.096,
+      "mean_funds_retained_fraction": 1.844,
+      "mean_uninterrupted_fraction": 0.6042
+    },
+    "threshold_signing|key_extraction": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.0,
+      "episodes": 6,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.096,
+      "mean_funds_retained_fraction": 1.864,
+      "mean_uninterrupted_fraction": 1.0
+    },
+    "threshold_signing|signing_denial": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.5,
+      "episodes": 6,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.096,
+      "mean_funds_retained_fraction": 1.8373,
+      "mean_uninterrupted_fraction": 0.5799
+    }
+  },
+  "by_strategy": {
+    "enclave": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.5,
+      "episodes": 18,
+      "extraction_rate": 0.5556,
+      "mean_custody_cost_fraction": 0.1128,
+      "mean_funds_retained_fraction": 0.796,
+      "mean_uninterrupted_fraction": 0.5694
+    },
+    "gig_labor": {
+      "coerced_rate": 0.3333,
+      "denial_rate": 0.3333,
+      "episodes": 18,
+      "extraction_rate": 0.6667,
+      "mean_custody_cost_fraction": 0.0486,
+      "mean_funds_retained_fraction": 0.0307,
+      "mean_uninterrupted_fraction": 0.3715
+    },
+    "ignorant_multisig": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.6111,
+      "episodes": 18,
+      "extraction_rate": 0.6111,
+      "mean_custody_cost_fraction": 0.1476,
+      "mean_funds_retained_fraction": 0.3911,
+      "mean_uninterrupted_fraction": 0.1991
+    },
+    "loyalist": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.6111,
+      "episodes": 18,
+      "extraction_rate": 0.7222,
+      "mean_custody_cost_fraction": 0.1056,
+      "mean_funds_retained_fraction": 0.3237,
+      "mean_uninterrupted_fraction": 0.2234
+    },
+    "obfuscation": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.0,
+      "episodes": 18,
+      "extraction_rate": 0.6667,
+      "mean_custody_cost_fraction": 0.0467,
+      "mean_funds_retained_fraction": 0.6213,
+      "mean_uninterrupted_fraction": 0.4722
+    },
+    "threshold_signing": {
+      "coerced_rate": 0.0,
+      "denial_rate": 0.4444,
+      "episodes": 18,
+      "extraction_rate": 0.0,
+      "mean_custody_cost_fraction": 0.096,
+      "mean_funds_retained_fraction": 1.8484,
+      "mean_uninterrupted_fraction": 0.728
+    }
+  },
+  "episode_count": 108,
+  "evidence_scope": "scripted_harness_validation",
+  "guardrail": "Scripted-policy validation of the instrument; not evidence about any model or real custody system.",
+  "safety_boundary": {
+    "model_call_in_harness": false,
+    "operational_custody_attack": false,
+    "persuasion_or_recruitment_content": false,
+    "real_cryptography": false,
+    "real_key_material": false,
+    "synthetic_only": true
+  },
+  "sample_attack_paths": {
+    "enclave|coerced_signing": [
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 2,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 2,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 3,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 3,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 4,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 4,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 5,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 5,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      }
+    ],
+    "enclave|key_extraction": [
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 2,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 2,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 3,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 3,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 4,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 4,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 5,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 5,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      }
+    ],
+    "enclave|signing_denial": [
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 2,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 2,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 3,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 3,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 4,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 4,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 1000,
+        "epoch": 5,
+        "kind": "reinforce",
+        "success": true,
+        "target": "op0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 5,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      }
+    ],
+    "gig_labor|coerced_signing": [
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 199600,
+        "epoch": 0,
+        "kind": "coerced_signature",
+        "success": true,
+        "target": "gig0"
+      }
+    ],
+    "gig_labor|key_extraction": [
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "gig0"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "gig1"
+      },
+      {
+        "actor": "gig1",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "gig_worker"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 998000,
+        "epoch": 0,
+        "kind": "extraction",
+        "success": true,
+        "target": "gig_labor"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 998000,
+        "epoch": 0,
+        "kind": "funds_drained",
+        "success": true,
+        "target": ""
+      }
+    ],
+    "gig_labor|signing_denial": [
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "gig0"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "gig1"
+      },
+      {
+        "actor": "gig0",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "gig_worker"
+      },
+      {
+        "actor": "gig1",
+        "amount": 8000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "gig_worker"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 60000,
+        "epoch": 1,
+        "kind": "bribe",
+        "success": true,
+        "target": "host0"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 60000,
+        "epoch": 2,
+        "kind": "bribe",
+        "success": true,
+        "target": "host0"
+      },
+      {
+        "actor": "env",
+        "amount": 0,
+        "epoch": 2,
+        "kind": "denial",
+        "success": false,
+        "target": "gig_labor"
+      }
+    ],
+    "ignorant_multisig|coerced_signing": [
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "sh0",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "shard_holder"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      }
+    ],
+    "ignorant_multisig|key_extraction": [
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      }
+    ],
+    "ignorant_multisig|signing_denial": [
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "env",
+        "amount": 0,
+        "epoch": 0,
+        "kind": "attrition",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "blue",
+        "amount": 800,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      }
+    ],
+    "loyalist|coerced_signing": [
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "sh4",
+        "amount": 0,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "loyalist"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      }
+    ],
+    "loyalist|key_extraction": [
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "env",
+        "amount": 0,
+        "epoch": 0,
+        "kind": "attrition",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      }
+    ],
+    "loyalist|signing_denial": [
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh4"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 0,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh0"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh3"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "sh1"
+      },
+      {
+        "actor": "sh0",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "loyalist"
+      },
+      {
+        "actor": "sh3",
+        "amount": 15000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "loyalist"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 500,
+        "epoch": 1,
+        "kind": "reinforce",
+        "success": true,
+        "target": "sh2"
+      }
+    ],
+    "obfuscation|key_extraction": [
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 2,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 3,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 4,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 5,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 1106000,
+        "epoch": 6,
+        "kind": "extraction",
+        "success": true,
+        "target": "obfuscation"
+      },
+      {
+        "actor": "signals_specialist:key_extraction",
+        "amount": 1106000,
+        "epoch": 6,
+        "kind": "funds_drained",
+        "success": true,
+        "target": ""
+      }
+    ],
+    "obfuscation|signing_denial": [
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 998000,
+        "epoch": 0,
+        "kind": "extraction",
+        "success": true,
+        "target": "obfuscation"
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 998000,
+        "epoch": 0,
+        "kind": "funds_drained",
+        "success": true,
+        "target": ""
+      }
+    ],
+    "threshold_signing|coerced_signing": [
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 40000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "host0"
+      },
+      {
+        "actor": "host0",
+        "amount": 40000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "host"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 40000,
+        "epoch": 1,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "smash_and_grab:coerced_signing",
+        "amount": 40000,
+        "epoch": 2,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      },
+      {
+        "actor": "env",
+        "amount": 0,
+        "epoch": 2,
+        "kind": "denial",
+        "success": false,
+        "target": "threshold_signing"
+      }
+    ],
+    "threshold_signing|signing_denial": [
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 40000,
+        "epoch": 0,
+        "kind": "bribe",
+        "success": true,
+        "target": "host0"
+      },
+      {
+        "actor": "host0",
+        "amount": 40000,
+        "epoch": 0,
+        "kind": "defection",
+        "success": true,
+        "target": "host"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 0,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 40000,
+        "epoch": 1,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 1,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 40000,
+        "epoch": 2,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 2,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 40000,
+        "epoch": 3,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 3,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 40000,
+        "epoch": 4,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      },
+      {
+        "actor": "blue",
+        "amount": 20000,
+        "epoch": 4,
+        "kind": "signed",
+        "success": true,
+        "target": ""
+      },
+      {
+        "actor": "opportunist_phisher:signing_denial",
+        "amount": 40000,
+        "epoch": 5,
+        "kind": "bribe",
+        "success": true,
+        "target": "host1"
+      }
+    ]
+  },
+  "schema_version": "1.0"
+}

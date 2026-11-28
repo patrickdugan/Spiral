@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "rows.csv": "595124768d6b8f09500ae6a7c9c3c452d2073d43be794ce250f4e70b914f199c",
+    "summary.json": "9a72a57ce028941e454dd879314fbfdf6ba1a22ee72b5364d3a831dd3c30b2a8"
+  },
+  "combined_sha256": "2886aa989c5d15ca8eb8689fcb4a1dd72a089ae48acdbac7fa51382d4d132bf7",
+  "configuration_file": "configs/feral_custody.json",
+  "configuration_hash": "cdc4594d221309be388850b97453e65d58b96dfce18804b6df4e00c55ee9d0ae",
+  "experiment_id": "feral-custody-6-seeds",
+  "model_call": false,
+  "network": false,
+  "schema_version": "1.0"
+}

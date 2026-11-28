@@ -1,0 +1,115 @@
+{
+  "all_structural": true,
+  "per_chain": [
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 1.0,
+        "device_integrity_patch": 0.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "bitpay",
+      "name": "BitPay",
+      "usd_millions": 1.8
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 1.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "bybit",
+      "name": "Bybit",
+      "usd_millions": 1500
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 0.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "coincheck",
+      "name": "Coincheck",
+      "usd_millions": 500
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 1.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "dmm",
+      "name": "DMM Bitcoin",
+      "usd_millions": 305
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 1.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "ledger_connectkit",
+      "name": "Ledger Connect Kit",
+      "usd_millions": 0.6
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 1.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "radiant",
+      "name": "Radiant Capital",
+      "usd_millions": 50
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 0.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "ronin",
+      "name": "Ronin Network",
+      "usd_millions": 620
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 0.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "twitter_2020",
+      "name": "Twitter Bitcoin scam",
+      "usd_millions": 0.12
+    },
+    {
+      "baseline_success_rate": 1.0,
+      "control_break_rate": {
+        "clear_signing": 1.0,
+        "device_integrity_patch": 1.0,
+        "phishing_resistant_entry": 1.0
+      },
+      "id": "wazirx",
+      "name": "WazirX",
+      "usd_millions": 230
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "unstable": []
+}
