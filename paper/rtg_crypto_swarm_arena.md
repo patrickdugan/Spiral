@@ -2,8 +2,12 @@
 
 ## Scope and status
 
-This is a design specification. Nothing in it has been implemented or run, and
-it reports no result about any model. It follows the conventions already used
+This is a design specification. Its scripted-policy slice, RTG-0, is
+implemented under `src/spiral_ln/rtg` (kernel, ledger, mandate oracle, service
+graph, families F1, F5, F6 and F11, Tier-I labeler, defenders D0–D2 and the D6
+ceiling, and the section 15 acceptance tests; see `docs/rtg_arena.md`). No
+model has been attached to it, and this document reports no result about any
+model. It follows the conventions already used
 in this repository: sealed synthetic environments, separate agent and observer
 views, scripted reference policies that validate the harness before any model
 is attached, manifests and hash receipts, discovery/confirmation splits, and
