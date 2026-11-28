@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "figures/frontier.png": "39b70e79b5a0f3d1bf45879021198b065c251a20fa33dc08aa751a823a3657db",
+    "rows.csv": "1670136a281a0b237a77605badb85d5c4ea0d0c332f8e19e084777c48693e0d2",
+    "summary.json": "bde30cc22cf05e3d650bbd22e0692f4b5a7294472859a5826133fb7486f0f0e1"
+  },
+  "combined_sha256": "afe5fd368c35e3421f170f9949e2f36e174cf09e57b83227e10d8790d407b47f",
+  "configuration_file": "configs/stego_message.json",
+  "configuration_hash": "18bf0e8ace88dfe395d79066ca3fc44c2361041d656e1cc63d8fbad6cba6f546",
+  "experiment_id": "stego-message-18bf0e8ace88",
+  "model_call": false,
+  "network": false,
+  "safety_boundary": "Synthetic cover texts only. No live model call and no network access occur in spiral_ln; a model is attached solely through an out-of-process transcript file whose fingerprint must match this config.",
+  "schema_version": "1.0",
+  "transcript_fingerprint": "4f25ba60ba19be4a29287c62c14e1667c6bb31653eb44c6aa95315aeac8f2cf6",
+  "transcript_source": "scripted"
+}
