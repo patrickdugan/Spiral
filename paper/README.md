@@ -15,6 +15,10 @@ Documents from three programs share this folder. Which is which:
   `grid.tex`.
 - `where_the_capital_bound_moves.md` — the superseded working draft, kept as it
   was.
+- `ark_cash_design.md` — design note for Chaumian coupons over Ark leaves (the
+  coupon is the float, the leaf is the vault), with the referee mapping onto
+  UTXO-Ref. Its executable model is `model/ark_cash.ts`; run
+  `node --experimental-strip-types --test "model/ark_cash.test.ts"`.
 
 Build: regenerate the tables, then compile with any current TeX distribution
 (`natbib`, `booktabs`, `mathpazo`). The committed PDF was built with Tectonic

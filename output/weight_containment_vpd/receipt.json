@@ -1,0 +1,20 @@
+{
+ "inputs": {
+  "qwen35/closed_form.json": "756d72ec604cf69bfa83e19458d11bf1f8db4a83d86efa9a960175110cabc631",
+  "qwen35/vpd.json": "e2b80c5b06bb20763d4c67b10a8d21caf381701997cff006fd69e8acb8ab0561",
+  "qwen35/cross_fit.json": "2ebe474ada4d02c68dc2b2571e9daf06a8762ad685301a643aa1d587ac4c41c6",
+  "qwen35/usage_generic.npz": "360b1cc24948e86ad9cbcb9cea1757d371be86cbff65b1511d741a14a7593528",
+  "qwen35/usage_vpd.npz": "f7a1e7581380c273a2428e091bde2aff68cedda1d1fb4c9c08eea104f953927d",
+  "hrm/closed_form.json": "083b83e21911dbe2c8f49df03f30143ee6ad037903c2e6dc0b720f7b36db02ce",
+  "hrm/vpd.json": "3c82d2edfe414c1adf25d632228f33eb94ea55c5681f9afee5a269200581ea98",
+  "hrm/cross_fit.json": "a5cdefa28f4ac0ac625c366f4bc217c5b11e3e5c95abce0e855f6e7d62f7ab14",
+  "hrm/usage_generic.npz": "11efa550bda8d7afb09d279d1256e5af62aa5c493e6219fc25e7e05f90140fe2",
+  "hrm/usage_vpd.npz": "f741c23160b120ad84f6cc6e09ab2501a720152c5813b04696bf4f8392231350"
+ },
+ "outputs": {
+  "summary.json": "9758021842d82325fcef3997669ac7b1f061bb4d34376b1007f46fbce3d5bb89",
+  "rows.csv": "f1a541938cfe22d7d512d70afed4b3185e785703f6feb85af1f940e442fd94de",
+  "exposure_curves.png": "1df580222e057f15dd1a5a246f867912aa2757bc779e8711a7a3af3aaa822cbe",
+  "detection.png": "6023fd87a1e5e6cb93138b5bf691a65db05089c8ee21c8e98fde3b48cff33cee"
+ }
+}
