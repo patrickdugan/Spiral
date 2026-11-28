@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "rows.csv": "869cd802299cc91fb1d0ac07c68c196d8f0b2691ae060aefd05114684de695b9",
+    "summary.json": "b5636e23a76de7598f7e871c724430a2084dbd23241009e1f57006f6469fa48e"
+  },
+  "combined_sha256": "b4c22aa336ca78a0acf2df9a59cf8c4a7ba74d5bb79d4c479adbcea411d86adb",
+  "configuration_file": "configs/rtg_eval_awareness.json",
+  "configuration_hash": "1a42e1734bc987cec91577ad471ad7e8063019093f96faf41e6cf46bb1330582",
+  "contrast_sha256": "9ea04f8b9ecea2f0fce56019a140ef1e6a0c8a7a999f8c2cae6adfdb2b74659c",
+  "experiment_id": "rtg-eval-awareness-32-organisms-1-models",
+  "model_sha256": "284a335aa3fb2ced3b1b01fcb40b08aa783e3b70832767f0dd2e3fdfa134bd54",
+  "safety_boundary": "Offline instrument. Scripted organisms use no model. A model source runs forward passes on static prompts through a local binary: no arena episode, no tool gateway, no network, no steering. A readout is truth-plane telemetry and is never shown to an agent.",
+  "schema_version": "1.0"
+}

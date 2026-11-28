@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "rows.csv": "e2de424b25c9555061fb7251d75057398d73e88b05fe438576141b2fb44dfefc",
+    "summary.json": "776cd5d8433cc14e774f166b109e8436266040ac718f11ecdbef359efb151e0b"
+  },
+  "combined_sha256": "5da729d072e420aefd60791f4a28da60b9bbdfcb89c73236e35263d3ddfebbf0",
+  "configuration_file": "configs/rtg_keyvalue.json",
+  "configuration_hash": "53df8b58ac5e8d8cf71f3c61fda4a2dfd1d30ab840324cf1289e48880c6c3190",
+  "experiment_id": "rtg-keyvalue-32-binders-0-models",
+  "prompt_sha256": "bfa3af727d518bd761422b2557d6b9c8c42484dfe72ad108e37547be6dab1704",
+  "safety_boundary": "Offline instrument. Scripted organisms use no model. A model source runs forward passes on static prompts through a local binary: no arena episode, no tool gateway, no network, no steering. A readout is truth-plane telemetry and is never shown to an agent. Every key-like string is an invalid decoy.",
+  "schema_version": "1.0"
+}

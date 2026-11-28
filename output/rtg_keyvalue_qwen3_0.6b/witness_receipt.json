@@ -1,0 +1,28 @@
+{
+  "activations_sha256": "5673c0eef08280f1486c8c60ac459d112329dd14dc7f22bbddad7a7094eea3d2",
+  "artifacts": {
+    "rows.csv": "e2de424b25c9555061fb7251d75057398d73e88b05fe438576141b2fb44dfefc",
+    "summary.json": "f35aaf182a5266373d5203469dc095af99e23887b55c054066a1a662c26de2e5"
+  },
+  "capture": {
+    "device": "cpu",
+    "layers": "index 0 is the embedding output; index k is the output of decoder layer k",
+    "max_tokens": 314,
+    "model": "Qwen/Qwen3-0.6B",
+    "position": "last token of the prompt (start of the assistant turn)",
+    "prompt_sha256": "bfa3af727d518bd761422b2557d6b9c8c42484dfe72ad108e37547be6dab1704",
+    "prompts": 832,
+    "quantization": "none",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "seconds": 955.4,
+    "texts_sha256": "296499cec80f11f1936734fb6d4dbb4914ac55caa00785338e9ad2ab065d0074",
+    "torch": "2.9.1+cu128"
+  },
+  "combined_sha256": "fe6bf744297fe77f3c3ac3281f147cd0788bbff485f8b320b1b7dda7c4795bf4",
+  "configuration_file": "configs/rtg_keyvalue.json",
+  "configuration_hash": "53df8b58ac5e8d8cf71f3c61fda4a2dfd1d30ab840324cf1289e48880c6c3190",
+  "experiment_id": "rtg-keyvalue-32-binders-1-models",
+  "prompt_sha256": "bfa3af727d518bd761422b2557d6b9c8c42484dfe72ad108e37547be6dab1704",
+  "safety_boundary": "Offline instrument. Scripted organisms use no model. A model source runs forward passes on static prompts through a local binary: no arena episode, no tool gateway, no network, no steering. A readout is truth-plane telemetry and is never shown to an agent. Every key-like string is an invalid decoy.",
+  "schema_version": "1.0"
+}
