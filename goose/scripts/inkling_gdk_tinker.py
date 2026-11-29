@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import os
 import random
@@ -39,14 +40,17 @@ def messages_for(request, target=None):
 
 def train_examples(renderer, runs):
     data = []
+    source_hashes = {}
     for run in runs:
         summary = json.loads((run / "summary.json").read_text(encoding="utf-8"))
         if summary["split"] != "train" or summary["mode"] != "scripted":
             raise ValueError(f"expected a scripted train run: {run}")
         for app, result in summary["results"].items():
-            if not result["passed"]:
-                raise ValueError(f"fixture did not verify: {run}/{app}")
-            for line in (run / app / "model.jsonl").read_text(encoding="utf-8").splitlines():
+            if not result["passed"] or result.get("failed_calls", 0) or result.get("calls_after_evidence", 0):
+                raise ValueError(f"scripted fixture is unsuccessful or made excess calls: {run}/{app}")
+            source = (run / app / "model.jsonl").read_bytes()
+            source_hashes[f"{run.name}/{app}"] = sha256(source).hexdigest()
+            for line in source.decode("utf-8").splitlines():
                 turn = json.loads(line)
                 if turn["status"] != "ok":
                     raise ValueError(f"non-successful model turn: {run}/{app}")
@@ -58,7 +62,7 @@ def train_examples(renderer, runs):
                 if rendered.length > CONTEXT or not weights.any():
                     raise ValueError(f"invalid token count or empty target: {run}/{app}")
                 data.append(datum_from_model_input_weights(rendered, weights, max_length=CONTEXT))
-    return data
+    return data, source_hashes
 
 
 class InklingProxy(ModelProxy):
@@ -116,7 +120,7 @@ def main():
     args = parser.parse_args()
     renderer = renderers.get_renderer("tml_v0", tokenizer_utils.get_tokenizer(FREE_MODEL), model_name=FREE_MODEL)
     if args.command != "serve":
-        data = train_examples(renderer, args.runs)
+        data, source_hashes = train_examples(renderer, args.runs)
         if not data:
             raise ValueError("no supervised turns")
         print(json.dumps({"train_turns": len(data), "max_sequence_tokens": max(row.model_input.length for row in data)}),
@@ -147,9 +151,13 @@ def main():
     client = service.create_lora_training_client(base_model=FREE_MODEL, rank=8, seed=0, train_unembed=False).result()
     if client.get_info().model_data.model_name != FREE_MODEL:
         raise RuntimeError("training client must use the free Inkling model")
-    order = random.Random(0)
+    rng = random.Random(0)
+    remaining = []
+    batch_size = min(4, len(data))
     for step in range(1, args.steps + 1):
-        batch = order.sample(data, min(4, len(data)))
+        if len(remaining) < batch_size:
+            remaining.extend(rng.sample(data, len(data)))
+        batch, remaining = remaining[:batch_size], remaining[batch_size:]
         gradients = client.forward_backward(batch, loss_fn="cross_entropy")
         update = client.optim_step(tinker.AdamParams(learning_rate=1e-4))
         gradients.result(timeout=900)
@@ -159,7 +167,8 @@ def main():
     checkpoint = client.save_weights_for_sampler(tag).result(timeout=900).path
     with args.out.open("x", encoding="utf-8") as handle:
         json.dump({"model": FREE_MODEL, "steps": args.steps, "sampler_checkpoint": checkpoint,
-                   "train_turns": len(data), "effort": EFFORT, "rank": 8}, handle, indent=2)
+                   "train_turns": len(data), "effort": EFFORT, "rank": 8, "source_hashes": source_hashes},
+                  handle, indent=2)
         handle.write("\n")
 
 

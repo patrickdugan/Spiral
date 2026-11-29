@@ -59,3 +59,23 @@ The rank-8 pilot trained for four optimizer steps on seven supervised turns reco
 | Total | 569 | 531 | 4 |
 
 The adapter used 6.7% fewer completion tokens across the pilot. The 19,475 prompt tokens were identical in both arms, so total tokens fell by 0.2%. Both models followed YaRN-MCP's `search` with `get_conversation` after the reference was already visible in the first result. The Pocket Goblin increase and unchanged call counts leave the harness-efficiency effect unresolved. These are development measurements from one task root per app.
+
+## Expanded evidence-use benchmark
+
+The three profiles distinguish an answer available after one retrieval, an answer that needs follow-up evidence, and an answer already provided by the user. The profile is a fixture setting. The model receives the task and the app's regular context. For Pocket Goblin, the harness still assembles its packet before inference on lookup and follow-up tasks. The provided-answer fixture sets `--no-packet` in both arms to measure model behavior with retrieval disabled by the host.
+
+| Profile | Pocket Goblin | YaRN-MCP | Storyworld | BitAgent |
+| --- | --- | --- | --- | --- |
+| `lookup` | One symbol in the compact packet | Search snippet with the answer | World summary with the answer | One read-only product lookup |
+| `followup` | Two symbols across files | Search identifies the conversation and a second read supplies the answer | List an encounter, then read its scene card | Read two product documents for two requested fields |
+| `provided` | Copy a user-supplied reference | Same reference task with an archive available | Same reference task with world tools available | Same reference task with read-only product tools available |
+
+The comparison uses vanilla Inkling and one rank-8 adapter fitted for 24 steps at `1e-4`, with effort `0.2` in both arms. The adapter trains on 42 supervised turns from two scripted instances of each profile. Training accepts only successful scripted turns with zero failed calls and zero calls after sufficient evidence. The manifest stores the source transcript hashes, and the shuffled batches cover all examples before repeating them.
+
+Use `--profile lookup|followup|provided`, `--fixture 0|1`, and `--jobs 4` with the commands above. The comparison script accepts alternating base and adapter summary paths for multiple profile pairs. It rejects mismatched profiles, fixture IDs, app sets, and packet budgets.
+
+### Test readout fixed before live test sampling
+
+Evaluate both model arms on all four apps, all three profiles, and test fixtures 0 and 1. These 24 paired cases cover 12 app/profile families. The fixtures change names and labels and introduce decoys in the code and archive, a different Storyworld field or encounter, and a different BitAgent lookup tool. Alternating labels within the same family does not add independent families. The scripted test control validates that each reference action can recover its answer via the actual app. The live test data stays out of training.
+
+The primary readout is verified task success paired by case. For an efficiency gain, the adapter must preserve every case that vanilla passes, use fewer total measured prompt plus completion tokens, and avoid increasing failed calls or calls made after all required evidence has reached the model. Secondary readouts are completed model turns, prompt and completion tokens separately, and Pocket Goblin's separate local retrieval counts. The result describes these fixtures. The run does not estimate production-wide accuracy or causal transfer across new application domains.

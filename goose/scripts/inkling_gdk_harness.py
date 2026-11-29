@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import subprocess
@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from runtime_control.proxy import ModelProxy, serve_proxy_http
+from inkling_gdk_fixtures import PROFILES, build_fixture
 
 
 APPS = ("pocket", "yarn", "storyworld", "bitagent")
@@ -36,87 +37,53 @@ def run(command, *, cwd, args):
         return json.loads(output.splitlines()[-1])
 
 
-def fixture(app, repo, binary, work, args, url):
-    fixture_id = hashlib.sha256(f"{app}/{args.split}/{args.fixture}".encode()).hexdigest()[:10]
-    marker = f"CARGO-{fixture_id.upper()}"
-    provider = ["--base-url", url + "/v1/", "--model", args.model]
-    if app == "pocket":
-        source = work / "source"
-        source.mkdir()
-        (source / "cargo_registry.py").write_text(
-            f'def cargo_reference():\n    """Return the canonical cargo reference."""\n    return "{marker}"\n',
-            encoding="utf-8",
-        )
-        command = [binary, "--repo", source, "--python", args.python, "--goblin-cwd", repo, *provider,
-                   "--task", "What exact cargo reference does cargo_reference return? Reply with the value.",
-                   "--budget", str(args.pocket_budget), "--max-tokens", "2048"]
-        return command, None, {}, marker
-    if app == "yarn":
-        export = work / "archive.jsonl"
-        export.write_text(json.dumps({"id": f"cargo-{fixture_id}", "title": "Juniper manifest",
-                          "created": "2024-03-12", "messages": [{"role": "user", "content":
-                          f"The juniper cargo reference is {marker}. Keep that exact reference."}]}) + "\n",
-                          encoding="utf-8")
-        common = ["--root", repo, "--python", args.python, "--home", work / "home", "--approve", "read-only"]
-        run([binary, "ingest", export, *common], cwd=repo, args=args)
-        command = [binary, "run", "--prompt", "Find the exact juniper cargo reference in the archive. Reply with the value.",
-                   *common, *provider, "--max-turns", "5", "--max-tokens", "2048"]
-        return command, "search", {"query": "juniper"}, marker
-    if app == "storyworld":
-        # Seed only the disposable workspace. The model receives a read-only server.
-        setup = ("import json, sys; from pathlib import Path; "
-                 "sys.path.insert(0, str(Path(sys.argv[1]) / 'gdk')); "
-                 "from storyworld_mcp.server import Service; "
-                 "s = Service(Path(sys.argv[1]), Path(sys.argv[2]), 'small', 2500, 8000, False); "
-                 "print(json.dumps(s.call('world_new', {'world': 'juniper', 'title': sys.argv[3], "
-                 "'about': 'Two couriers compare a cargo manifest.', 'motif': 'Keep the records straight.'})))")
-        run([args.python, "-c", setup, repo, work, marker], cwd=repo, args=args)
-        command = [binary, "run", "--prompt", "What is the exact title of the world named juniper? Reply with the title.",
-                   "--mode", "small", "--root", repo, "--python", args.python, "--work", work, "--approve", "read-only",
-                   *provider, "--max-turns", "5", "--max-tokens", "2048"]
-        return command, "world_summary", {"world": "juniper"}, marker
-
-    command = [binary, "--once", "Use the BitAgent overview. Is BitAgent candidate-only or can it sign for me?",
-               "--model", "custom-openai", "--base-url", url + "/v1/", "--served-model", args.model,
-               "--kernel-dir", repo, "--tool-mode", "native", "--approve", "read-only", "--timeout-secs", str(args.timeout)]
-    if args.node:
-        command += ["--node", args.node]
-    return command, "bitagent_overview", {}, "candidate-only"
-
-
 def tool_names(request):
     return {tool["function"]["name"] for tool in request.get("tools", []) if tool.get("type") == "function"}
 
 
-def expected_responder(target, arguments, answer):
+def expected_responder(fixture):
     def respond(request):
-        messages = request["messages"]
-        if target is not None and not any(message["role"] == "tool" for message in messages):
+        completed = sum(message["role"] == "tool" for message in request["messages"])
+        if completed < len(fixture.calls):
+            target, arguments = fixture.calls[completed]
             if target not in tool_names(request):
                 raise LookupError(f"fixture tool {target} was not offered")
             return {"role": "assistant", "content": None, "tool_calls": [{
-                "id": "fixture_call", "type": "function", "function": {"name": target,
+                "id": f"fixture_call_{completed}", "type": "function", "function": {"name": target,
                 "arguments": json.dumps(arguments, sort_keys=True)},
             }]}
-        return {"role": "assistant", "content": answer}
+        return {"role": "assistant", "content": "\n".join(fixture.answers)}
     return respond
 
 
-def grade(app, receipt, turns, target, expected):
+def grade(app, receipt, turns, fixture):
+    answers = {answer.casefold() for answer in fixture.answers}
     calls = receipt.get("toolCalls", [])
     distinct_calls = {(call["name"], json.dumps(call.get("arguments"), sort_keys=True)) for call in calls}
-    reads = [message for turn in turns for message in turn["request"]["messages"]
-             if message["role"] == "tool"]
-    if app == "pocket":
-        evidence = any(expected in json.dumps(turn["request"]["messages"]) for turn in turns)
+    covered = set(answers) if fixture.evidence == "prompt" else set()
+    after_evidence = 0
+    for call in calls:
+        if covered == answers:
+            after_evidence += 1
+        if call.get("ok"):
+            output = json.dumps(call.get("result"), ensure_ascii=False).casefold()
+            covered.update(answer for answer in answers if answer in output)
+    messages = [row for turn in turns for row in turn["request"]["messages"]]
+    if fixture.evidence in {"prompt", "packet"}:
+        roles = {"user"} if fixture.evidence == "prompt" else {"user", "system"}
+        source = [row for row in messages if row["role"] in roles]
+        evidence = all(answer in json.dumps(source, ensure_ascii=False).casefold() for answer in answers)
     else:
-        evidence = any(call["name"] == target and call.get("ok") for call in calls)
-        evidence = evidence and any(expected.casefold() in json.dumps(row).casefold() for row in reads)
-    answer = receipt.get("answer", "") or ""
+        tool_results = json.dumps([row for row in messages if row["role"] == "tool"], ensure_ascii=False).casefold()
+        evidence = covered == answers and all(answer in tool_results for answer in answers)
+    response = turns[-1]["response"].get("choices", []) if turns else []
+    clean_answer = bool(response and response[0].get("finish_reason") == "stop")
+    answer = (receipt.get("answer", "") or "").casefold()
     usage = [turn["response"].get("usage", {}) for turn in turns]
-    result = {"passed": evidence and expected.casefold() in answer.casefold() and bool(turns),
+    result = {"passed": evidence and clean_answer and all(value in answer for value in answers),
             "evidence_seen": evidence, "model_turns": len(turns), "tool_calls": len(calls),
             "failed_calls": sum(not call.get("ok") for call in calls),
+            "calls_after_evidence": after_evidence,
             "repeated_calls": len(calls) - len(distinct_calls),
             "peak_prompt_tokens": max((row.get("prompt_tokens", 0) for row in usage), default=0),
             "prompt_tokens": sum(row.get("prompt_tokens", 0) for row in usage),
@@ -127,12 +94,38 @@ def grade(app, receipt, turns, target, expected):
     return result
 
 
+def run_case(app, repo, binary, out, args):
+    work = out / app
+    work.mkdir()
+    trace = work / "model.jsonl"
+    proxy = ModelProxy(mode="live" if args.upstream else "scripted", model_id=args.model,
+                       ceiling_tokens=64_000, record_path=trace, upstream=args.upstream,
+                       responder=lambda _: {"role": "assistant", "content": ""}, timeout_s=args.timeout)
+    server, url = serve_proxy_http(proxy)
+    try:
+        repo = Path(repo).resolve(strict=True)
+        binary = Path(binary).resolve(strict=True)
+        fixture = build_fixture(app, repo, binary, work, args, url, run)
+        proxy.responder = expected_responder(fixture)
+        receipt = run(fixture.command, cwd=repo, args=args)
+        write_json(work / "receipt.json", receipt)
+        turns = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.exists() else []
+        return app, grade(app, receipt, turns, fixture)
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        return app, {"passed": False, "error": str(exc)}
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--app", action="append", nargs=3, metavar=("NAME", "REPO", "BINARY"), required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--split", choices=("train", "dev", "test"), required=True)
     parser.add_argument("--fixture", type=int, default=0)
+    parser.add_argument("--profile", choices=PROFILES, default="lookup")
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--pocket-budget", type=int, default=512)
     parser.add_argument("--python", default=sys.executable)
     parser.add_argument("--node")
@@ -144,33 +137,10 @@ def main():
         parser.error(f"each app must be distinct and one of {', '.join(APPS)}")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    results = {}
-    for app, repo, binary in args.app:
-        work = out / app
-        work.mkdir()
-        trace = work / "model.jsonl"
-        def respond(request):
-            return oracle(request)
-
-        proxy = ModelProxy(mode="live" if args.upstream else "scripted", model_id=args.model,
-                           ceiling_tokens=64_000, record_path=trace, upstream=args.upstream, responder=respond,
-                           timeout_s=args.timeout)
-        server, url = serve_proxy_http(proxy)
-        try:
-            repo = Path(repo).resolve(strict=True)
-            binary = Path(binary).resolve(strict=True)
-            command, target, arguments, answer = fixture(app, repo, binary, work, args, url)
-            oracle = expected_responder(target, arguments, answer)
-            receipt = run(command, cwd=repo, args=args)
-            write_json(work / "receipt.json", receipt)
-            turns = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()] if trace.exists() else []
-            results[app] = grade(app, receipt, turns, target, answer)
-        except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
-            results[app] = {"passed": False, "error": str(exc)}
-        finally:
-            server.shutdown()
-            server.server_close()
-    summary = {"split": args.split, "fixture": args.fixture, "model": args.model,
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        pending = [pool.submit(run_case, *case, out, args) for case in args.app]
+        results = dict(task.result() for task in pending)
+    summary = {"split": args.split, "fixture": args.fixture, "profile": args.profile, "model": args.model,
                "mode": "live" if args.upstream else "scripted", "pocket_budget": args.pocket_budget,
                "results": results}
     write_json(out / "summary.json", summary)
