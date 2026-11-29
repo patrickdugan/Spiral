@@ -111,3 +111,23 @@ Use the parallel-call adapter for Pocket Goblin, YaRN-MCP, and BitAgent, and the
 Verify the selected combination end to end on fresh test fixtures 4 and 5, with all three profiles in each app. BitAgent now asks explicitly for step 1 of the named self-host plan along with the release stage. Use the paired success and efficiency gate above, and report how many clarified BitAgent cases pass in each arm. The test fixture families are the same as the prior rounds, with new synthetic sources and identifiers. Treat the readout as scoped to these app workloads.
 
 The two local checkpoint manifests are `results/gdk-policy-adapter.json` for the evidence-use adapter and `results/gdk-batch-adapter.json` for the parallel-call revision. Once both providers are running, pass the parallel-call URL as `--upstream` and the evidence-use URL as `--app-upstream storyworld <url>`. The run summary records the endpoint used for each app.
+
+### Confirmed app-specific result
+
+| App | Passed (vanilla / selected) | Total tokens (vanilla / selected) | Model-requested calls (vanilla / selected) |
+| --- | ---: | ---: | ---: |
+| Pocket Goblin | 6 / 6 | 1,372 / 969 | 0 / 0 |
+| YaRN-MCP | 6 / 6 | 30,601 / 25,311 | 8 / 6 |
+| Storyworld | 6 / 6 | 30,453 / 27,263 | 7 / 6 |
+| BitAgent | 6 / 6 | 53,516 / 52,515 | 7 / 7 |
+| **Total** | **24 / 24** | **115,942 / 106,058** | **22 / 19** |
+
+The selected setup used 8.5% fewer total tokens and preserved every correct answer. Model turns fell from 44 to 41. Calls after sufficient evidence fell from two to one, with zero failed calls in both arms. Pocket Goblin's savings came from shorter completions. Both models passed the clarified Android and Windows BitAgent follow-ups and issued the two independent reads in one assistant turn. [Benchmark implementation](scripts/inkling_gdk_harness.py)
+
+Raw app receipts and native model turns are in the local `results/gdk-selected-{base,new}-*` runs. The aggregated pairing is `results/gdk-selected-paired-test.json`. The fixture and route were frozen in commit `d575280` before live sampling. The 24 scripted reference cases and both scoring regression tests passed.
+
+### Use the selected adapter in the apps
+
+With both providers running, point Storyworld at `http://127.0.0.1:18644/v1/` and Pocket Goblin, YaRN-MCP, and BitAgent at `http://127.0.0.1:18645/v1/`. Pass `inkling-gdk-harness` as the model. For `bitagent-cli`, use `--model custom-openai --served-model inkling-gdk-harness`. The command-line prototypes use the same native Goose GDK tool loops as the benchmark.
+
+To restart a provider, read `sampler_checkpoint` from the corresponding local manifest and pass it to the `serve --checkpoint` command above. Use port `18644` for `gdk-policy-adapter.json` and port `18645` for `gdk-batch-adapter.json`.
