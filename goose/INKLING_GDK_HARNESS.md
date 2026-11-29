@@ -79,3 +79,20 @@ Use `--profile lookup|followup|provided`, `--fixture 0|1`, and `--jobs 4` with t
 Evaluate both model arms on all four apps, all three profiles, and test fixtures 0 and 1. These 24 paired cases cover 12 app/profile families. The fixtures change names and labels and introduce decoys in the code and archive, a different Storyworld field or encounter, and a different BitAgent lookup tool. Alternating labels within the same family does not add independent families. The scripted test control validates that each reference action can recover its answer via the actual app. The live test data stays out of training.
 
 The primary readout is verified task success paired by case. For an efficiency gain, the adapter must preserve every case that vanilla passes, use fewer total measured prompt plus completion tokens, and avoid increasing failed calls or calls made after all required evidence has reached the model. Secondary readouts are completed model turns, prompt and completion tokens separately, and Pocket Goblin's separate local retrieval counts. The result describes these fixtures. The run does not estimate production-wide accuracy or causal transfer across new application domains.
+
+### First expanded result and trace audit
+
+| Split | Tasks passed (vanilla / adapter) | Total tokens (vanilla / adapter) | Tool calls (vanilla / adapter) | Calls after sufficient evidence (vanilla / adapter) |
+| --- | ---: | ---: | ---: | ---: |
+| Test fixtures 0–1 | 24 / 24 | 121,752 / 110,236 | 22 / 18 | 2 / 0 |
+| Development fixtures 0–1 | 24 / 24 | 104,922 / 108,961 | 19 / 18 | 1 / 0 |
+
+The adapter used 9.5% fewer test tokens. It removed two unnecessary YaRN conversation reads and saved two Storyworld tool calls. It used 3.8% more total development tokens. The development traces show that vanilla grouped two independent BitAgent requests in a single assistant turn, while the trained adapter serialized them. The scorer also initially counted a correct YaRN answer as a miss because SQLite FTS had emitted `[CARGO]-…` in the search snippet. The table uses the corrected scorer and the original receipts. The scorer now reads snippet text and measures avoidable calls at the point where the model proposed them, so calls proposed together are measured before any of their results arrive.
+
+Local records are `results/gdk-policy-adapter.json` and `results/gdk-policy-regraded-{dev,test}.json`. No live model was resampled for the correction.
+
+### Parallel-call revision and fresh confirmation
+
+The revised rank-8 adapter uses the same 24-step training schedule and 40 supervised turns. BitAgent's independent read-only calls are grouped in one assistant turn. Search followed by a conversation read and encounter listing followed by a scene card remain separate turns, since the follow-up needs an identifier from the first result.
+
+Evaluate the new checkpoint and vanilla on fresh test fixtures 2 and 3, with all three profiles in every app. These add new code symbols, new archive and world names, the third Storyworld encounter, and Android and Windows BitAgent setup plans. Apply the same paired efficiency gate before drawing a conclusion and report the per-app deltas. Run development fixtures 0 and 1 as a diagnostic for the original BitAgent batching failure. Record whether the independent calls share an assistant turn. These cases are reused from the previous development readout, so they establish repair of the observed failure on those cases.

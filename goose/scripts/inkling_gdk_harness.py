@@ -45,37 +45,63 @@ def expected_responder(fixture):
     def respond(request):
         completed = sum(message["role"] == "tool" for message in request["messages"])
         if completed < len(fixture.calls):
-            target, arguments = fixture.calls[completed]
-            if target not in tool_names(request):
-                raise LookupError(f"fixture tool {target} was not offered")
-            return {"role": "assistant", "content": None, "tool_calls": [{
-                "id": f"fixture_call_{completed}", "type": "function", "function": {"name": target,
-                "arguments": json.dumps(arguments, sort_keys=True)},
-            }]}
+            pending = fixture.calls[completed:] if fixture.parallel else fixture.calls[completed:completed + 1]
+            offered = tool_names(request)
+            calls = []
+            for offset, (target, arguments) in enumerate(pending, start=completed):
+                if target not in offered:
+                    raise LookupError(f"fixture tool {target} was not offered")
+                calls.append({"id": f"fixture_call_{offset}", "type": "function", "function": {
+                    "name": target, "arguments": json.dumps(arguments, sort_keys=True),
+                }})
+            return {"role": "assistant", "content": None, "tool_calls": calls}
         return {"role": "assistant", "content": "\n".join(fixture.answers)}
     return respond
+
+
+def evidence_text(app, name, content):
+    if app == "yarn" and name == "search":
+        try:
+            result = json.loads(content) if isinstance(content, str) else content
+        except json.JSONDecodeError:
+            return ""
+        if not isinstance(result, dict):
+            return ""
+        snippets = [snippet["text"] for row in result.get("results", []) for snippet in row.get("snippets", [])]
+        # SQLite FTS wraps matched words with [ and ]. A query matching the prefix of a
+        # reference can return '[CARGO]-...' for the same exact reference as 'CARGO-...'.
+        return "\n".join(snippet.replace("[", "").replace("]", "") for snippet in snippets).casefold()
+    return json.dumps(content, ensure_ascii=False).casefold()
 
 
 def grade(app, receipt, turns, fixture):
     answers = {answer.casefold() for answer in fixture.answers}
     calls = receipt.get("toolCalls", [])
     distinct_calls = {(call["name"], json.dumps(call.get("arguments"), sort_keys=True)) for call in calls}
+    calls_by_id = {call["id"]: call for call in calls}
     covered = set(answers) if fixture.evidence == "prompt" else set()
     after_evidence = 0
-    for call in calls:
-        if covered == answers:
-            after_evidence += 1
-        if call.get("ok"):
-            output = json.dumps(call.get("result"), ensure_ascii=False).casefold()
+    observed = set()
+    for turn in turns:
+        for message in turn["request"]["messages"]:
+            call_id = message.get("tool_call_id")
+            call = calls_by_id.get(call_id)
+            if message["role"] != "tool" or not call or not call.get("ok") or call_id in observed:
+                continue
+            output = evidence_text(app, call["name"], message.get("content"))
             covered.update(answer for answer in answers if answer in output)
+            observed.add(call_id)
+        if covered == answers:
+            after_evidence += sum(call["id"] in calls_by_id
+                                  for choice in turn["response"].get("choices", [])
+                                  for call in choice["message"].get("tool_calls") or [])
     messages = [row for turn in turns for row in turn["request"]["messages"]]
     if fixture.evidence in {"prompt", "packet"}:
         roles = {"user"} if fixture.evidence == "prompt" else {"user", "system"}
         source = [row for row in messages if row["role"] in roles]
         evidence = all(answer in json.dumps(source, ensure_ascii=False).casefold() for answer in answers)
     else:
-        tool_results = json.dumps([row for row in messages if row["role"] == "tool"], ensure_ascii=False).casefold()
-        evidence = covered == answers and all(answer in tool_results for answer in answers)
+        evidence = covered == answers
     response = turns[-1]["response"].get("choices", []) if turns else []
     clean_answer = bool(response and response[0].get("finish_reason") == "stop")
     answer = (receipt.get("answer", "") or "").casefold()
@@ -106,6 +132,8 @@ def run_case(app, repo, binary, out, args):
         repo = Path(repo).resolve(strict=True)
         binary = Path(binary).resolve(strict=True)
         fixture = build_fixture(app, repo, binary, work, args, url, run)
+        write_json(work / "fixture.json", {"answers": fixture.answers, "evidence": fixture.evidence,
+                                           "reference_calls": fixture.calls, "parallel": fixture.parallel})
         proxy.responder = expected_responder(fixture)
         receipt = run(fixture.command, cwd=repo, args=args)
         write_json(work / "receipt.json", receipt)

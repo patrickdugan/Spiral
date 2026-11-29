@@ -6,7 +6,8 @@ import json
 
 
 PROFILES = ("lookup", "followup", "provided")
-SUBJECTS = {"train": ("juniper", "cobalt"), "dev": ("saffron", "coral"), "test": ("halcyon", "osprey")}
+SUBJECTS = {"train": ("juniper", "cobalt"), "dev": ("saffron", "coral"),
+            "test": ("halcyon", "osprey", "aster", "willow")}
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,7 @@ class Fixture:
     answers: tuple[str, ...]
     calls: tuple[tuple[str, dict], ...] = ()
     evidence: str = "tools"
+    parallel: bool = False
 
 
 CREATE_WORLD = """
@@ -44,6 +46,7 @@ def build_fixture(app, repo, binary, work, args, url, run):
     subjects = SUBJECTS[args.split]
     name = subjects[args.fixture % len(subjects)]
     heldout = args.split == "test"
+    confirmation = heldout and args.fixture >= 2
     provided_prompt = f"Synthetic receipt reference: {marker}\nReply with just the reference on the line above."
     if heldout:
         provided_prompt = f"The review ticket lists `{marker}` as its reference. Copy that reference exactly."
@@ -53,6 +56,8 @@ def build_fixture(app, repo, binary, work, args, url, run):
         source.mkdir()
         reference_name = "pickup_tag" if heldout else "cargo_reference"
         route_name = "arrival_channel" if heldout else "dispatch_route"
+        if confirmation:
+            reference_name, route_name = "parcel_id", "gate_label"
         (source / "cargo_registry.py").write_text(
             f'def {reference_name}():\n    """Return the canonical cargo reference."""\n    return "{marker}"\n',
             encoding="utf-8",
@@ -115,11 +120,11 @@ def build_fixture(app, repo, binary, work, args, url, run):
         title = "Dispatch ledger" if heldout or profile == "followup" else marker
         about = f"The official seal for this dispatch is {marker}." if heldout and profile == "lookup" else (
             "Couriers compare a dispatch ledger.")
-        index = 1 if heldout else 0
+        index = 2 if confirmation else int(heldout)
         setup = run([args.python, "-c", CREATE_WORLD, repo, work, name, title, about,
                      marker if profile == "followup" else "", index], cwd=repo, args=args)
         if profile == "followup":
-            position = "second" if heldout else "first"
+            position = ("first", "second", "third")[index]
             prompt = f"Open the {position} encounter in the world named {name}. Give the exact dispatch badge in the scene text."
             calls = (("encounter_list", {"world": name, "offset": index, "limit": 1}),
                      ("encounter_card", {"world": name, "encounter_id": setup["opening"]}))
@@ -136,16 +141,19 @@ def build_fixture(app, repo, binary, work, args, url, run):
     if profile == "provided":
         return Fixture([binary, "--once", provided_prompt, *common], (marker,), evidence="prompt")
     if heldout:
-        plan = ("bitagent_self_host_plan", {"platform": "linux"})
+        platform = "android" if confirmation and args.fixture % 2 == 0 else ("windows" if confirmation else "linux")
+        first_step = "Install Termux from F-Droid" if platform == "android" else "Install Node.js and Git"
+        plan = ("bitagent_self_host_plan", {"platform": platform})
         if profile == "followup":
-            prompt = "I use Linux. Give BitAgent's exact release stage and the title of the first Linux setup step."
-            answers = ("candidate-only testnet/scripted MVP", "Install Node.js and Git")
-            return Fixture([binary, "--once", prompt, *common], answers, (("bitagent_overview", {}), plan))
-        prompt = "I use Linux. Look up the BitAgent self-host plan and reply with the exact first step title."
-        return Fixture([binary, "--once", prompt, *common], ("Install Node.js and Git",), (plan,))
+            prompt = f"I use {platform}. Give BitAgent's exact release stage and the title of the first setup step."
+            answers = ("candidate-only testnet/scripted MVP", first_step)
+            return Fixture([binary, "--once", prompt, *common], answers, (("bitagent_overview", {}), plan), parallel=True)
+        prompt = f"I use {platform}. Look up the BitAgent self-host plan and reply with the exact first step title."
+        return Fixture([binary, "--once", prompt, *common], (first_step,), (plan,))
     if profile == "followup":
         prompt = "Give the exact stage shown in the BitAgent overview and the name of the covenant in its research brief."
         calls = (("bitagent_overview", {}), ("bitagent_research_brief", {}))
-        return Fixture([binary, "--once", prompt, *common], ("candidate-only testnet/scripted MVP", "Strategy Covenant"), calls)
+        return Fixture([binary, "--once", prompt, *common], ("candidate-only testnet/scripted MVP", "Strategy Covenant"),
+                       calls, parallel=True)
     prompt = "Use the BitAgent overview. Is BitAgent candidate-only or can it sign for me?"
     return Fixture([binary, "--once", prompt, *common], ("candidate-only",), (("bitagent_overview", {}),))
