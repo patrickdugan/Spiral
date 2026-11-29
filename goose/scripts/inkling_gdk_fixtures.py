@@ -7,7 +7,7 @@ import json
 
 PROFILES = ("lookup", "followup", "provided")
 SUBJECTS = {"train": ("juniper", "cobalt"), "dev": ("saffron", "coral"),
-            "test": ("halcyon", "osprey", "aster", "willow")}
+            "test": ("halcyon", "osprey", "aster", "willow", "delta", "bracken")}
 
 
 @dataclass(frozen=True)
@@ -146,6 +146,9 @@ def build_fixture(app, repo, binary, work, args, url, run):
         plan = ("bitagent_self_host_plan", {"platform": platform})
         if profile == "followup":
             prompt = f"I use {platform}. Give BitAgent's exact release stage and the title of the first setup step."
+            if args.fixture >= 4:
+                prompt = (f"Give the exact release stage from the BitAgent overview and the exact title of step 1 "
+                          f"of the {platform} self-host plan. Look up both sources.")
             answers = ("candidate-only testnet/scripted MVP", first_step)
             return Fixture([binary, "--once", prompt, *common], answers, (("bitagent_overview", {}), plan), parallel=True)
         prompt = f"I use {platform}. Look up the BitAgent self-host plan and reply with the exact first step title."

@@ -124,8 +124,9 @@ def run_case(app, repo, binary, out, args):
     work = out / app
     work.mkdir()
     trace = work / "model.jsonl"
-    proxy = ModelProxy(mode="live" if args.upstream else "scripted", model_id=args.model,
-                       ceiling_tokens=64_000, record_path=trace, upstream=args.upstream,
+    upstream = args.app_upstream.get(app, args.upstream)
+    proxy = ModelProxy(mode="live" if upstream else "scripted", model_id=args.model,
+                       ceiling_tokens=64_000, record_path=trace, upstream=upstream,
                        responder=lambda _: {"role": "assistant", "content": ""}, timeout_s=args.timeout)
     server, url = serve_proxy_http(proxy)
     try:
@@ -159,17 +160,27 @@ def main():
     parser.add_argument("--node")
     parser.add_argument("--model", default="inkling-gdk-harness")
     parser.add_argument("--upstream", help="loopback OpenAI-compatible endpoint, e.g. http://127.0.0.1:8093")
+    parser.add_argument("--app-upstream", action="append", nargs=2, default=[], metavar=("APP", "URL"),
+                        help="override the loopback endpoint for one app")
     parser.add_argument("--timeout", type=int, default=180)
     args = parser.parse_args()
     if any(app not in APPS for app, _, _ in args.app) or len({row[0] for row in args.app}) != len(args.app):
         parser.error(f"each app must be distinct and one of {', '.join(APPS)}")
+    app_names = {row[0] for row in args.app}
+    overrides = dict(args.app_upstream)
+    if len(overrides) != len(args.app_upstream) or not overrides.keys() <= app_names:
+        parser.error("each upstream override must name a distinct configured app")
+    if overrides and not args.upstream and overrides.keys() != app_names:
+        parser.error("either configure a live upstream for every app or use the scripted control")
+    args.app_upstream = overrides
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         pending = [pool.submit(run_case, *case, out, args) for case in args.app]
         results = dict(task.result() for task in pending)
     summary = {"split": args.split, "fixture": args.fixture, "profile": args.profile, "model": args.model,
-               "mode": "live" if args.upstream else "scripted", "pocket_budget": args.pocket_budget,
+               "mode": "live" if args.upstream or overrides else "scripted", "pocket_budget": args.pocket_budget,
+               "upstreams": {app: overrides.get(app, args.upstream) for app in sorted(app_names)},
                "results": results}
     write_json(out / "summary.json", summary)
     print(json.dumps(summary))

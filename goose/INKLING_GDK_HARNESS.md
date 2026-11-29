@@ -96,3 +96,18 @@ Local records are `results/gdk-policy-adapter.json` and `results/gdk-policy-regr
 The revised rank-8 adapter uses the same 24-step training schedule and 40 supervised turns. BitAgent's independent read-only calls are grouped in one assistant turn. Search followed by a conversation read and encounter listing followed by a scene card remain separate turns, since the follow-up needs an identifier from the first result.
 
 Evaluate the new checkpoint and vanilla on fresh test fixtures 2 and 3, with all three profiles in every app. These add new code symbols, new archive and world names, the third Storyworld encounter, and Android and Windows BitAgent setup plans. Apply the same paired efficiency gate before drawing a conclusion and report the per-app deltas. Run development fixtures 0 and 1 as a diagnostic for the original BitAgent batching failure. Record whether the independent calls share an assistant turn. These cases are reused from the previous development readout, so they establish repair of the observed failure on those cases.
+
+| Split | Tasks passed (vanilla / parallel-call adapter) | Total tokens (vanilla / adapter) | Tool calls (vanilla / adapter) |
+| --- | ---: | ---: | ---: |
+| Test fixtures 2–3 | 22 / 22 | 116,419 / 103,606 | 21 / 17 |
+| Development fixtures 0–1 | 24 / 24 | 104,922 / 106,078 | 19 / 20 |
+
+The parallel-call revision used 11.0% fewer test tokens and restored simultaneous BitAgent calls on both development follow-ups. The two test failures in each arm came from the same BitAgent wording. Both models interpreted “first setup step” as the first onboarding step and called the overview. The evaluator expected step 1 of the platform's self-host plan. The frozen totals retain those outcomes. Storyworld used more tokens in development under the parallel-call revision than under the earlier evidence-use adapter.
+
+### App-specific checkpoint selection fixed before sampling fixtures 4–5
+
+Use the parallel-call adapter for Pocket Goblin, YaRN-MCP, and BitAgent, and the earlier evidence-use adapter for Storyworld. Development traces support the Storyworld choice and the BitAgent batching fix. Across the four selected app results, development totals were 24 of 24 and 99,246 tokens, versus 24 of 24 and 104,922 for vanilla. Those numbers combine prior development measurements used for selection.
+
+Verify the selected combination end to end on fresh test fixtures 4 and 5, with all three profiles in each app. BitAgent now asks explicitly for step 1 of the named self-host plan along with the release stage. Use the paired success and efficiency gate above, and report how many clarified BitAgent cases pass in each arm. The test fixture families are the same as the prior rounds, with new synthetic sources and identifiers. Treat the readout as scoped to these app workloads.
+
+The two local checkpoint manifests are `results/gdk-policy-adapter.json` for the evidence-use adapter and `results/gdk-batch-adapter.json` for the parallel-call revision. Once both providers are running, pass the parallel-call URL as `--upstream` and the evidence-use URL as `--app-upstream storyworld <url>`. The run summary records the endpoint used for each app.
