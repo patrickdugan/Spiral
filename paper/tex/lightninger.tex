@@ -1,0 +1,25 @@
+\section{Conclusion: Lightninger as an application of the capital bounds}
+\label{sec:lightninger}
+
+The survey locates scarcity in directional channel stock, shared-output recovery, mint and bridge redemption, proof and dispute clocks, and the collateral backing executable market service. Faster execution can improve service within these constraints. The architectural objective is to make the funding and release of each scarce resource observable, to reduce needless occupation under matched guarantees, and to let independent suppliers compete on the cost of providing it.
+
+Lightninger is the proposed application of this framework: a Lightning-connected, verifiable central-limit-order-book backend with an explicit market mechanism for execution priority. The SatsHedgeZero case study supplies candidate components for BTC-settled derivatives, signed router budgets, graph-certified clearing and durable payment authority. The two designs have distinct tariff and sequencing proposals; their integration is a research objective rather than a deployed system.
+
+\paragraph{Execution and ordering.}
+The proposed backend uses a zero-protocol-fee standard execution lane with a declared delay, an optional express lane with protocol-owned pricing based on strictly lagged observations, and deterministic ordering of risk actions, eligible cancellations and executable orders. Admission and batch commitments must bind the applicable fee rule, eligibility clock and sequence; a cancellation is ordered only among messages eligible under the published timing rules. A proposer cannot prove that unseen messages were included merely by proving the validity of the selected batch. Censorship, withheld orders and out-of-band priority require independent inclusion and monitoring mechanisms. Sequencer compensation should be capped and auditable; the mechanism does not guarantee a competitive proposer market.
+
+\paragraph{Physical settlement and authority.}
+Each fill reserves its required margin and fees against authenticated balances. Router partitions and authorization grants must satisfy the joint feasibility constraints of Section~\ref{sec:rent-authority}; a hint about liquidity is not a reservation. A settlement adapter records exact transaction or channel-state lineage, durable dispatch claims, terminal evidence and actual reuse. Uncertain attempts continue to occupy authority; a checkpoint failure halts new dispatch in the affected scope. Cross-router clearing may reduce idle provisioning, subject to enforceable claims, atomicity, oracle and recovery constraints. Proof acceleration has economic value only through measured service or recovery improvements after its own costs.
+
+\paragraph{Maker rebates and the reserve bound.}
+Let $R_0$ denote independently funded rebate escrow, $F_t$ irrevocably settled contributions available by batch $t$, and $M_t$ authorized rebate payments charged to escrow. In a fixed asset and absent other debits, prefix solvency requires
+\[
+ R_0+\sum_{t\le n}F_t-\sum_{t\le n}M_t\ge0
+ \quad\text{for every prefix }n.
+\]
+Thus the minimum opening reserve for a fixed realized schedule is the maximum positive cumulative deficit, with an empty prefix included. This is another directional funding bound, now across time rather than across channel endpoints. Provisional fee receipts, delayed credits and promised future volume do not fund current rebates. A causal policy must limit eligible credits to the actually available escrow and preserve already authorized liabilities; admission rules, exact integer arithmetic and replay-safe identifiers are part of the specification. Cross-market pooling can reduce required opening reserve only under a shared currency, enforceable common authority and matched guarantees. Maker compensation must be evaluated for adverse selection, wash trading, concentration and actual executable depth.
+
+\paragraph{Validation programme.}
+Replay identical offered demand and fault traces across bilateral LN-DLC routing, router-local netting, multilateral clearing and the proposed market mechanism. Compare standard execution, fixed express pricing and causal adaptive pricing with and without prefunded maker rebates. Report delivery and execution quality, fees and their beneficiaries, capital-time by owner and asset, escrow deficits, rejected orders, market-maker inventory and markouts, concentration, and recovery under ambiguous transport and forced exits. Establish safety and service equivalence before comparing required stock. Validate deterministic state transitions and proof statements separately from the Bitcoin and Lightning authority enforcing actual settlement. No private empirical calibration is incorporated in this public draft; tariff settings, rebate eligibility, decentralized sequencing and end-to-end enforcement require independent qualification.
+
+The proposed backend therefore combines a programmable execution market with explicit accounting for the resources that enable settlement. Its success is a testable question about delivered service, enforceable claims and the amount and duration of capital required to support them.
