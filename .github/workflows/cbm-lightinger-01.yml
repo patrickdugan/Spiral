@@ -1,0 +1,25 @@
+name: CBM Lightinger reference
+on:
+  push:
+    paths:
+      - 'experiments/cbm-lightinger-01/**'
+      - '.github/workflows/cbm-lightinger-01.yml'
+  pull_request:
+    paths:
+      - 'experiments/cbm-lightinger-01/**'
+      - '.github/workflows/cbm-lightinger-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce deterministic reference receipt
+        run: |
+          node experiments/cbm-lightinger-01/run.mjs > "$RUNNER_TEMP/lightinger-results.json"
+          diff -u experiments/cbm-lightinger-01/results.json "$RUNNER_TEMP/lightinger-results.json"
