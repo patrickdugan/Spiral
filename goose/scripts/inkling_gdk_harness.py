@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Hermes-v-Goose" / "src"))
 from runtime_control.proxy import ModelProxy, serve_proxy_http
 from inkling_gdk_fixtures import PROFILES, build_fixture
 

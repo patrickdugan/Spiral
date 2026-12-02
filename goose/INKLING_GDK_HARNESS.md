@@ -13,7 +13,7 @@ The fixture scorer requires the expected answer and evidence that reached the mo
 
 ## Running the pilot
 
-From this checkout, supply each app's checkout and compiled binary. For BitAgent, pass the launch-kernel directory with its Node dependencies installed. Use a fresh `--out` for each execution. The app runner also accepts a subset of the four apps for debugging.
+Run the commands below from Spiral's `goose/` directory. The harness uses the model proxy in `../Hermes-v-Goose/src`. Supply each app's checkout and compiled binary. For BitAgent, pass the launch-kernel directory with its Node dependencies installed. Use a fresh `--out` for each execution. The app runner also accepts a subset of the four apps for debugging.
 
 ```powershell
 $apps = @(

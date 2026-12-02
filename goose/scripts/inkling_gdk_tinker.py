@@ -18,7 +18,7 @@ from tinker_cookbook.renderers.base import TrainOnWhat
 from tinker_cookbook.supervised.common import datum_from_model_input_weights
 from tinker_cookbook.third_party.openai_compat import openai_messages_to_tinker, tinker_messages_to_openai
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Hermes-v-Goose" / "src"))
 from runtime_control.proxy import ModelProxy, serve_proxy_http
 
 
