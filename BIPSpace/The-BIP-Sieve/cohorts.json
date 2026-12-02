@@ -1576,5 +1576,52 @@
   "historical_frame": "historical-frame.json",
   "objection_ledger": "objections.json",
   "portfolio_evidence": "portfolio-evidence.json",
-  "matched_experiment": "benchmarks/results.json"
+  "matched_experiment": "benchmarks/results.json",
+  "constructive_scope_controls": [
+    {
+      "episode_id": "nested_musig2_2026",
+      "family_id": "nested_musig2_wallet_interoperability",
+      "role": "prospective_non_consensus_scope_control",
+      "official_bip_number": null,
+      "proposal_pr": 2297,
+      "proposal_revision": "c0a867d8278921342e7603d70af25c10542da606",
+      "network_target": "Bitcoin mainnet under deployed Taproot rules",
+      "compatibility_class": "off_chain_signing_protocol",
+      "extra_consensus_dependencies": [],
+      "observed_outcome": "Open unnumbered proposal; wallet deployment unestablished",
+      "right_censored": true,
+      "include_in_elective_mainnet_capability_comparison": false,
+      "source_ids": [
+        "NMS2SPEC",
+        "NMS2PR",
+        "NMS2WALLET",
+        "NMS2VERSION",
+        "NMS2RECOVERY",
+        "NMS2REPLY",
+        "NMS2BIP390",
+        "NMS2BIP327",
+        "NMS2BIP327OLD",
+        "NMS2BIP327CHANGE"
+      ],
+      "observed_on": "2026-12-03",
+      "companion": {
+        "design_id": "nested_signer_descriptor_extension",
+        "status": "Prospective companion; reviewer asked about separate work; no assigned syntax or implementation established",
+        "extra_consensus_dependencies": [],
+        "software_dependencies": [
+          "NestedMuSig2",
+          "descriptor parser and derivation",
+          "signing and recovery tooling"
+        ],
+        "gates": {
+          "G1": "open",
+          "G2": "open",
+          "G3": "open",
+          "G4": "open",
+          "G5": "open",
+          "G6": "open"
+        }
+      }
+    }
+  ]
 }

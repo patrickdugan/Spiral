@@ -659,6 +659,76 @@
       "kind": "portfolio_primary_source",
       "observed_on": "2026-11-13",
       "repository_commit": "188e2d78fbb623a12a42772120a2aa4e437905c1"
+    },
+    "NMS2SPEC": {
+      "title": "Beulah Evanjalin, proposed NestedMuSig2 specification",
+      "url": "https://github.com/BEULAHEVANJALIN/bips/blob/c0a867d8278921342e7603d70af25c10542da606/bip-nested-musig2.mediawiki",
+      "kind": "proposed_specification",
+      "repository_commit": "c0a867d8278921342e7603d70af25c10542da606",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2PR": {
+      "title": "NestedMuSig2 proposal, bitcoin/bips PR 2297",
+      "url": "https://github.com/bitcoin/bips/pull/2297",
+      "kind": "proposal_review_thread",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2WALLET": {
+      "title": "Edil Medeiros, nested signer descriptor question",
+      "url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4772233186",
+      "kind": "primary_participant_message",
+      "published_on": "2026-12-02",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2VERSION": {
+      "title": "Edil Medeiros, versioned specification dependency",
+      "url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4771911703",
+      "kind": "primary_participant_message",
+      "published_on": "2026-12-02",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2RECOVERY": {
+      "title": "Edil Medeiros, upgrade and spendability concern",
+      "url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4772314669",
+      "kind": "primary_participant_message",
+      "published_on": "2026-12-02",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2REPLY": {
+      "title": "Beulah Evanjalin, incremental review and depth guidance",
+      "url": "https://github.com/bitcoin/bips/pull/2297#issuecomment-7139503882",
+      "kind": "primary_participant_message",
+      "published_on": "2026-11-24",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2BIP390": {
+      "title": "BIP390 v0.2.0, musig() Descriptor Key Expression",
+      "url": "https://github.com/bitcoin/bips/blob/61a775497f821b5e985c132c3d5a01f9272d9d60/bip-0390.mediawiki",
+      "kind": "official_specification",
+      "repository_commit": "61a775497f821b5e985c132c3d5a01f9272d9d60",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2BIP327": {
+      "title": "BIP327 v1.0.5, pinned MuSig2 specification",
+      "url": "https://github.com/bitcoin/bips/blob/61a775497f821b5e985c132c3d5a01f9272d9d60/bip-0327.mediawiki",
+      "kind": "official_specification",
+      "repository_commit": "61a775497f821b5e985c132c3d5a01f9272d9d60",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2BIP327OLD": {
+      "title": "BIP327 v1.0.4 in NestedMuSig2 checkout",
+      "url": "https://github.com/BEULAHEVANJALIN/bips/blob/c0a867d8278921342e7603d70af25c10542da606/bip-0327.mediawiki",
+      "kind": "official_specification_snapshot",
+      "repository_commit": "c0a867d8278921342e7603d70af25c10542da606",
+      "observed_on": "2026-12-03"
+    },
+    "NMS2BIP327CHANGE": {
+      "title": "BIP327 v1.0.5 update",
+      "url": "https://github.com/bitcoin/bips/commit/61a775497f821b5e985c132c3d5a01f9272d9d60",
+      "kind": "repository_change",
+      "repository_commit": "61a775497f821b5e985c132c3d5a01f9272d9d60",
+      "published_on": "2026-11-16",
+      "observed_on": "2026-12-03"
     }
   }
 }
