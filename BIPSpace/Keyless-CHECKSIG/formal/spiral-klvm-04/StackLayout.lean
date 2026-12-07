@@ -32,7 +32,8 @@ theorem preparedPick {A : Type} (prepared above : List A)
   have h := extractSplit (prepared ++ above) x (below ++ pending)
   simp only [List.length_append] at h
   rw [Nat.add_comm] at h
-  simp only [pickAt,h,Option.map_some]
+  simp only [pickAt,h]
+  rfl
 
 theorem preparedRoll {A : Type} (prepared above : List A)
     (x : A) (below pending : List A) :
@@ -42,7 +43,8 @@ theorem preparedRoll {A : Type} (prepared above : List A)
   have h := extractSplit (prepared ++ above) x (below ++ pending)
   simp only [List.length_append] at h
   rw [Nat.add_comm] at h
-  simp only [rollAt,h,Option.map_some]
+  simp only [rollAt,h]
+  rfl
 
 -- Equivalent mathematical rank for a live, unique slot in the source's
 -- present-ID bitmap. The pinned Fenwick implementation itself is not
