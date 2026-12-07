@@ -1,0 +1,58 @@
+{
+  "schema": "spiral-klvm08-source-v1",
+  "source_pins": [
+    {
+      "repo": "Bitcoin-Wildlife-Sanctuary/rust-bitcoin-m31",
+      "ref": "551735b3efa7dc79698cb55d9b17149a39b7768e",
+      "path": "src/cm31.rs",
+      "blob": "05e8955627b77441875c83d625aad4eba8609a3c",
+      "id": "cm_gadget",
+      "anchors": [
+        "OP_ROT m31_add",
+        "OP_ROT OP_SWAP m31_sub",
+        "OP_SWAP m31_neg"
+      ]
+    },
+    {
+      "repo": "Bitcoin-Wildlife-Sanctuary/rust-bitcoin-m31",
+      "ref": "551735b3efa7dc79698cb55d9b17149a39b7768e",
+      "path": "src/qm31.rs",
+      "blob": "4d1026aebbfc29b99aab6e92172f08a319959e06",
+      "id": "qm_gadget",
+      "anchors": [
+        "pub fn qm31_add()",
+        "pub fn qm31_sub()",
+        "pub fn qm31_neg()",
+        "{ 4 - i } OP_ROLL"
+      ]
+    },
+    {
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/cm31.rs",
+      "blob": "29d314fbe7503eada7ae1776c30739bb2f9bdae2",
+      "id": "cm_dsl",
+      "anchors": [
+        "vec![self.imag.variable, self.real.variable]",
+        "let imag = &self.imag + &rhs.imag;",
+        "let real = &self.real - &rhs.real;",
+        "let imag = -&self.imag;"
+      ]
+    },
+    {
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/qm31.rs",
+      "blob": "1905a118f8c99274a8c16e97d6247aaf87a200b7",
+      "id": "qm_dsl",
+      "anchors": [
+        "self.second.imag.variable,",
+        "self.first.real.variable,",
+        "let second = &self.second + &rhs.second;",
+        "let first = &self.first - &rhs.first;",
+        "let first = -(&self.first);"
+      ]
+    }
+  ],
+  "production": "disabled"
+}
