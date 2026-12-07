@@ -35,7 +35,9 @@ def table (a : Int) : Digit → Int
 theorem tableCanonical (a : Int) (ha : canonical a) (d : Digit) :
     canonical (table a d) := by
   cases d with
-  | zero => decide
+  | zero =>
+    change (0 : Int) ≤ 0 ∧ (0 : Int) < 2147483647
+    constructor <;> decide
   | one => exact ha
   | two => exact resultRange a a ha ha
   | three => exact resultRange (result a a) a (resultRange a a ha ha) ha
@@ -122,7 +124,8 @@ theorem scanFromZero (a : Int) (ds : List Digit)
     (ha : canonical a) :
     scan a ds 0 = (a*digitPrefix ds 0)%modulus := by
   apply scanRefinement a ds 0 0 ha
-  · decide
+  · change (0 : Int) ≤ 0 ∧ (0 : Int) < 2147483647
+    constructor <;> decide
   · simp [modulus]
 
 end SpiralKLVM09
