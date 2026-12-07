@@ -1,0 +1,3 @@
+# SPIRAL-KLVM-05 review gate
+
+Replay the stack planning lemmas and finite source-shaped audit. The new lemmas assume descending persistent IDs and correct primitive-local effects. Identify and independently review a narrowly scoped actual upstream primitive's typed semantic and stack contract. Validate runtime decoding, admissible range, abort behavior, and preservation of declared persistent layout; report any unavailable correspondence rather than promoting logical labels to runtime correctness. Review complex generators and wrapper temporary-stack boundaries separately. Public AIR and proof soundness remain open. No transaction generation, signing, cryptographic search, activation, or real funds; push source-grounded defensive review and CI receipts to Spiral.

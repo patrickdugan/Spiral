@@ -1,0 +1,72 @@
+{
+  "schema": "spiral-klvm04-stack-audit-v1",
+  "parent": "090a31bc85c989c57333b15d6b49d6a195f03c8d",
+  "source_pins": [
+    {
+      "id": "compiler",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/compiler.rs",
+      "blob": "4932b4f8715984cec915acfb623d5cbbe44da9c4",
+      "anchors": [
+        "last_visit[i] = cur_time;",
+        "let distance = pos + i;",
+        "inputs[i + 1..].contains(&input_idx)",
+        "!output.contains(&input_idx)",
+        "output_list_rev[i..].contains(&idx)",
+        "let elements_in_stack = stack.get_num_elements_in_stack()?;",
+        "// recover the output from the altstack"
+      ]
+    },
+    {
+      "id": "stack",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/stack.rs",
+      "blob": "947f0cedee64d735a4b430e653679ad2794137e9",
+      "anchors": [
+        "self.bitmap[idx] = StackElementStatus::PRESENT;",
+        "self.bitmap[idx] = StackElementStatus::PULLED;",
+        "self.fenwick_tree.sum(idx..self.size)?",
+        "Ok((sum - 1) as usize)"
+      ]
+    },
+    {
+      "id": "constraint_system",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/constraint_system.rs",
+      "blob": "1b4a892b101ec3d0dab7604e0ce56a012395d97d",
+      "anchors": [
+        "self.memory_last_idx += 1;",
+        "TraceEntry::RequestHint(idx)",
+        "TraceEntry::DeclareOutput(idx)",
+        "TraceEntry::SystemOutput(index)"
+      ]
+    },
+    {
+      "id": "generator",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/script_generator.rs",
+      "blob": "7ce48f0f7d6e3a46494d1e23b51a398082f10cea",
+      "anchors": [
+        "ScriptGenerator::Simple(f) => Ok(f())",
+        "ScriptGenerator::Complex(f) => f(stack, options)"
+      ]
+    }
+  ],
+  "scope": "abstract label-stack planning and source inspection",
+  "status": {
+    "abstract_operand_selection": "conditional_lean",
+    "last_use_preservation": "conditional_lean",
+    "abstract_output_order": "conditional_lean",
+    "finite_source_shaped_planner": "tested",
+    "actual_fenwick_and_stack_correspondence": "open",
+    "primitive_stack_effect_refinement": "open",
+    "runtime_byte_and_arithmetic_refinement": "open",
+    "resource_peak_and_wrapper_altstack": "open",
+    "public_statement_relation": "open",
+    "production": "disabled"
+  }
+}

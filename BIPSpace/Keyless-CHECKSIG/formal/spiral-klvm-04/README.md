@@ -1,0 +1,29 @@
+# SPIRAL-KLVM-04: source-shaped stack layout and liveness audit
+
+Parent: [SPIRAL-KLVM-03](https://github.com/patrickdugan/Spiral/tree/090a31bc85c989c57333b15d6b49d6a195f03c8d/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-03), whose [two formal CI jobs](https://github.com/patrickdugan/Spiral/actions/runs/47745785703) were independently confirmed successful. This package addresses a narrow compiler-planning obligation. No changes to the upstream compiler, runtime primitives, consensus rules, application verifier or transaction implementation. All new executable models manipulate abstract integer labels only.
+
+## 1. Actual source mechanism
+
+The pinned [DSL compiler](https://github.com/Bitcoin-Wildlife-Sanctuary/dsl/blob/e6f986abd27aebfe76617e4017eb3a390a7fc984/src/compiler.rs#L20-L121) identifies each allocation's last visit, records system outputs, then stages the ordered input operands for each primitive. The [constraint system](https://github.com/Bitcoin-Wildlife-Sanctuary/dsl/blob/e6f986abd27aebfe76617e4017eb3a390a7fc984/src/constraint_system.rs#L124-L175) allocates monotone fresh IDs, distinguishes inputs, constants, hints and function outputs, and records the output indices. The [Stack model](https://github.com/Bitcoin-Wildlife-Sanctuary/dsl/blob/e6f986abd27aebfe76617e4017eb3a390a7fc984/src/stack.rs#L26-L65) tracks present/absent/pulled IDs and obtains a relative position from the Fenwick suffix count minus one.
+
+Under the invariant that persistent physical stack entries occur in descending live-ID order (top first), that suffix rank equals the number of persistent entries above a requested ID. For input operand i (zero based), the physical distance is rank + i because i already-prepared operand copies or moved values sit above the persistent entries. The new Lean lemmas prove the abstract rank identity and exact PICK/ROLL-like label movement for an arbitrary prepared prefix and pending suffix. They use ordinary lists rather than Rust or Bitcoin execution.
+
+The source chooses a move on last visit only if the same ID is not needed by another operand of the current primitive and is not a declared output. Future uses, current repeated operands and outputs therefore belong to the required set at every retirement point. Under that premise Lean proves removal preserves membership of all required IDs. The independent finite audit models this rule using a live-ID set and actual top-first list indexing. It checks the temporary operand prefix and the surviving persistent stack after every operand, plus pending hints. It uses a direct expected-retirement formula as a second check.
+
+## 2. Output collection detail
+
+The pinned [output collection loop](https://github.com/Bitcoin-Wildlife-Sanctuary/dsl/blob/e6f986abd27aebfe76617e4017eb3a390a7fc984/src/compiler.rs#L123-L173) traverses declared outputs in reverse and transfers them to a temporary stack before clearing the remaining main stack. Its conditional tests output_list_rev[i..].contains(&idx), a suffix including the current index. In that loop the condition is always true. This is a conservative copy-only collection rule; the comment describes a last-occurrence optimization that the current condition does not implement. No correctness or vulnerability conclusion about the full compiler follows. The current model preserves that rule and checks repeated outputs and their order. It does not patch the optimizer.
+
+Lean proves generic reverse collection and restoration order, with an arbitrary protected suffix in the temporary stack. The finite test also checks bottom-first pending hint movement. For the concrete compiler, the resource and layout theorem must additionally justify that all declared outputs remain present, exact runtime stack length matches the model, primitive-local temporary data are cleaned up, and the wrapper's protected altstack region remains untouched.
+
+## 3. Boundary of the proved theorem
+
+The ranked-stack proof is conditional on the persistent-order invariant and correct modeled primitive effects. In particular [ScriptGenerator::run](https://github.com/Bitcoin-Wildlife-Sanctuary/dsl/blob/e6f986abd27aebfe76617e4017eb3a390a7fc984/src/script_generator.rs) permits complex generators to mutate the planner's Stack. An arbitrary such generator is outside the abstract operand lemmas. The concrete refinement must relate each generator's emitted code and planner changes, native output allocations, all runtime admitted byte encodings and arithmetic, aborts, pending hints, and resource peaks. The Fenwick tree implementation is not mechanized here.
+
+The finite suite exhausts all subsets of a five-ID universe, operand/output tuples of lengths zero through four, and all required subsets for operand collection. This is 63,243 operand plans, 4,032 output plans and 36 bottom-hint configurations. It tests one collection operation at a time. It does not execute full compiled primitive traces, determine actual resource maxima, or establish typed runtime arithmetic.
+
+KLVM-03's public AIR and claimed-sum conditions remain open. KLVM-02's complete typed access-log closure and KLVM-01's proof-specific authorization binding also require concrete refinements. The correct next gate is a source-grounded audit of a bounded primitive's actual specification, stack effects and typed arithmetic, rather than a universal compiler claim. Keep application and block-execution evidence separate and production disabled.
+
+## Reproduce
+
+Run Lean 4.19.0: lean StackLayout.lean. Run python -m unittest test_stack_audit -v to verify four pinned source files and the label-only models. The workflow replays the existing 22 audited Lean declarations and 21 Python tests, then checks nine new declarations and seven tests. Historical native fixtures are not rerun. No real Script execution, signing, mining, activation or funds.
