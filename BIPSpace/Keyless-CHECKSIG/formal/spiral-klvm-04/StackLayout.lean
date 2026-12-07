@@ -32,7 +32,7 @@ theorem preparedPick {A : Type} (prepared above : List A)
   have h := extractSplit (prepared ++ above) x (below ++ pending)
   simp only [List.length_append] at h
   rw [Nat.add_comm] at h
-  simp [pickAt,h]
+  simp only [pickAt,h,Option.map_some]
 
 theorem preparedRoll {A : Type} (prepared above : List A)
     (x : A) (below pending : List A) :
@@ -42,7 +42,7 @@ theorem preparedRoll {A : Type} (prepared above : List A)
   have h := extractSplit (prepared ++ above) x (below ++ pending)
   simp only [List.length_append] at h
   rw [Nat.add_comm] at h
-  simp [rollAt,h]
+  simp only [rollAt,h,Option.map_some]
 
 -- Equivalent mathematical rank for a live, unique slot in the source's
 -- present-ID bitmap. The pinned Fenwick implementation itself is not
@@ -120,8 +120,8 @@ theorem pushEachOrder {A : Type} (xs st : List A) :
 
 -- In declared bottom-to-top output order, reverse collection into a
 -- separate temporary stack places the first output on its top.
-theorem reverseCollection {A : Type} (outputs protected : List A) :
-    pushEach outputs.reverse protected = outputs ++ protected := by
+theorem reverseCollection {A : Type} (outputs saved : List A) :
+    pushEach outputs.reverse saved = outputs ++ saved := by
   rw [pushEachOrder,List.reverse_reverse]
 
 -- Reading exactly the collected prefix and pushing it onto an empty
