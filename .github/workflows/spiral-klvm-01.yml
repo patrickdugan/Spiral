@@ -1,0 +1,48 @@
+name: Spiral KLVM-01 authorization specification
+on:
+  push:
+    branches: [research/spiral-klvm-01]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check pinned historical receipts and scope
+        run: |
+          set -euo pipefail
+          cd BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-01
+          python -m unittest test_evidence_audit -v
+          python evidence_audit.py | tee /tmp/spiral-klvm01.json
+          sha256sum /tmp/spiral-klvm01.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-klvm01-evidence
+          path: /tmp/spiral-klvm01.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check authorization and chain lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-01/Authorization.lean | tee /tmp/spiral-klvm01-lean.txt
+          if grep -q 'sorryAx\|Classical.choice' /tmp/spiral-klvm01-lean.txt; then exit 1; fi
+          test "$(wc -l < /tmp/spiral-klvm01-lean.txt)" -eq 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-klvm01-lean
+          path: /tmp/spiral-klvm01-lean.txt

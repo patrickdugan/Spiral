@@ -1,0 +1,85 @@
+{
+  "schema": "spiral-klvm01-evidence-v1",
+  "base": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+  "source_pins": [
+    {
+      "id": "draft",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/bip-keyless-checksig.md",
+      "blob": "883416ec28399ab7327793be9d438383e7c737d3"
+    },
+    {
+      "id": "chain",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/state-linked-verifier.md",
+      "blob": "5aeb1b1124491d2deacad6cd59518485c2613c09"
+    },
+    {
+      "id": "circle",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/results/circle-linked-core-2026-11-12.json",
+      "blob": "a07cb224036d5e80f21c493df5340a1cc85877be"
+    },
+    {
+      "id": "nova",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "BIPSpace/Keyless-CHECKSIG/results/native-core-nova-2026-11-12.json",
+      "blob": "f53f71960dba8ec6efe387c2b167844fc6b2b49a"
+    },
+    {
+      "id": "signet",
+      "ref": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+      "path": "Private Signet/RESULTS.md",
+      "blob": "b11749336a959ffa2f0b81678009c046fd98021e"
+    },
+    {
+      "id": "iob_readme",
+      "ref": "c1ff3ca490a37c5b57c4c10c577afcc7f13c95e7",
+      "path": "in-and-out-burger/README.md",
+      "blob": "214552693629b714124bf3bff3aff079bbd03c42"
+    },
+    {
+      "id": "iob_receipt",
+      "ref": "c1ff3ca490a37c5b57c4c10c577afcc7f13c95e7",
+      "path": "in-and-out-burger/results/keyless-regtest-proven.json",
+      "blob": "c7ed7decda8a38f1945d86b4221432994596a507"
+    }
+  ],
+  "ci": [
+    {
+      "run_id": 43168685081,
+      "scope": "linked Core interpreter fixture",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 45187341988,
+      "scope": "private Signet A/B",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 43195556843,
+      "scope": "separate Circle block/reorg/reindex branch",
+      "conclusion": "failure",
+      "failure": "test harness CScript.__add__ NotImplementedError during block assembly; complete replay not established"
+    },
+    {
+      "repo": "patrickdugan/jurassic-bitcoin",
+      "run_id": 47743369742,
+      "scope": "KLVM-12 mathematical baseline and source audit",
+      "conclusion": "success"
+    }
+  ],
+  "gates": {
+    "application_relation": "open",
+    "complete_statement_binding": "conditional",
+    "compiler_refinement": "open",
+    "proof_provenance_across_stages": "open",
+    "host_approved_iob": "reported_isolated_fixture",
+    "global_claim_history": "open",
+    "proof_parameters": "open",
+    "circle_block_replay": "failed_harness",
+    "activation": "research_only",
+    "production": "disabled"
+  },
+  "scope": "pinned-source audit and abstract specification; no native rerun"
+}

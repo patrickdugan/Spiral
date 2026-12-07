@@ -1,0 +1,3 @@
+# SPIRAL-KLVM-02 review gate
+
+Use this branch's authorization specification and pinned evidence. Prioritize proof-specific application-statement provenance and refinement of the existing staged verifier to the semantic Claim and Frame invariants. Review the exact upstream proof/transcript binding, compiler correspondence, input/output context coverage, and resource and availability limitations. Keep the host M16 fixed-approval route, native Nova receipt and patched Circle verifier separate. Record the failed historical block replay as an open gate until independently reproduced. No consensus activation, production deployment, new signing or transaction generation is part of this handoff. Push source-grounded review findings and CI receipts to Spiral.
