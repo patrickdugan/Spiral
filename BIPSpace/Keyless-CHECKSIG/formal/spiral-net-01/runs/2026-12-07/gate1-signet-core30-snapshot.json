@@ -1,0 +1,49 @@
+{
+  "schema": "spiral-net01-public-signet-observation-v1",
+  "observed_unix": 1796664511,
+  "observer": "sig-core30",
+  "chain": "signet",
+  "genesis": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+  "default_signet_challenge_hex": "512103ad5e0edad18cb1f0fc0d28a3d4f1f3e445640337489abb10404f2d1e086be430210359ef5021964fe22d6f8e05b2463c9540ce96883fe3b278760f048f5189f2e6c452ae",
+  "default_signet_challenge_sha256": "e7ca5a64c79122c334478abd9755f44388bf5e73863d06a3e3c2d81f71f12e24",
+  "custom_signetchallenge_passed": false,
+  "cli_sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c",
+  "node_start": {
+    "height": 269721,
+    "headers": 334184,
+    "hash": "000000095eabef215eddacaa0e57d56095cdb5f6efcfdfc35e6e660fe5272c92",
+    "chainwork": "000000000000000000000000000000000000000000000000000006e0aa004ee0",
+    "initialblockdownload": true,
+    "pruned": true,
+    "pruneheight": 269020,
+    "connections": 10,
+    "version": 300200,
+    "subversion": "/Satoshi:30.2.0/"
+  },
+  "checkpoints": {
+    "1": {
+      "blockhash": "00000086d6b2636cb2a392d45edc4ec544a10024d30141c9adf4bfd9de533b53",
+      "confirmations": 269724,
+      "time": 1598919121,
+      "body_validated": true
+    },
+    "100000": {
+      "blockhash": "0000008753108390007b3f5c26e5d924191567e147876b84489b0c0cf133a0bf",
+      "confirmations": 169728,
+      "time": 1658421183,
+      "body_validated": true
+    },
+    "200000": {
+      "blockhash": "0000007d60f5ffc47975418ac8331c0ea52cf551730ef7ead7ff9082a536f13c",
+      "confirmations": 69731,
+      "time": 1718390329,
+      "body_validated": true
+    }
+  },
+  "validated_tip_signet_commitment_ecc7daa2_present": true,
+  "node_reports_caught_up": false,
+  "wallet_accessed": false,
+  "broadcast_attempted": false,
+  "public_experimental_activation": false,
+  "scope": "Read-only stock Core 30.2 default public Signet observation (pruned, mid-IBD snapshot past assumevalid at height ~269k with full 334k header sync)."
+}

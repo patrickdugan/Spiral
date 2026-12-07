@@ -1,0 +1,45 @@
+{
+  "schema": "spiral-net01-observation-v1",
+  "observed_unix": 1796660930,
+  "chain": "testnet4",
+  "genesis": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+  "cli_sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c",
+  "node_start": {
+    "height": 165350,
+    "headers": 165350,
+    "hash": "00000000a5bf575c30ea620130e56841f30a4d9a5c32ce16ae7fe64e79fa2b1c",
+    "chainwork": "00000000000000000000000000000000000000000000106709b982db020ea9fa",
+    "initialblockdownload": false,
+    "pruned": true,
+    "connections": 8,
+    "version": 300200,
+    "subversion": "/Satoshi:30.2.0/"
+  },
+  "node_end": {
+    "height": 165350,
+    "hash": "00000000a5bf575c30ea620130e56841f30a4d9a5c32ce16ae7fe64e79fa2b1c"
+  },
+  "fixtures": [
+    {
+      "label": "historical_stock_musig2_funding",
+      "height": 162577,
+      "blockhash": "0000000000336b91a9b1db20cdd5b8d7e7c5441cd44ee4231cc2f66253b6c4d4",
+      "txid": "fb68d5fff4a97aadae48281dbd327a67692e65e5ac0e15872196aca9b7eb1ff8",
+      "reported_confirmations": 2774,
+      "status": "transaction_reported_in_block"
+    },
+    {
+      "label": "historical_stock_musig2_settlement",
+      "height": 162584,
+      "blockhash": "00000000007c96a56a9ec3a9c44f67d1a752172c3ff8415ad72bbcbca12bab1b",
+      "txid": "70890635794b97d8faefb0afe146b98b2cde1d094dfa613a5b9197730864597c",
+      "reported_confirmations": 2767,
+      "status": "transaction_reported_in_block"
+    }
+  ],
+  "all_transaction_membership_reported": true,
+  "node_reports_caught_up": true,
+  "wallet_accessed": false,
+  "broadcast_attempted": false,
+  "scope": "single node read-only observation; not independent cryptographic inclusion verification"
+}

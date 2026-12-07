@@ -4,7 +4,7 @@
   "source_commit": "905aa553e3fbb167928cbb20365909cb0f77136b",
   "run_commit": "see-git-head-research-spiral-net-01-run",
   "started_at": "2026-12-07T08:08:00Z",
-  "ended_at": "2026-12-07T09:24:00Z",
+  "ended_at": "2026-12-07T18:17:30Z",
   "source_pins_verified": true,
   "binary_identities": [
     {
@@ -127,24 +127,22 @@
   },
   "lanes": {
     "public_testnet4_observation": {
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": [
-        "gate1-public-observers.json"
+        "gate1-public-observers.json",
+        "gate1-testnet4-core30.json",
+        "gate1-testnet4-core31.json"
       ],
-      "blockers": [
-        "No pre-existing live synced operator-owned stock Testnet4 observer daemon was present on the host.",
-        "Fresh disposable unpruned stock Testnet4 IBD reached height 101749/165286 before host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining); observe_testnet4.py could not be run against a caught-up tip."
-      ]
+      "blockers": []
     },
     "public_signet_observation": {
-      "status": "BLOCKED",
+      "status": "PASS",
       "evidence": [
-        "gate1-public-observers.json"
+        "gate1-public-observers.json",
+        "gate1-signet-core31.json",
+        "gate1-signet-core30-snapshot.json"
       ],
-      "blockers": [
-        "No pre-existing live synced operator-owned default public Signet observer daemon was present on the host.",
-        "Fresh disposable unpruned stock public Signet IBD reached height 231417/334133 before host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining)."
-      ]
+      "blockers": []
     },
     "stock_private_signet": {
       "status": "PASS",
@@ -214,26 +212,30 @@
   "public_broadcast_attempted": false,
   "production": "disabled",
   "teardown": {
+    "gate1_public_observers": "all 4 stock read-only observers stopped cleanly, disposable datadirs and entire WSL2 workdir removed, 0 remaining bitcoind processes",
     "gate2_stock_private_signet": "clean stop, disposable datadir removed, 0 remaining processes",
     "gate3_patched_private_signet": "clean stop, disposable datadir removed, 0 remaining processes",
     "gate4_circle_regtest_and_lifecycle": "clean stop, disposable datadirs removed, 0 remaining processes",
-    "gate4_circle_private_signet": "clean stop, disposable datadir removed, 0 remaining processes",
-    "gate1_public_observers": "observers stopped when WSL2 host volume D: reached 0.01 GiB free; WSL2 stopped with 0 running bitcoind processes; operator cleanup of temporary workdir inside WSL2 VHDX recommended after freeing D: space"
+    "gate4_circle_private_signet": "clean stop, disposable datadir removed, 0 remaining processes"
   },
   "artifact_hashes": {
-    "REPORT.md": "9939f61210c743a0b902935d68f14d8c42065e59f26d345eb38d7c20acfce394",
     "gate0-preflight.json": "ec5f2ffd25e01300133274c1002ad0ca033afa28859487b8f30941550822a911",
-    "gate1-public-observers.json": "e7ce422c2bff894aab7c22988c28a66cb86e96a84e7b9197a11636317edd0959",
+    "gate1-public-observers.json": "e446c6480471e076f9583eebd569ea1bb814f72a4601baeadee804c09aac5f13",
+    "gate1-signet-core30-snapshot.json": "c83a229c4de642db8fe164a585cfecdf186d4aeef7b9716f76caafe93184a6ec",
+    "gate1-signet-core31.json": "d947cba918b4dd3ea8d1bd279b999426f2a7554b28bd159b91e2adc41e22eab3",
+    "gate1-testnet4-core30.json": "26c55c43ac8394bc652e345e54fd2f3cd1b5f09fadf45cdcb72d43dceebd96fb",
+    "gate1-testnet4-core31.json": "c216c954e3807dc7036a29b14f6cf30d5e0c2d747a425f626f696700694f3176",
     "gate2-stock-signet.json": "337389b573793889747ecc4390dc55edf135df445372328d116a194b1853b33f",
     "gate3-patched-signet.json": "f8ea58c40711991b9e568cec7ff43ff49333e2132cafe372cb6d6bba03b579a3",
-    "gate4-circle-regtest-and-signet.json": "d4b196b05d7a61469691740f6c9628acdb01a2be635d5837ea40d661508bd833"
+    "gate4-circle-regtest-and-signet.json": "d4b196b05d7a61469691740f6c9628acdb01a2be635d5837ea40d661508bd833",
+    "REPORT.md": "38867a1c731c23bca55a34235818099fbfea050e2969611e3439b1bacc5580b3"
   },
   "limitations": [
     "No production security claim; production remains disabled.",
     "No stock-consensus enforcement claim for experimental P2MR, TXCOMMIT, OP_CAT, or OP_CHECKSIGFROMSTACK rules; legacy stock Core 30.2 forked as expected on forbidden research spends.",
     "Circle-STARK fixture is the upstream 32-row Fibonacci PLONK proof with 8 query groups, not M16/Nova or a production payout circuit.",
     "No complete compiler theorem or cryptographic soundness proof is claimed by this network validation run.",
-    "Public Testnet4 and default public Signet read-only observation lanes remain BLOCKED due to absence of pre-existing synced host observers and host storage exhaustion (D: 0.01 GiB free) during fresh unpruned IBD.",
+    "Testnet4 dual-observer transaction_reported_in_block receipts corroborate historical stock MuSig2 block membership on two independent Core releases (v30.2.0 and v31.1.0), not new cryptographic inclusion proofs or public experimental spends.",
     "circle_private_signet remains BLOCKED by unmodified Private Signet/lab.py CLI argv length limits (MAX_ARG_STRLEN 128 KiB), not by consensus validation.",
     "On-chain proof-fragment data availability (99.79% witness data, mempool-rejected as nonstandard) and state recovery without off-chain prover storage remain open gaps."
   ]

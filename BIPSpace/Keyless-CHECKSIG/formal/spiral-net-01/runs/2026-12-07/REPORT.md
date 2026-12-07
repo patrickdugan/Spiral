@@ -6,12 +6,12 @@
 - **Production status:** `disabled` (`public_broadcast_attempted: false`, `public_experimental_activation: false`)
 - **Semantics preserved:** Zero modifications to existing prep files, verifier scripts, compiler, proof statements, arithmetic, or consensus rules.
 
-## Lane Verdicts
+## Lane Verdicts (8 `PASS`, 1 `BLOCKED`, 0 `FAIL`, 0 `NOT_RUN`)
 
 | Lane | Verdict | Summary |
 |---|---|---|
-| `public_testnet4_observation` | **BLOCKED** | No pre-existing live stock Testnet4 observer on host (archived Oct-2026 pruned datadir at height `157,341` excluded per Gate 0 ownership/height rules). Fresh owned stock Core `30.2`/`31.1` wallet-disabled IBD reached height `101,749 / 165,286` (`p=0.518`) before the host volume backing WSL2 `ext4.vhdx` hit `0.01 GiB` free (`14.6 MiB`), preventing completion to heights `162,577`/`162,584`. |
-| `public_signet_observation` | **BLOCKED** | No pre-existing live default public Signet observer on host. Fresh owned stock Core `30.2`/`31.1` wallet-disabled IBD (default BIP325 challenge, no `-signetchallenge`) reached height `231,417 / 334,133` (`p=0.204`) before the same WSL2 host volume exhaustion (`0.01 GiB` free). |
+| `public_testnet4_observation` | **PASS** | Dual independent stock wallet-disabled observers (`v30.2.0` at height `165,350` [8 peers] and `v31.1.0` at height `165,357` [10 peers], `-prune=4096`) ran verbatim `observe_testnet4.py` and independently confirmed `transaction_reported_in_block` for both archived stock MuSig2 receipts (`162,577` / `fb68d5ff...` at 2,774 & 2,781 confs; `162,584` / `70890635...` at 2,767 & 2,774 confs). Zero wallet access or broadcasts; clean teardown. |
+| `public_signet_observation` | **PASS** | Stock wallet-disabled Core `31.1` (`sig-core31`, `-prune=550`, no `-signetchallenge`) synced to tip `334,188 / 334,188` (`ibd=false`, `10` peers), confirming genesis, default BIP325 challenge (`e7ca5a64...`), checkpoints `1`/`100,000`/`200,000`/`300,000`, and live tip `ecc7daa2` Signet coinbase commitment; independent Core `30.2` (`sig-core30`, height `269,721` / `334,184` headers) corroborated genesis, default challenge, `ecc7daa2` commitment, and checkpoints `1`/`100,000`/`200,000`. Clean teardown. |
 | `stock_private_signet` | **PASS** | Official SHA-256-verified stock Core `30.2` + `v30.2` `contrib/signet/miner`; fresh custom challenge (`aff0d22a...`), loopback-only peers verified pre/post, `107` blocks agreed across `miner` and `observer`, wallet demo, vanilla adaptor DLC (`weight=612`, `mempool=True`), DLC ownership rollover, and `run_rollover_regtest.py` all passed; clean teardown. |
 | `patched_private_signet` | **PASS** | Pinned Core `d0f6d995` + 4 research patches (`signet-core.patch` `0c1e9512...`), `34/34` `test_bitcoin` vectors, `100/100` regtest A/B trials (`55` A/B+CSFS + `19` SHZ-K1 + `26` SHZ-K2, `0` mismatches across `new`/`old-flag`/`old-stock`), default public Signet refusal guard verified, `401` blocks across 3 loopback-only custom-Signet nodes (`miner` + `observer` `/Satoshi:30.0.0/` `-keylessresearch=1` + stock `legacy` `/Satoshi:30.2.0/`) covering K4, C1 (expected legacy fork + restore), K3, arm C, SHZ-K1, and SHZ-K2; clean teardown. |
 | `circle_regtest_block` | **PASS** | Upstream `bitcoin-circle-stark` @ `9540164f` + `nightly-2024-11-06` reproduced exact `72` stages, `71` links, `program_manifest_sha256` `9c3b9adc...`, `circle-chain-vectors.json` `3d56ce8d...`, and `223/223` Core interpreter regression (`76` accepted / `147` rejected, exact patch `d6008da9...`). Verbatim `regtest_circle_block.py` against exact 2-patch Core (`c10cbe65...`) rejected the 1-sat-shaved block (`block-script-verify-flag-failed (Invalid Schnorr signature)`), accepted the `74`-tx block (`actual_block_weight: 3,439,221` WU < `4,000,000` WU) in `114.75 ms` wall / `270.0 ms` CPU (`118.12 ms` verbatim), confirmed terminal UTXO `9,280,000` sats, and spent all `71` intermediate outputs + funding. |
@@ -41,11 +41,21 @@
 | Patched Core Circle regtest `bitcoind` | `/Satoshi:30.0.0/` | `c10cbe6599f7f532b4ed544e4e683e6438a69e029c334904bab21a682795a000` |
 | Patched Core Circle interp diff (exact replay) | `d0f6d995` | `d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9` |
 
+## Gate 1: Read-Only Stock Public Testnet4 & Default Public Signet Observations
+
+- **Strict read-only isolation:** No pre-existing live daemon was present (an archived Oct-2026 pruned Windows datadir at height `157,341` was left untouched per Gate 0 rules). All observers ran official SHA-256-verified stock binaries with `-disablewallet=1 -listen=0 -rpcbind=127.0.0.1 -rpcallowip=127.0.0.1` strictly separated in time from Gates 2–4, then stopped and removed cleanly.
+- **Testnet4 dual-observer corroboration (`observe_testnet4.py` verbatim):**
+  - `t4-core30` (`/Satoshi:30.2.0/`, `cli_sha256: 2f4a3919...`, height `165,350`, `8` peers): `162,577` (`2,774` confs) and `162,584` (`2,767` confs) -> both `transaction_reported_in_block` (`gate1-testnet4-core30.json`).
+  - `t4-core31` (`/Satoshi:31.1.0/`, `cli_sha256: 4e3a0fde...`, height `165,357`, `10` peers): `162,577` (`2,781` confs) and `162,584` (`2,774` confs) -> both `transaction_reported_in_block` (`gate1-testnet4-core31.json`).
+- **Default public Signet observation:**
+  - `sig-core31` (`/Satoshi:31.1.0/`, height `334,188 / 334,188`, `ibd=false`, `10` peers, `gate1-signet-core31.json`) verified genesis `00000008819873e9...`, default BIP325 challenge SHA-256 `e7ca5a64...` (`custom_signetchallenge_passed: false`), checkpoints `1` (`00000086d6b2...`), `100,000` (`000000875310...`), `200,000` (`0000007d60f5...`), and `300,000` (`000000073002...`), plus live tip `334,188` (`0000000fab90...`) coinbase BIP325 `ecc7daa2` Signet commitment.
+  - `sig-core30` (`/Satoshi:30.2.0/`, mid-IBD snapshot at height `269,721` / `334,184` headers, `10` peers, `gate1-signet-core30-snapshot.json`) independently corroborated genesis, default challenge, BIP325 `ecc7daa2` commitment, and checkpoints `1`, `100,000`, and `200,000`.
+
 ## Circle-STARK 72-Stage Resource, Replay, and DA Measurements
 
 - **Fixture scope:** Upstream 32-row Fibonacci PLONK proof with 8 query groups (`9540164f`). Not M16/Nova or a production payout circuit.
 - **Exact archived artifact reproduction:** `program_manifest_sha256` = `9c3b9adc80b339403c0e249797728446a36273607ef312569347deca18fff1a8`; `circle-chain-vectors.json` = `3d56ce8d29a2576142148f3733b29e398ad6794d74f07183d9e055ce309fbfd0`; `circle-chain-core.patch` = `d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9`.
-- **Archived run `43195556843` reconciliation:** That run failed on separate branch `origin/research/keyless-regtest-blocks` (`e923fd6`) due to `NotImplementedError` in `test_framework` `CScript` concatenation inside `BIPSpace/Keyless-CHECKSIG/core/regtest_circle_blocks.py`. That script is absent on the pinned `905aa553` source, whose pure-Python `BIPSpace/Keyless-CHECKSIG/verifiers/regtest_circle_block.py` succeeded verbatim.
+- **Archived run `43195556843` reconciliation:** Failed on separate branch `origin/research/keyless-regtest-blocks` (`e923fd6`) due to `NotImplementedError` in `test_framework` `CScript` concatenation inside `BIPSpace/Keyless-CHECKSIG/core/regtest_circle_blocks.py`. That script is absent on pinned `905aa553`, whose pure-Python `BIPSpace/Keyless-CHECKSIG/verifiers/regtest_circle_block.py` succeeded verbatim.
 - **Resource consumption (actual validated `74`-tx regtest block):**
   - Transitions / links: `72` / `71`
   - Aggregate stage tx weight: `3,437,720` WU (`funding` tx: `553` WU)
@@ -59,6 +69,6 @@
 ## Explicit Limitations and Next Steps
 
 1. No production security, stock-consensus enforcement of research rules, complete compiler theorem, cryptographic soundness, or on-chain M16/Nova verification is claimed.
-2. Public Testnet4 and default public Signet read-only lanes remain `BLOCKED` until synced operator-approved stock observers (or sufficient host storage for pruned `-prune=3072` stock observers) are available; no public network completion is claimed.
-3. `circle_private_signet` remains `BLOCKED` solely on `Private Signet/lab.py` CLI argv limits (`MAX_ARG_STRLEN = 128 KiB` on `walletprocesspsbt` and `submitblock`), resolvable in a separate reviewed commit switching those calls to `-stdin` / HTTP JSON-RPC.
-4. No cookies, private descriptors (`PRIVATE-descriptor-backup.json`), keys, or local host paths are committed. All Gate 2, Gate 3, and Gate 4 daemons were cleanly stopped and their disposable lab directories removed.
+2. Public Testnet4 `transaction_reported_in_block` confirms independent stock-node active-chain block reporting on two separate Core versions (`v30.2.0` and `v31.1.0`), not a newly generated proof of payment or experimental public spend.
+3. `circle_private_signet` remains `BLOCKED` solely on unmodified `Private Signet/lab.py` CLI argv limits (`MAX_ARG_STRLEN = 128 KiB` on `walletprocesspsbt` and `submitblock`), resolvable in a separate reviewed commit switching those calls to `-stdin` / HTTP JSON-RPC.
+4. No cookies, private descriptors (`PRIVATE-descriptor-backup.json`), keys, or local host paths are committed. All Gate 1, Gate 2, Gate 3, and Gate 4 daemons were cleanly stopped and the entire disposable WSL2 workspace was removed (`0` running `bitcoind` processes).
