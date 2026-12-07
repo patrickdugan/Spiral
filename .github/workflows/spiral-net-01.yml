@@ -1,0 +1,27 @@
+name: Spiral NET-01 preparation preflight
+on:
+  push:
+    branches: [research/spiral-net-01]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source identity and mock observation tests
+        run: |
+          set -euo pipefail
+          cd BIPSpace/Keyless-CHECKSIG/formal/spiral-net-01
+          python -m unittest test_observe_testnet4 -v
+          python preflight.py | tee /tmp/spiral-net01-preflight.json
+          sha256sum /tmp/spiral-net01-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-net01-preflight
+          path: /tmp/spiral-net01-preflight.json

@@ -1,0 +1,80 @@
+{
+  "schema": "spiral-net01-agent-receipt-v1",
+  "status": "NOT_RUN",
+  "source_commit": null,
+  "run_commit": null,
+  "started_at": null,
+  "ended_at": null,
+  "source_pins_verified": null,
+  "binary_identities": [],
+  "isolation": {
+    "owned_processes_verified": null,
+    "disposable_datadirs_verified": null,
+    "private_challenge_fingerprint": null,
+    "private_peer_set_verified": null,
+    "public_experimental_activation": false
+  },
+  "lanes": {
+    "public_testnet4_observation": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "public_signet_observation": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "stock_private_signet": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "patched_private_signet": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "circle_regtest_block": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "circle_regtest_restart": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "circle_regtest_reorg": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "circle_regtest_reindex": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    },
+    "circle_private_signet": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "blockers": []
+    }
+  },
+  "circle_measurements": {
+    "transitions": null,
+    "links": null,
+    "aggregate_transaction_weight": null,
+    "actual_block_weight": null,
+    "peak_total_stack": null,
+    "validation_wall_ms": null,
+    "validation_cpu_ms": null,
+    "proof_availability": null,
+    "recovery": null
+  },
+  "public_broadcast_attempted": false,
+  "production": "disabled",
+  "teardown": null,
+  "artifact_hashes": {},
+  "limitations": []
+}

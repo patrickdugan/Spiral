@@ -1,0 +1,121 @@
+{
+  "schema": "spiral-net01-v1",
+  "parent": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+  "production": "disabled",
+  "public_experimental_spends": "prohibited",
+  "public_observation": "read_only",
+  "source_pins": [
+    {
+      "id": "lab_readme",
+      "repo": "patrickdugan/Spiral",
+      "ref": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+      "path": "Private Signet/README.md",
+      "blob": "2c9a922a7d753a318d9a785e9cb5f9bb275331ba"
+    },
+    {
+      "id": "lab_results",
+      "repo": "patrickdugan/Spiral",
+      "ref": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+      "path": "Private Signet/RESULTS.md",
+      "blob": "b11749336a959ffa2f0b81678009c046fd98021e"
+    },
+    {
+      "id": "lab_workflow",
+      "repo": "patrickdugan/Spiral",
+      "ref": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+      "path": ".github/workflows/private-signet.yml",
+      "blob": "564bc08dc8554d525319faf9dc235b01732ac039"
+    },
+    {
+      "id": "circle_spec",
+      "repo": "patrickdugan/Spiral",
+      "ref": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+      "path": "BIPSpace/Keyless-CHECKSIG/state-linked-verifier.md",
+      "blob": "5aeb1b1124491d2deacad6cd59518485c2613c09"
+    },
+    {
+      "id": "circle_receipt",
+      "repo": "patrickdugan/Spiral",
+      "ref": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+      "path": "BIPSpace/Keyless-CHECKSIG/results/circle-linked-core-2026-11-12.json",
+      "blob": "a07cb224036d5e80f21c493df5340a1cc85877be"
+    },
+    {
+      "id": "circle_workflow",
+      "repo": "patrickdugan/Spiral",
+      "ref": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+      "path": ".github/workflows/keyless-circle-regtest.yml",
+      "blob": "7a1a68248d2cc2acaa1c5f506117524ea16bf465"
+    },
+    {
+      "id": "stock_testnet_readme",
+      "repo": "patrickdugan/Spiral",
+      "ref": "5057360238e0149dc723b5bdea0ca5b718c4a26d",
+      "path": "experiments/capital-bound/testnet4/README.md",
+      "blob": "7c2008db27bae5a917ea6f523563958318b20969"
+    },
+    {
+      "id": "stock_testnet_receipt",
+      "repo": "patrickdugan/Spiral",
+      "ref": "5057360238e0149dc723b5bdea0ca5b718c4a26d",
+      "path": "experiments/capital-bound/testnet4/evidence/musig01-testnet4.json",
+      "blob": "d4a2a176f1d21ed5bfd3bb487ff19126c3fcdd24"
+    },
+    {
+      "id": "stock_bitvm_readme",
+      "repo": "patrickdugan/Spiral",
+      "ref": "9d4c586d9876110ec92a9006c1b3284ba08f909a",
+      "path": "bitvm-testnet4/README.md",
+      "blob": "0bbb9121f3a939ffba51090da74aa0e7a668fdfb"
+    }
+  ],
+  "core_research_revision": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+  "circle_revision": "9540164f243b23e4ca995c153f70ec64744df28a",
+  "dsl_revision": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+  "testnet4_genesis": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+  "testnet4_fixtures": [
+    {
+      "label": "historical_stock_musig2_funding",
+      "height": 162577,
+      "blockhash": "0000000000336b91a9b1db20cdd5b8d7e7c5441cd44ee4231cc2f66253b6c4d4",
+      "txid": "fb68d5fff4a97aadae48281dbd327a67692e65e5ac0e15872196aca9b7eb1ff8"
+    },
+    {
+      "label": "historical_stock_musig2_settlement",
+      "height": 162584,
+      "blockhash": "00000000007c96a56a9ec3a9c44f67d1a752172c3ff8415ad72bbcbca12bab1b",
+      "txid": "70890635794b97d8faefb0afe146b98b2cde1d094dfa613a5b9197730864597c"
+    }
+  ],
+  "archived_runs": [
+    {
+      "id": 47767485179,
+      "scope": "KLVM10 mathematical and canonical arithmetic benchmark",
+      "conclusion": "success"
+    },
+    {
+      "id": 45187341988,
+      "scope": "existing isolated Signet and A/B fixtures",
+      "conclusion": "success"
+    },
+    {
+      "id": 43168685081,
+      "scope": "72 linked interpreter transitions; not mined",
+      "conclusion": "success"
+    },
+    {
+      "id": 43195556843,
+      "scope": "separate historical Circle block/reorg/reindex replay",
+      "conclusion": "failure",
+      "failure": "NotImplementedError in CScript concatenation in block assembly harness"
+    }
+  ],
+  "gates": {
+    "public_stock_observation": "not_run",
+    "stock_private_signet": "not_run",
+    "patched_private_signet": "not_run",
+    "circle_regtest_block": "not_run",
+    "circle_reorg_reindex": "not_run",
+    "production": "disabled"
+  }
+}
