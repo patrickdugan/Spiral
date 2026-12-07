@@ -1,0 +1,3 @@
+# SPIRAL-KLVM-06 review gate
+
+Review the proved canonical-input addition contract and the pinned primitive identity. The next meaningful milestone is an independently pinned, isolated execution/refinement of the actual generated arithmetic bytecode, with source and build provenance, accepted-domain decoding, resource and abort semantics, and a comparison with the mathematical contract. Do not infer a caller-domain theorem from the upstream host allocation, or treat a strict reference decoder as the deployed consensus flag. Keep the scope to defensive noncryptographic primitive verification. No transaction generation, signing, cryptographic search, activation or live funds. Public AIR, proof provenance and general verifier soundness remain open.
