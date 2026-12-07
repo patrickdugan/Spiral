@@ -1,0 +1,3 @@
+# SPIRAL-KLVM-03 review gate
+
+Reproduce the static audit and Lean closure lemmas. The main next task is defensive specification and refinement review of the pinned verifier's actual public relation, typed encoding, constraint generation and complete terminal closure. Resolve the explicit testing-only public-statement obligation at the specification level, with reviewed application inputs and proof-system assumptions. Audit resource and availability evidence separately. Do not promote the finite PLONK fixture to on-chain M16/Nova authorization or infer production security. Keep the host-approval IOB lane separate. No transaction building, signing, cryptographic search, activation or live funds. Push immutable mathematical review findings and receipts to Spiral.

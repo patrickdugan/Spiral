@@ -1,0 +1,263 @@
+{
+  "schema": "spiral-klvm02-provenance-audit-v1",
+  "parent": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+  "source_pins": [
+    {
+      "id": "driver",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/mod.rs",
+      "blob": "ead44922a048360b0c70e6f46f505a90cddec44b",
+      "anchors": [
+        "fn test_generate_dsl()",
+        "for i in 0..N_QUERIES",
+        "super::part8_cleanup::generate_cs"
+      ]
+    },
+    {
+      "id": "hints",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/hints/mod.rs",
+      "blob": "e019358f6f05e3e5601c488eb9656a26211f15b6",
+      "anchors": [
+        "pub const LOG_N_ROWS: u32 = 5;",
+        "prove_fibonacci_plonk::<Sha256MerkleChannel>"
+      ]
+    },
+    {
+      "id": "fiat_shamir",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/part1_fiat_shamir1.rs",
+      "blob": "2217337945a03d4758f573af7154859c5182a894",
+      "anchors": [
+        "Sha256Channel::default()",
+        "channel_var.draw_numbers(8",
+        "query_and_verify_merkle_twin_tree",
+        "ldm.save()?;"
+      ]
+    },
+    {
+      "id": "constraint_num",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/part2_fiat_shamir2_and_constraint_num.rs",
+      "blob": "41228b10ad05adc4f427c9e190eaced8ca3660d6",
+      "anchors": [
+        "for testing purposes, claimed sum divided is given as an unrestrained hint",
+        "QM31Var::new_hint(&cs, hints.fiat_shamir_hints.claimed_sum_divided)"
+      ]
+    },
+    {
+      "id": "folding",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/per_query_part1_folding.rs",
+      "blob": "8daf693a6fc703a59c8481ccf13f953ea667fdfc",
+      "anchors": [
+        "ldm.read(format!(\"query_{}\", query_idx))",
+        "folded_results_vars[4].equalverify(&last_layer_var)"
+      ]
+    },
+    {
+      "id": "last_query",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/per_query_part8_last_step.rs",
+      "blob": "f2a789f152dadf7b93bc2fbf3cc9550292aa1018",
+      "anchors": [
+        "expected_entry_quotient.equalverify(&folded_result)?;",
+        "ldm.save()?;"
+      ]
+    },
+    {
+      "id": "cleanup",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/part8_cleanup.rs",
+      "blob": "ccd70a4ddb4ec2e562568b5c84f8b55c2c3cbced",
+      "anchors": [
+        "ldm.init(&cs)?;",
+        "ldm.check()?;",
+        "ldm.save()?;"
+      ]
+    },
+    {
+      "id": "lock",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "Cargo.lock",
+      "blob": "b179f9b80f057731284a0b7284754cc7ba00dd89",
+      "anchors": [
+        "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+        "d4c18cb8c5ea823312b097bc620e99e4da8f864b"
+      ]
+    },
+    {
+      "id": "ldm",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/ldm.rs",
+      "blob": "01fd3c58d19f6a3428c68aeb04d389ed056210fb",
+      "anchors": [
+        "HashVar::new_program_input(&cs, read_hash)",
+        "self.log.push(idx)",
+        "let v = T::new_hint",
+        "set_program_output",
+        "equalverify(&recomputed_hash_var)"
+      ]
+    },
+    {
+      "id": "hash",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/builtins/hash.rs",
+      "blob": "8da9faab903f33f3b2409f94dc5aac03d35f77e1",
+      "anchors": [
+        "impl<T: BVar> From<&T> for HashVar",
+        "fn hash_many",
+        "fn hash_combine"
+      ]
+    },
+    {
+      "id": "compiler",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/compiler.rs",
+      "blob": "4932b4f8715984cec915acfb623d5cbbe44da9c4",
+      "anchors": [
+        "TraceEntry::InsertScript",
+        "TraceEntry::DeclareConstant",
+        "TraceEntry::RequestHint",
+        "// recover the output from the altstack"
+      ]
+    },
+    {
+      "id": "bvar",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/bvar.rs",
+      "blob": "446086082c1e35e8fb9576ff3574c96e327c0a4e",
+      "anchors": [
+        "pub trait BVar",
+        "fn equalverify",
+        "fn new_hint"
+      ]
+    },
+    {
+      "id": "dsl_test",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/lib.rs",
+      "blob": "ec358553926616ec32802c4fb15d60d8217e671d",
+      "anchors": [
+        "let program = Compiler::compile(cs)?;",
+        "for elem in expected_final_stack.iter().rev()",
+        "OP_EQUALVERIFY"
+      ]
+    },
+    {
+      "id": "plonk",
+      "repo": "Bitcoin-Wildlife-Sanctuary/stwo",
+      "ref": "d4c18cb8c5ea823312b097bc620e99e4da8f864b",
+      "path": "crates/prover/src/examples/plonk/mod.rs",
+      "blob": "f1553384b972ddf858b1f1607b29161471d8d17d",
+      "anchors": [
+        "pub fn prove_fibonacci_plonk",
+        "Check claimed sum against first and last instances."
+      ]
+    },
+    {
+      "id": "parameters",
+      "repo": "Bitcoin-Wildlife-Sanctuary/stwo",
+      "ref": "d4c18cb8c5ea823312b097bc620e99e4da8f864b",
+      "path": "crates/prover/src/core/prover/mod.rs",
+      "blob": "008b37ba29aafa2f8e38dfc147e87f538fbf8ff5",
+      "anchors": [
+        "pub const N_QUERIES: usize = 8;",
+        "pub const PROOF_OF_WORK_BITS: u32 = 20;"
+      ]
+    },
+    {
+      "id": "export",
+      "repo": "patrickdugan/Spiral",
+      "ref": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+      "path": "BIPSpace/Keyless-CHECKSIG/verifiers/export_circle_stages.py",
+      "blob": "abd7135b76e940f3c1d1d30c64944acdcf3d7fd7",
+      "anchors": [
+        "expected_final_stack.iter().rev()",
+        "measurement_only"
+      ]
+    },
+    {
+      "id": "continuity",
+      "repo": "patrickdugan/Spiral",
+      "ref": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+      "path": "BIPSpace/Keyless-CHECKSIG/verifiers/audit_circle_continuity.py",
+      "blob": "003c894d28399a43bfb9dcefc69045c8ee2da8cc",
+      "anchors": [
+        "expected_program_manifest",
+        "onchain_stage_continuity_enforced"
+      ]
+    },
+    {
+      "id": "wrapper",
+      "repo": "patrickdugan/Spiral",
+      "ref": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+      "path": "BIPSpace/Keyless-CHECKSIG/verifiers/circle_chain.py",
+      "blob": "98bb64655155e74e7e184cce5089cd7186f7a2a7",
+      "anchors": [
+        "def compile_transition",
+        "new_state",
+        "def build(records",
+        "for i in reversed(range(len(records)))"
+      ]
+    },
+    {
+      "id": "core_harness",
+      "repo": "patrickdugan/Spiral",
+      "ref": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+      "path": "BIPSpace/Keyless-CHECKSIG/verifiers/patch_core_chain_checks.py",
+      "blob": "9d84b90c50c58a1525d4d4f6e3c185cec3abe0de",
+      "anchors": [
+        "BOOST_REQUIRE_EQUAL(chain_count,72U)",
+        "BOOST_REQUIRE(spent == chain_previous->vout[0])"
+      ]
+    },
+    {
+      "id": "workflow",
+      "repo": "patrickdugan/Spiral",
+      "ref": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+      "path": ".github/workflows/keyless-circle-chain.yml",
+      "blob": "ecae978bd135d266d5d02c2586bc3396e5073548",
+      "anchors": [
+        "dsl::plonk::test::test_generate_dsl",
+        "KEYLESS_CORE_LINKED_TRANSITIONS 72"
+      ]
+    },
+    {
+      "id": "receipt",
+      "repo": "patrickdugan/Spiral",
+      "ref": "05a0680f8616e2f61b422904bfebadbeac8b6a68",
+      "path": "BIPSpace/Keyless-CHECKSIG/results/circle-linked-core-2026-11-12.json",
+      "blob": "a07cb224036d5e80f21c493df5340a1cc85877be",
+      "anchors": [
+        "\"linked_core_transitions\": 72",
+        "\"total_vectors\": 223"
+      ]
+    }
+  ],
+  "scope": "static pinned source audit; no execution of cryptographic or transaction code",
+  "decisions": {
+    "fixed_fixture_schedule": "source_supported",
+    "ldm_access_log": "source_supported",
+    "semantic_memory_coherence": "conditional_on_typed_binding_and_complete_schedule",
+    "compiler_refinement": "open",
+    "application_claim_binding": "open",
+    "claimed_sum_condition": "explicit_testing_only_gap",
+    "proof_soundness": "open",
+    "block_replay": "open",
+    "production": "disabled"
+  }
+}
