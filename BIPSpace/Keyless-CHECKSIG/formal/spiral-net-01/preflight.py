@@ -42,7 +42,7 @@ def audit(d,src):
         for name in ("receipt","independent_inclusion"):
             for field in ("height","blockhash","txid"):
                 require(f[field]==s[name][field],"historical testnet fixture: "+field)
-    require("not active on any public network" in src["lab_readme"],"public activation boundary")
+    require("not active on any public network" in src["lab_readme"].replace("**",""),"public activation boundary")
     require("separate patched-regtest research demo" in src["stock_bitvm_readme"],"stock BitVM boundary")
     return {"schema":"spiral-net01-preflight-v1","source_pins_checked":len(src),
             "historical_circle_transitions":72,"historical_testnet4_fixtures":2,
