@@ -1,0 +1,122 @@
+{
+  "schema": "spiral-net01-gate3-patched-signet-v1",
+  "status": "PASS",
+  "core_base_revision": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+  "patch_diff_sha256": "0c1e9512553e63ab4f985edf9b2fba5ce1c449e4b92a5979b2c811fb5aaae47f",
+  "patched_bitcoind_sha256": "f9b9b557e7d7f78c9f2e4eb92f8a2e964a4a41b7ef885474e83ac1341b62b5ea",
+  "legacy_stock_bitcoind_sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785",
+  "default_signet_refusal_guard": {
+    "refused": true,
+    "message": "Error: -keylessresearch on signet requires a custom -signetchallenge"
+  },
+  "interpreter_vectors": {
+    "count": 34,
+    "status": "PASS"
+  },
+  "regtest_ab_trials": {
+    "ab_csfs": {
+      "trial_count": 55,
+      "mismatches": 0
+    },
+    "shz_k1": {
+      "trial_count": 19,
+      "mismatches": 0
+    },
+    "shz_k2": {
+      "trial_count": 26,
+      "mismatches": 0
+    }
+  },
+  "challenge_sha256": "289d0546e34cc76bad13b094f1108a947ace4155fb02da7cff22849eff85887f",
+  "loopback_only_verified": true,
+  "isolation_pre": {
+    "challenge": "2102407466c74e4a740fd9d309c9028bf35128a547daddb5b0a17c5af92decf67454ac",
+    "challenge_sha256": "289d0546e34cc76bad13b094f1108a947ace4155fb02da7cff22849eff85887f",
+    "nodes": {
+      "miner": {
+        "chain": "signet",
+        "blocks": 101,
+        "bestblockhash": "000002d6b35d86941978c6a2912299f7885d504080fdb0324d207961ef5ed28a",
+        "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+        "subversion": "/Satoshi:30.0.0/",
+        "version": 300000,
+        "peer_addrs": [
+          "127.0.0.1:55778",
+          "127.0.0.1:55784"
+        ],
+        "all_peers_loopback": true
+      },
+      "observer": {
+        "chain": "signet",
+        "blocks": 101,
+        "bestblockhash": "000002d6b35d86941978c6a2912299f7885d504080fdb0324d207961ef5ed28a",
+        "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+        "subversion": "/Satoshi:30.0.0/",
+        "version": 300000,
+        "peer_addrs": [
+          "127.0.0.1:51311"
+        ],
+        "all_peers_loopback": true
+      },
+      "legacy": {
+        "chain": "signet",
+        "blocks": 101,
+        "bestblockhash": "000002d6b35d86941978c6a2912299f7885d504080fdb0324d207961ef5ed28a",
+        "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+        "subversion": "/Satoshi:30.2.0/",
+        "version": 300200,
+        "peer_addrs": [
+          "127.0.0.1:51311"
+        ],
+        "all_peers_loopback": true
+      }
+    }
+  },
+  "agreement_final": {
+    "agree": true,
+    "height": {
+      "miner": 401,
+      "observer": 401,
+      "legacy": 401
+    },
+    "chainwork": "0000000000000000000000000000000000000000000000000000000073ef0768",
+    "tip": "000000e30faf35cb8a913c4f26b0f94ec1fd7666a697138749dd22f5aa97aa78"
+  },
+  "ci_notices": {
+    "ab": [
+      "::notice title=private-signet::55 trials, 0 mismatches; nodes new=/Satoshi:30.0.0/, old-flag=/Satoshi:30.0.0/, old-stock=/Satoshi:30.2.0/",
+      "::notice title=private-signet::A (new/old-flag/old-stock): A/A/A x5: settle ALICE_WINS -> alice; settle BOB_WINS -> bob (counterfactual outcome); compromised: both funding keys sign to mallory; transfer: novated CET pays carol; transfer: superseded CET still pays alice | r/r/r x8: altered recipient (mallory), honest sigs; altered amount (-1000 sats); altered input outpoint (twin funding); altered version 2 -> 3; altered sequence; altered locktime; altered tapleaf script; invalid proof: decrypted with BOB_WINS attestation",
+      "::notice title=private-signet::B (new/old-flag/old-stock): A/A/A x8: settle ALICE_WINS -> alice; settle ALICE_WINS -> carol (selected at settlement); settle BOB_WINS -> bob (counterfactual outcome); altered input outpoint, fresh witness; altered version 2 -> 3, fresh witness; altered sequence, fresh witness; altered locktime, fresh witness; old/new: honest witness, unchanged | r/A/A x12: altered recipient (mallory), stale witness; altered recipient (mallory), fresh witness; altered amount (-1000), stale witness; altered amount (-1000), fresh witness; altered input outpoint, stale witness; altered version 2 -> 3, stale witness; altered sequence, stale witness; altered locktime, stale witness; tapleaf: ALICE_WINS witness under BOB_WINS leaf; tapleaf: leaf not in the committed tree; invalid proof: BOB_WINS attestation on ALICE leaf; invalid proof: no attestation",
+      "::notice title=private-signet::K3 (new/old-flag/old-stock): A/A/A x1: unconstrained TXCOMMIT: thief pays itself | r/A/A x1: unconstrained TXCOMMIT: 31-byte digest",
+      "::notice title=private-signet::NO (new/old-flag/old-stock): A/A/A x1: no oracle gate: settle before attestation",
+      "::notice title=private-signet::BB (new/old-flag/old-stock): A/A/A x1: compromised builder: allowlist holds mallory",
+      "::notice title=private-signet::C (new/old-flag/old-stock): A/A/A x3: settle ALICE_WINS -> alice (owner self-assigns); transfer: Alice assigns to carol, no Bob; double sale: Alice also assigns to a second buyer | r/A/A x9: unassigned recipient (carol's assignment, mallory paid); recipient key without assignment; assignment signed by Bob (not the owner); assignment replayed from another contract; BOB_WINS attestation on ALICE leaf; forged oracle signature; 63-byte oracle signature; empty oracle signature (CSFS pushes false); amount -1000, stale witness",
+      "::notice title=private-signet::CS (new/old-flag/old-stock): A/A/A x2: CSFS valid BIP340 signature; CSFS 33-byte key type, any non-empty sig | r/A/A x4: CSFS wrong signature; CSFS 63-byte signature; CSFS empty signature (false result); CSFS 31-byte message (lab restriction)"
+    ],
+    "shz_k1": [
+      "::notice title=private-signet::19 trials, 0 mismatches; nodes new=/Satoshi:30.0.0/, old-flag=/Satoshi:30.0.0/, old-stock=/Satoshi:30.2.0/",
+      "::notice title=private-signet::K1 (new/old-flag/old-stock): A/A/A x8: settle $125k: alice 1075 / bob 550; transfer long to carol (no Bob); transfer short to mallory (no Alice); double sale: long also assigned to 2nd buyer; $50k: long liquidated, short-only output; $500k: short liquidated, long-only output; keyless refund after CSV 144: 625 / 1000; refund pays carol (long transferred) | r/A/A x10: 1-sat shave of long payout, stale witness; 1-sat shave of long payout, fresh witness; $100k attestation on the $125k leaf; forged digit 5 scalar; digit 3 signed under an unannounced nonce; mallory paid, carol's assignment presented; mallory paid with carol's assignment; long assignment signed by Bob; assignment replayed from another contract; refund with 1-sat shave | r/r/r x1: refund before CSV 144"
+    ],
+    "shz_k2": [
+      "::notice title=private-signet::26 trials, 0 mismatches; nodes new=/Satoshi:30.0.0/, old-flag=/Satoshi:30.0.0/, old-stock=/Satoshi:30.2.0/",
+      "::notice title=private-signet::K2 (new/old-flag/old-stock): A/A/A x5: settle $125k to state owners alice/bob; FROST quorum 2,4,5 attests; transfer long alice -> carol (no Bob); settle new coin: carol 1075 / bob 550; keyless refund after CSV to current owners | r/A/A x14: FROST: only 2 of 5 signers; $100k attestation on the $125k leaf; 1-sat shave of long payout; pays mallory instead of the long owner; witness claims carol owns long (state says alice); transfer of alice's position signed by bob; transfer also swaps bob's key for mallory; transfer takes 1000 sats extra fee; old owner alice transfers the new coin; old owner alice signs as if she were carol; settle new coin to old owner alice; third transfer would drop below settlement floor; short side: bob transfers to carol; refund to former owner alice | r/r/r x2: refund before CSV 144; second sale: alice transfers the spent coin to mallory",
+      "::notice title=private-signet::BOOK (new/old-flag/old-stock): A/A/A x3: netted $125k: alice 1475 / bob 1250 / carol 825; settle after bob's book moved to mallory; book refund after CSV: margins per party | r/A/A x2: carol shaves alice by 1 sat; bob settles after selling his book"
+    ],
+    "keyless_signet": [
+      "::notice title=private-signet::mined 101 -> height 101 tip 000002d6b35d86941978c6a2912299f7885d504080fdb0324d207961ef5ed28a rc=0",
+      "::notice title=private-signet::mined 1 -> height 102 tip 000002bd98e622952e0cb8c13b482615b9d68ac14012fce3cae4b81be0857933 rc=0",
+      "::notice title=private-signet::K4 arm B settlement 1a74dde3f9f3695f4cbffa5db34f7a95c1fea9a453ce2eb6687b6dce49a7254c in signed block 000001d71e6fb46d100b4e2c1dff701699b74d744a5697954ad6162aa1decfa9 accepted_by_all=True mempool={'legacy': 'bad-txns-nonstandard-inputs', 'miner': 'bad-txns-nonstandard-inputs'} versions={'legacy': '/Satoshi:30.2.0/', 'miner': '/Satoshi:30.0.0/', 'observer': '/Satoshi:30.0.0/'}",
+      "::notice title=private-signet::C1 forbidden spend 4cd70d3b34ca2e36a4cd0a9ec4ae282cbc8245d54f48683018d5ab1d8ee1f6a4 block 0000016904d1a7a28e4ab8dd326dc524b14036c7d074adc758361c1c4936b4a4: legacy=active, miner=invalid, observer=invalid; legacy_forked=True patched_rejected=True",
+      "::notice title=private-signet::K3 bare TXCOMMIT theft cef09f74fc0421dc79c9b5694bfd7466fb28cc039c75fc704c0ef74462880e67 in 00000006df681d7f686fd575c425be5ea85f73fc96c2ff59fd703d814abe76fe on all nodes=True; agreement=True",
+      "::notice title=private-signet::arm C transfer to carol 4cd1bac74ec494b82d7d0fd5b8b17d0d0fcd27f06af270a956e1a54474f33760 in 0000015f3120926a4a15f72f4ea40f1abb96bb3e2bbd7d82d281fad2dd0ce8d1 accepted_by_all=True; double sale 0562fbd58be1d7041869a1269fccf79758c7f6c2d3786f3d2210eee9447d8dfe: legacy=duplicate-invalid, miner=bad-txns-inputs-missingorspent, observer=duplicate-invalid",
+      "::notice title=private-signet::SHZ-K1 transfer to carol 3f07d44fb446fc25c06f9b85935cb7bb0dcea98da3dbdf1675bc1fd11274dcb2 outputs=[1075, 550] vsize=794 in 0000022bd8ea2a98111280eae9e603a0866f5236f5da653dd10531ad8c762461 accepted_by_all=True; double sale rejected_everywhere=True",
+      "::notice title=private-signet::SHZ-K1 1-sat shave block 0000021d26a2dc871150090831339e78df5addbf497d23a5fc571b09f59cafed: legacy=active, miner=invalid, observer=invalid; legacy_forked=True patched_rejected=True; agreement=True",
+      "::notice title=private-signet::SHZ-K2 on-chain transfer f1834a63b8f590b57d76aaf4c966f05c13f79e85c47b54fbfcaffd95ebf77e65 accepted_by_all=True; second sale rejected_everywhere=True; former owner settling: legacy=active, miner=invalid, observer=invalid",
+      "::notice title=private-signet::SHZ-K2 settle [1075, 550] all=True; book netted [1475, 1250, 825] vsize=892 all=True; refund after CSV [625, 1000] all=True (early: non-BIP68-final); agreement=True"
+    ]
+  },
+  "teardown": {
+    "clean_destroy": true,
+    "datadir_removed": true
+  }
+}

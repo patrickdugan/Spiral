@@ -1,0 +1,99 @@
+{
+  "schema": "spiral-net01-gate0-preflight-v1",
+  "source_commit": "905aa553e3fbb167928cbb20365909cb0f77136b",
+  "parent_run_commit": "e931d57af36d6cfefb53ea4c31f9c2cd3f566693",
+  "preflight": {
+    "schema": "spiral-net01-preflight-v1",
+    "source_pins_checked": 9,
+    "historical_circle_transitions": 72,
+    "historical_testnet4_fixtures": 2,
+    "new_network_tests_run": false,
+    "production": "disabled",
+    "public_observation": "read_only",
+    "gates": {
+      "public_stock_observation": "not_run",
+      "stock_private_signet": "not_run",
+      "patched_private_signet": "not_run",
+      "circle_regtest_block": "not_run",
+      "circle_reorg_reindex": "not_run",
+      "production": "disabled"
+    }
+  },
+  "prep_unit_tests": {
+    "suite": "test_observe_testnet4",
+    "tests_run": 9,
+    "status": "PASS"
+  },
+  "static_unit_tests": {
+    "suites": [
+      "Private Signet/test_lab.py",
+      "Private Signet/ab/test_ab.py",
+      "Private Signet/core/test_patch_core_signet.py",
+      "Private Signet/core/test_patch_core_csfs.py",
+      "Private Signet/ab/test_rollover.py",
+      "Private Signet/ab/test_shz.py",
+      "BIPSpace/Keyless-CHECKSIG/test_reference.py",
+      "BIPSpace/Keyless-CHECKSIG/verifiers/test_core_regtest_patch.py"
+    ],
+    "status": "PASS"
+  },
+  "circle_upstream_revision": "9540164f243b23e4ca995c153f70ec64744df28a",
+  "circle_continuity": {
+    "stage_count": 72,
+    "matching_boundary_count": 71,
+    "fixture_continuity_verified": true,
+    "program_manifest_sha256": "9c3b9adc80b339403c0e249797728446a36273607ef312569347deca18fff1a8",
+    "program_manifest_independently_pinned": false,
+    "hint_stack_items": 27612,
+    "intermediate_input_items": 71,
+    "compiled_script_bytes": 3104345,
+    "literal_concatenation_initial_items": 27683,
+    "initial_stack_limit": 1000,
+    "literal_concatenation_fits_initial_stack": false,
+    "terminal_state_commitment": "296aed562273daf6ed9a4a7e66ccc2c77bfb60fc23b01c9cfa107a87b8d76fb1",
+    "onchain_stage_continuity_enforced": false,
+    "cryptographic_proof_verified_by_this_audit": false,
+    "scope": "Host-side consistency check of exported states. A manifest pin authenticates program order only. Core stage replay and a chained covenant require separate verification."
+  },
+  "binary_identities": [
+    {
+      "role": "stock_core_30_2",
+      "version": "v30.2.0",
+      "tarball_sha256": "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8",
+      "bitcoind_sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785",
+      "bitcoin_cli_sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c",
+      "bitcoin_util_sha256": "a68e561b475a76068ed555327559e6f670976463b95e52f5f82537511bfb1087",
+      "signet_miner_git_rev": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+      "signet_miner_sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b"
+    },
+    {
+      "role": "stock_core_31_1",
+      "version": "v31.1.0",
+      "tarball_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "bitcoind_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+      "bitcoin_cli_sha256": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034",
+      "bitcoin_util_sha256": "014990ae53f5e4c11482b9ea54c7565e6828d84fd5c12b5c1e771bcf348043c7"
+    },
+    {
+      "role": "patched_core_signet_csfs",
+      "base_git_rev": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_diff_sha256": "0c1e9512553e63ab4f985edf9b2fba5ce1c449e4b92a5979b2c811fb5aaae47f",
+      "bitcoind_sha256": "f9b9b557e7d7f78c9f2e4eb92f8a2e964a4a41b7ef885474e83ac1341b62b5ea",
+      "bitcoin_cli_sha256": "c767cfd76943318531d1ef83f374d295a580db8c076265c858adf696b54e5161",
+      "bitcoin_util_sha256": "9adcbc745712c7809a2cb8f3753ed03832664642de748139b3f877b14bd74d7a",
+      "test_bitcoin_sha256": "6cdee86d266b927ce1a517cf96cad4d595bd98e1b34511ffc4cf4acc2537f9f8"
+    },
+    {
+      "role": "patched_core_circle_regtest",
+      "base_git_rev": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_diff_sha256": "e6b3e5dbc5a937cae9dd894dcb148308b9e75cb65af3f7faeb16a0304fb52bc6",
+      "bitcoind_sha256": "c10cbe6599f7f532b4ed544e4e683e6438a69e029c334904bab21a682795a000"
+    },
+    {
+      "role": "patched_core_circle_interp",
+      "base_git_rev": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_diff_sha256": "d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9",
+      "test_bitcoin_sha256": "10ebf0728334bc34b570ad6f1b46cee8f59bf292eb57e6b60ddfb03ac1ea9373"
+    }
+  ]
+}

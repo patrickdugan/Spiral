@@ -1,0 +1,78 @@
+{
+  "schema": "spiral-net01-gate2-stock-signet-v1",
+  "status": "PASS",
+  "core_version": "/Satoshi:30.2.0/",
+  "bitcoind_sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785",
+  "signet_miner_sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b",
+  "challenge_sha256": "8df10e2b975857560898fd22934aa1ecd2b7ec529f10defdc530eccebccdecc9",
+  "loopback_only_verified": true,
+  "isolation_pre": {
+    "challenge": "210224d653dd9ba06f5df12be985d93b27b90a2544e7f23d06646543a1ee57b22d38ac",
+    "challenge_sha256": "8df10e2b975857560898fd22934aa1ecd2b7ec529f10defdc530eccebccdecc9",
+    "nodes": {
+      "miner": {
+        "chain": "signet",
+        "blocks": 101,
+        "bestblockhash": "000001eef3724a68e7f75722f58e1502047006b64bf34cc69a21f70e324cc129",
+        "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+        "subversion": "/Satoshi:30.2.0/",
+        "version": 300200,
+        "peer_addrs": [
+          "127.0.0.1:33254"
+        ],
+        "all_peers_loopback": true
+      },
+      "observer": {
+        "chain": "signet",
+        "blocks": 101,
+        "bestblockhash": "000001eef3724a68e7f75722f58e1502047006b64bf34cc69a21f70e324cc129",
+        "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+        "subversion": "/Satoshi:30.2.0/",
+        "version": 300200,
+        "peer_addrs": [
+          "127.0.0.1:51211"
+        ],
+        "all_peers_loopback": true
+      }
+    }
+  },
+  "agreement_101": {
+    "agree": true,
+    "height": {
+      "miner": 101,
+      "observer": 101
+    },
+    "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+    "tip": "000001eef3724a68e7f75722f58e1502047006b64bf34cc69a21f70e324cc129"
+  },
+  "agreement_final": {
+    "agree": true,
+    "height": {
+      "miner": 107,
+      "observer": 107
+    },
+    "chainwork": "000000000000000000000000000000000000000000000000000000001f257870",
+    "tip": "0000035b1d0278be5a7dd8e3e8c2941687aa75982ae240d99d0d4a4b63f96aa0"
+  },
+  "public_receipts_summary": {
+    "wallet_txid": "9a202b278c3528c844b91bd1c97aa356a59304749058472d639abd2729af9755",
+    "wallet_block": "00000146241fb1b3916bb9c539fcf16a9cd2438cbc2928598201d8d3a77fea1f",
+    "wallet_confirmed_on_both": true,
+    "vanilla_dlc_funding": null,
+    "vanilla_dlc_cet": null,
+    "rollover_regtest_status": "PASS"
+  },
+  "ci_notices": [
+    "::notice title=private-signet::mined 101 -> height 101 tip 000001eef3724a68e7f75722f58e1502047006b64bf34cc69a21f70e324cc129 rc=0 121.066s",
+    "::notice title=private-signet::mined 1 -> height 102 tip 00000146241fb1b3916bb9c539fcf16a9cd2438cbc2928598201d8d3a77fea1f rc=0 0.328s",
+    "::notice title=private-signet::mined 1 -> height 103 tip 000002b547bf422339eb228100deb7cecc590e6700b1eb157f4411394a2f3289 rc=0 0.89s",
+    "::notice title=private-signet::agree=True height={'miner': 107, 'observer': 107} chainwork=000000000000000000000000000000000000000000000000000000001f257870 genesis=00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6 versions={'miner': '/Satoshi:30.2.0/', 'observer': '/Satoshi:30.2.0/'}",
+    "::notice title=private-signet::wallet tx 9a202b278c3528c844b91bd1c97aa356a59304749058472d639abd2729af9755 block 00000146241fb1b3916bb9c539fcf16a9cd2438cbc2928598201d8d3a77fea1f confirmed_on_both=True",
+    "::notice title=private-signet::vanilla DLC funding 9bcc262297cd3543b06526d33a083825e7198f85fa377c9cb5cc5ee0a266ac23 CET 5d5918f6aa4f3984bb07aa34a8ad21d41b57a663333014a28b10edebfd51f56b block 00000189cd2463f80e92bdfe58418e6939f55bfe0d8e4939be544aaf3cf2e308 confirmed_on_both=True weight=612 mempool=True",
+    "::notice title=private-signet::rollover=ffe675da8301e59fc4d7c03d4b2494ab9db40d459ae0fa375ffbc8ea5748eb65 height=106 former_owner_rejected=True buyer_cet=0f498762edfeb6f69ea578ebe3f17a7336f548b25fe2ac25c2e9c2ed012f4568 buyer_confirmed=True"
+  ],
+  "teardown": {
+    "clean_destroy": true,
+    "datadir_removed": true
+  }
+}

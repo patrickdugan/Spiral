@@ -1,0 +1,193 @@
+{
+  "schema": "spiral-net01-gate1-public-observers-v2",
+  "public_testnet4_observation": {
+    "status": "PASS",
+    "observer_count": 2,
+    "wallet_accessed": false,
+    "broadcast_attempted": false,
+    "public_experimental_activation": false,
+    "both_observers_caught_up": true,
+    "both_observers_report_all_fixture_membership": true,
+    "fixture_hash_agreement": true,
+    "tip_observation_note": "Both Core 30.2.0 (unpruned, 10 peers) and Core 31.1.0 (pruned 4000M, 10 peers) synced to height 165351 with identical chainwork 00000000000000000000000000000000000000000000106709b982dc020fa9fb; at tip 165351 there was a live equal-work 1-block tip race, while both agreed 100% on genesis and transaction_reported_in_block at heights 162577 (2775 confs) and 162584 (2768 confs).",
+    "observers": {
+      "t4_core30_unpruned": {
+        "schema": "spiral-net01-observation-v1",
+        "observed_unix": 1796661753,
+        "chain": "testnet4",
+        "genesis": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+        "cli_sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c",
+        "node_start": {
+          "height": 165351,
+          "headers": 165351,
+          "hash": "00000000a0cc0146f87754893c75391967b5d9fa28ab6af163ee6926813658c0",
+          "chainwork": "00000000000000000000000000000000000000000000106709b982dc020fa9fb",
+          "initialblockdownload": false,
+          "pruned": false,
+          "connections": 10,
+          "version": 300200,
+          "subversion": "/Satoshi:30.2.0/"
+        },
+        "node_end": {
+          "height": 165351,
+          "hash": "00000000a0cc0146f87754893c75391967b5d9fa28ab6af163ee6926813658c0"
+        },
+        "fixtures": [
+          {
+            "label": "historical_stock_musig2_funding",
+            "height": 162577,
+            "blockhash": "0000000000336b91a9b1db20cdd5b8d7e7c5441cd44ee4231cc2f66253b6c4d4",
+            "txid": "fb68d5fff4a97aadae48281dbd327a67692e65e5ac0e15872196aca9b7eb1ff8",
+            "reported_confirmations": 2775,
+            "status": "transaction_reported_in_block"
+          },
+          {
+            "label": "historical_stock_musig2_settlement",
+            "height": 162584,
+            "blockhash": "00000000007c96a56a9ec3a9c44f67d1a752172c3ff8415ad72bbcbca12bab1b",
+            "txid": "70890635794b97d8faefb0afe146b98b2cde1d094dfa613a5b9197730864597c",
+            "reported_confirmations": 2768,
+            "status": "transaction_reported_in_block"
+          }
+        ],
+        "all_transaction_membership_reported": true,
+        "node_reports_caught_up": true,
+        "wallet_accessed": false,
+        "broadcast_attempted": false,
+        "scope": "single node read-only observation; not independent cryptographic inclusion verification"
+      },
+      "t4_core31_pruned4000m": {
+        "schema": "spiral-net01-observation-v1",
+        "observed_unix": 1796661754,
+        "chain": "testnet4",
+        "genesis": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+        "cli_sha256": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034",
+        "node_start": {
+          "height": 165351,
+          "headers": 165351,
+          "hash": "00000000b184779d8beb08c7bc1d786a872db50866ceaeea7415ecbb18b7eb9c",
+          "chainwork": "00000000000000000000000000000000000000000000106709b982dc020fa9fb",
+          "initialblockdownload": false,
+          "pruned": true,
+          "connections": 10,
+          "version": 310100,
+          "subversion": "/Satoshi:31.1.0/"
+        },
+        "node_end": {
+          "height": 165351,
+          "hash": "00000000b184779d8beb08c7bc1d786a872db50866ceaeea7415ecbb18b7eb9c"
+        },
+        "fixtures": [
+          {
+            "label": "historical_stock_musig2_funding",
+            "height": 162577,
+            "blockhash": "0000000000336b91a9b1db20cdd5b8d7e7c5441cd44ee4231cc2f66253b6c4d4",
+            "txid": "fb68d5fff4a97aadae48281dbd327a67692e65e5ac0e15872196aca9b7eb1ff8",
+            "reported_confirmations": 2775,
+            "status": "transaction_reported_in_block"
+          },
+          {
+            "label": "historical_stock_musig2_settlement",
+            "height": 162584,
+            "blockhash": "00000000007c96a56a9ec3a9c44f67d1a752172c3ff8415ad72bbcbca12bab1b",
+            "txid": "70890635794b97d8faefb0afe146b98b2cde1d094dfa613a5b9197730864597c",
+            "reported_confirmations": 2768,
+            "status": "transaction_reported_in_block"
+          }
+        ],
+        "all_transaction_membership_reported": true,
+        "node_reports_caught_up": true,
+        "wallet_accessed": false,
+        "broadcast_attempted": false,
+        "scope": "single node read-only observation; not independent cryptographic inclusion verification"
+      }
+    },
+    "teardown": {
+      "stopped_cleanly": true,
+      "disposable_datadirs_removed": true
+    }
+  },
+  "public_signet_observation": {
+    "status": "BLOCKED",
+    "observer_count": 2,
+    "wallet_accessed": false,
+    "broadcast_attempted": false,
+    "public_experimental_activation": false,
+    "all_caught_up": false,
+    "all_shared_checkpoints_agree": true,
+    "shared_checkpoint_agreement": {
+      "0": true,
+      "100000": true,
+      "200000": true,
+      "250000": true,
+      "300000": true
+    },
+    "tip_exact_agreement": false,
+    "observers": {
+      "sig-core30": {
+        "observed_unix": 1796666778,
+        "chain": "signet",
+        "genesis": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+        "default_signet_challenge": "512103ad5e0edad18cb1f0fc0d28a3d4f1f3e445640337489abb10404f2d1e086be430210359ef5021964fe22d6f8e05b2463c9540ce96883fe3b278760f048f5189f2e6c452ae",
+        "default_signet_challenge_sha256": "e7ca5a64c79122c334478abd9755f44388bf5e73863d06a3e3c2d81f71f12e24",
+        "custom_signetchallenge_flag_supplied": false,
+        "cli_sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c",
+        "version": 300200,
+        "subversion": "/Satoshi:30.2.0/",
+        "blocks": 318247,
+        "headers": 334187,
+        "bestblockhash": "000000124d3d028c8251726f132cba2ca68a0e386db8dd695d945efaeb0e7041",
+        "chainwork": "00000000000000000000000000000000000000000000000000000ff7b9de1058",
+        "tip_time": 1787055692,
+        "initialblockdownload": true,
+        "pruned": true,
+        "connections": 10,
+        "checkpoints": {
+          "0": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+          "100000": "0000008753108390007b3f5c26e5d924191567e147876b84489b0c0cf133a0bf",
+          "200000": "0000007d60f5ffc47975418ac8331c0ea52cf551730ef7ead7ff9082a536f13c",
+          "250000": "00000002d38fc984fa25a057930af276c00a001428bd68b8216f826d580a382f",
+          "300000": "000000073002e4e1de008de89ee41db4baf8734c0f4e5ba9447bb0f1a301b02c",
+          "318247": "000000124d3d028c8251726f132cba2ca68a0e386db8dd695d945efaeb0e7041"
+        },
+        "node_reports_caught_up": false,
+        "wallet_accessed": false,
+        "broadcast_attempted": false
+      },
+      "sig-core31": {
+        "observed_unix": 1796666788,
+        "chain": "signet",
+        "genesis": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+        "default_signet_challenge": "512103ad5e0edad18cb1f0fc0d28a3d4f1f3e445640337489abb10404f2d1e086be430210359ef5021964fe22d6f8e05b2463c9540ce96883fe3b278760f048f5189f2e6c452ae",
+        "default_signet_challenge_sha256": "e7ca5a64c79122c334478abd9755f44388bf5e73863d06a3e3c2d81f71f12e24",
+        "custom_signetchallenge_flag_supplied": false,
+        "cli_sha256": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034",
+        "version": 310100,
+        "subversion": "/Satoshi:31.1.0/",
+        "blocks": 328997,
+        "headers": 334187,
+        "bestblockhash": "00000000ac08378d76e3ca3e6267e94694c88748cb5e5d58524ee86e4a8a30e1",
+        "chainwork": "00000000000000000000000000000000000000000000000000001204479686a6",
+        "tip_time": 1793548784,
+        "initialblockdownload": true,
+        "pruned": true,
+        "connections": 10,
+        "checkpoints": {
+          "0": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+          "100000": "0000008753108390007b3f5c26e5d924191567e147876b84489b0c0cf133a0bf",
+          "200000": "0000007d60f5ffc47975418ac8331c0ea52cf551730ef7ead7ff9082a536f13c",
+          "250000": "00000002d38fc984fa25a057930af276c00a001428bd68b8216f826d580a382f",
+          "300000": "000000073002e4e1de008de89ee41db4baf8734c0f4e5ba9447bb0f1a301b02c",
+          "328997": "00000000ac08378d76e3ca3e6267e94694c88748cb5e5d58524ee86e4a8a30e1"
+        },
+        "node_reports_caught_up": false,
+        "wallet_accessed": false,
+        "broadcast_attempted": false
+      }
+    },
+    "teardown": {
+      "stopped_cleanly": true,
+      "disposable_datadirs_removed": true
+    }
+  }
+}

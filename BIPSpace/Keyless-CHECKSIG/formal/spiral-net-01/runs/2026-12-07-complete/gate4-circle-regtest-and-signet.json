@@ -1,0 +1,163 @@
+{
+  "schema": "spiral-net01-gate4-circle-lifecycle-v2",
+  "fixture_identity": {
+    "application": "Upstream 32-row Fibonacci PLONK proof with eight query groups (NOT M16/Nova or production payout circuit)",
+    "circle_revision": "9540164f243b23e4ca995c153f70ec64744df28a",
+    "dsl_revision": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+    "core_revision": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+    "stage_count": 72,
+    "link_count": 71,
+    "program_manifest_sha256": "9c3b9adc80b339403c0e249797728446a36273607ef312569347deca18fff1a8",
+    "terminal_state_commitment": "296aed562273daf6ed9a4a7e66ccc2c77bfb60fc23b01c9cfa107a87b8d76fb1",
+    "circle_chain_vectors_sha256": "3d56ce8d29a2576142148f3733b29e398ad6794d74f07183d9e055ce309fbfd0"
+  },
+  "original_interpreter_regression": {
+    "status": "PASS",
+    "linked_transitions": 72,
+    "consecutive_outpoint_checks": 71,
+    "total_vectors": 223,
+    "accepted": 76,
+    "rejected": 147,
+    "sum_linked_transaction_weight": 3437720,
+    "vectors_sha256": "3d56ce8d29a2576142148f3733b29e398ad6794d74f07183d9e055ce309fbfd0"
+  },
+  "verbatim_regtest_circle_block": {
+    "format": "keyless-circle-regtest-block-v1",
+    "chain": "regtest",
+    "block_height": 102,
+    "block": {
+      "hash": "4a8e397954baa9d9c80aeb6306e5e62f297d55f73c854d103c23d9dac9e77a83",
+      "weight": 3439221,
+      "size": 3417822,
+      "transactions": 74,
+      "witness_commitment": "b4f9223c886cf8901f9ec99fa6d731ff6359296fde7ee1e4a4ff315a2cdcd199",
+      "nonce": 1
+    },
+    "proof_stage_count": 72,
+    "linked_transaction_weight": 3437720,
+    "funding_transaction_weight": 553,
+    "terminal_value_sats": 9280000,
+    "total_fees_sats": 721000,
+    "valid_block_submit_result": null,
+    "invalid_block_rejection": "block-script-verify-flag-failed (Invalid Schnorr signature)",
+    "invalid_block_hash": "5dbcab48cb69c8e63e02b617ae15e03f75f4217fee8af73b4b41b3cc3238a732",
+    "terminal_txid": "deae2000f774444d9bc92b5c149a315f0374b29d2d9a3ac745b84bd300f3dcfd",
+    "terminal_utxo_confirmations": 1,
+    "all_intermediate_outputs_spent": true,
+    "connected_peers": 0,
+    "submit_valid_block_seconds": 0.3619174819999955,
+    "verifier_manifest_sha256": "9c3b9adc80b339403c0e249797728446a36273607ef312569347deca18fff1a8",
+    "core_revision": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+    "circle_revision": "9540164f243b23e4ca995c153f70ec64744df28a",
+    "activation": "Explicit -keylessresearch=1 on disposable regtest only.",
+    "application": "32-row Fibonacci PLONK example with eight query groups.",
+    "scope": "Actual Core ConnectBlock, witness commitments, PoW and UTXO changes. No public network, mempool/package-relay test, production soundness estimate, IOB statement or Nova-in-Script.",
+    "valid_block_hex_sha256": "676bdcbbae15179caf3afe18a6804b8b7ea3856a83336a48a506751cbb28bc24",
+    "invalid_block_hex_sha256": "491d4ff1d736397767843c6e9aa8ca2c3b46be66705fbe10bae7f627d28e786a"
+  },
+  "mempool_probe_after_funding_confirmed": {
+    "funding_allowed": true,
+    "funding_vsize": 139,
+    "stage0_allowed_after_funding_confirmed": false,
+    "stage0_reject_reason": "bad-txns-nonstandard-inputs"
+  },
+  "lifecycle_timed_block": {
+    "height": 102,
+    "hash": "7a8bc3ab99bc770a179d93af31f9662f64f47cf0b8e454e28163171bfc69bafe",
+    "weight": 3439221,
+    "size": 3417822,
+    "strippedsize": 7133,
+    "witness_bytes_approx": 3410689,
+    "tx_count": 74,
+    "submit_wall_ms": 400.17,
+    "submit_cpu_ms": 1450.0,
+    "mempool_funding_allowed": true,
+    "mempool_stage0_allowed": false,
+    "mempool_stage0_reject_reason": "missing-inputs",
+    "terminal_txid": "deae2000f774444d9bc92b5c149a315f0374b29d2d9a3ac745b84bd300f3dcfd",
+    "terminal_value_sats": 9280000,
+    "largest_stages_bytes": [
+      {
+        "stage": 1,
+        "raw_bytes": 117817,
+        "hex_chars": 235634,
+        "weight": 118099
+      },
+      {
+        "stage": 0,
+        "raw_bytes": 64608,
+        "hex_chars": 129216,
+        "weight": 64890
+      },
+      {
+        "stage": 2,
+        "raw_bytes": 56507,
+        "hex_chars": 113014,
+        "weight": 56789
+      }
+    ]
+  },
+  "circle_regtest_restart": {
+    "status": "PASS",
+    "tip_before": "7a8bc3ab99bc770a179d93af31f9662f64f47cf0b8e454e28163171bfc69bafe",
+    "tip_after": "7a8bc3ab99bc770a179d93af31f9662f64f47cf0b8e454e28163171bfc69bafe",
+    "verifychain_level4_all": true,
+    "restart_wall_ms": 315.86
+  },
+  "circle_regtest_reorg": {
+    "status": "PASS",
+    "single_block_invalidate_tip_101": "03f89e5b0bf12805f08febc7eb4f1313a2edd6530538d662b264fb19a7f245cf",
+    "single_block_competing_fork_103": "63b84e085a7e757b9fd5ce227f349f89add98c797a59dcb139207cbcfdf082b0",
+    "single_block_reattached_102": "7a8bc3ab99bc770a179d93af31f9662f64f47cf0b8e454e28163171bfc69bafe",
+    "multi_block_funding_102": "4a54e1f6137d3481c47c12f645238ac35e252a1efc62a27604af677feba51686",
+    "multi_block_chunks_r0": [
+      "1779f567d70f6108edcfcc33ce02cdb9f370bf1540674c25ab1cfd49e9e483a6",
+      "7a35a4b7555f1f39f19575e3e26b3b1ce9819433e61ecb1da9c90d8ffc5ecea2",
+      "40a51e18e12f31ef9f0a3e36ceee0a316f20bf8c66e9055d3a9d4cd2c390f54f"
+    ],
+    "partial_reorg_restored_stage47_txid": "f1b8c401f79c25d39ade1de00ca6c3edd447d1cbdf37ce7a5516d5aa308f2ea6",
+    "partial_reorg_restored_stage47_sats": 9520000,
+    "alternate_recipient_block_105": "7ae98af70e7d1a482fc48ec452b892ddf66b918f62756753295e25097274e611",
+    "alternate_recipient_terminal_txid": "8ff7f325ae362d5680a21d66c1ca79daf6dd474fcdf811344c23b825442b6e92",
+    "alternate_recipient_sats": 9280000,
+    "verifychain_level4_all": true
+  },
+  "circle_regtest_reindex": {
+    "status": "PASS",
+    "clean_4block_reindex_tip": "40a51e18e12f31ef9f0a3e36ceee0a316f20bf8c66e9055d3a9d4cd2c390f54f",
+    "clean_4block_reindex_wall_ms": 345.6,
+    "clean_4block_reindex_cpu_ms": 850.0,
+    "clean_4block_reindex_chainstate_wall_ms": 341.68,
+    "clean_4block_reindex_chainstate_cpu_ms": 830.0,
+    "verifychain_level4_all": true
+  },
+  "circle_private_signet": {
+    "status": "BLOCKED",
+    "blocker": "Unmodified Private Signet/lab.py:354 (walletprocesspsbt argv) and lab.py:370 (submitblock argv) exceed Linux MAX_ARG_STRLEN (131,072 bytes). Stage 1 alone is 117,817 raw bytes (235,634 hex chars), preventing single-stage or 72-stage Signet mining without changing the harness.",
+    "largest_stages_bytes": [
+      {
+        "stage": 1,
+        "raw_bytes": 117817,
+        "hex_chars": 235634,
+        "weight": 118099
+      },
+      {
+        "stage": 0,
+        "raw_bytes": 64608,
+        "hex_chars": 129216,
+        "weight": 64890
+      },
+      {
+        "stage": 2,
+        "raw_bytes": 56507,
+        "hex_chars": 113014,
+        "weight": 56789
+      }
+    ],
+    "consensus_failure": false
+  },
+  "proof_availability_and_recovery": {
+    "proof_availability": "Accepted 74-tx block carries 3,410,689 witness bytes out of 3,417,822 total bytes (99.79% witness; stripped size 7,133 bytes). Stage 0 is rejected from standard mempool after funding confirmation with bad-txns-nonstandard-inputs, so proof fragments require miner-direct inclusion and are discarded by pruned nodes.",
+    "recovery": "Partial multi-block reorg at height 105 cleanly restored the intermediate stage-47 UTXO (9,520,000 sats) and allowed alternate recipient 1 completion (9,280,000 sats), but resuming or rerouting requires off-chain retention of stage scripts and witness hints."
+  }
+}

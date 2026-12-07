@@ -1,0 +1,188 @@
+{
+  "schema": "spiral-net01-agent-receipt-v1",
+  "status": "PARTIAL_BLOCKED",
+  "source_commit": "905aa553e3fbb167928cbb20365909cb0f77136b",
+  "run_commit": "HEAD_OF_THIS_COMMIT",
+  "started_at": "2026-12-07T15:48:38Z",
+  "ended_at": "2026-12-07T18:08:01Z",
+  "source_pins_verified": true,
+  "binary_identities": [
+    {
+      "role": "stock_core_30_2",
+      "version": "v30.2.0",
+      "tarball_sha256": "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8",
+      "bitcoind_sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785",
+      "bitcoin_cli_sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c",
+      "bitcoin_util_sha256": "a68e561b475a76068ed555327559e6f670976463b95e52f5f82537511bfb1087",
+      "signet_miner_git_rev": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+      "signet_miner_sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b"
+    },
+    {
+      "role": "stock_core_31_1",
+      "version": "v31.1.0",
+      "tarball_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "bitcoind_sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+      "bitcoin_cli_sha256": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034",
+      "bitcoin_util_sha256": "014990ae53f5e4c11482b9ea54c7565e6828d84fd5c12b5c1e771bcf348043c7"
+    },
+    {
+      "role": "patched_core_signet_csfs",
+      "base_git_rev": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_diff_sha256": "0c1e9512553e63ab4f985edf9b2fba5ce1c449e4b92a5979b2c811fb5aaae47f",
+      "bitcoind_sha256": "f9b9b557e7d7f78c9f2e4eb92f8a2e964a4a41b7ef885474e83ac1341b62b5ea",
+      "bitcoin_cli_sha256": "c767cfd76943318531d1ef83f374d295a580db8c076265c858adf696b54e5161",
+      "bitcoin_util_sha256": "9adcbc745712c7809a2cb8f3753ed03832664642de748139b3f877b14bd74d7a",
+      "test_bitcoin_sha256": "6cdee86d266b927ce1a517cf96cad4d595bd98e1b34511ffc4cf4acc2537f9f8"
+    },
+    {
+      "role": "patched_core_circle_regtest",
+      "base_git_rev": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_diff_sha256": "e6b3e5dbc5a937cae9dd894dcb148308b9e75cb65af3f7faeb16a0304fb52bc6",
+      "bitcoind_sha256": "c10cbe6599f7f532b4ed544e4e683e6438a69e029c334904bab21a682795a000"
+    },
+    {
+      "role": "patched_core_circle_interp",
+      "base_git_rev": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_diff_sha256": "d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9",
+      "test_bitcoin_sha256": "10ebf0728334bc34b570ad6f1b46cee8f59bf292eb57e6b60ddfb03ac1ea9373"
+    }
+  ],
+  "isolation": {
+    "owned_processes_verified": true,
+    "disposable_datadirs_verified": true,
+    "private_challenge_fingerprint": {
+      "gate2_stock_signet_challenge_sha256": "8df10e2b975857560898fd22934aa1ecd2b7ec529f10defdc530eccebccdecc9",
+      "gate3_patched_signet_challenge_sha256": "289d0546e34cc76bad13b094f1108a947ace4155fb02da7cff22849eff85887f"
+    },
+    "private_peer_set_verified": true,
+    "public_experimental_activation": false
+  },
+  "lanes": {
+    "public_testnet4_observation": {
+      "status": "PASS",
+      "evidence": [
+        "gate1-public-observers.json",
+        "Dual stock read-only observers (Core 30.2.0 unpruned + Core 31.1.0 pruned 4000M, -disablewallet=1) caught up to height 165351",
+        "Both reported transaction_reported_in_block via verbatim observe_testnet4.py for heights 162577 (2775 confs) and 162584 (2768 confs)"
+      ],
+      "blockers": []
+    },
+    "public_signet_observation": {
+      "status": "BLOCKED",
+      "evidence": [
+        "gate1-public-observers.json",
+        "Core 31.1.0 default public Signet (-disablewallet=1, no -signetchallenge): blocks=328997/334187, caught_up=False",
+        "Core 30.2.0 default public Signet (-disablewallet=1, no -signetchallenge): blocks=318247/334187, caught_up=False",
+        "Shared checkpoints 0..300000 agree=True, default BIP325 challenge_sha256=e7ca5a64c79122c334478abd9755f44388bf5e73863d06a3e3c2d81f71f12e24"
+      ],
+      "blockers": [
+        "Default public Signet observer did not reach 100% tip sync before capture."
+      ]
+    },
+    "stock_private_signet": {
+      "status": "PASS",
+      "evidence": [
+        "gate2-stock-signet.json",
+        "Stock Core 30.2.0 + official v30.2 contrib/signet/miner: 107 blocks agreed across miner & observer, wallet tx, vanilla adaptor DLC (weight=612, mempool=True), DLC rollover, and rollover regtest PASS"
+      ],
+      "blockers": []
+    },
+    "patched_private_signet": {
+      "status": "PASS",
+      "evidence": [
+        "gate3-patched-signet.json",
+        "Default Signet refusal guard verified (rc=1), 34/34 interpreter vectors, 100/100 regtest A/B+CSFS/SHZ-K1/SHZ-K2 trials (0 mismatches), 401 custom-Signet blocks across miner+observer+stock legacy (K4, C1 expected legacy fork, K3, arm C, SHZ-K1, SHZ-K2)"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_block": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json",
+        "223/223 interpreter regression (76 accepted / 147 rejected); verbatim regtest_circle_block.py accepted 74-tx block (weight 3,439,221 WU < 4,000,000 WU) in 361.92 ms, rejected 1-sat-shaved block, confirmed terminal UTXO 9,280,000 sats"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_restart": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json",
+        "Clean restart (315.86 ms) preserved tip 7a8bc3ab99bc770a179d93af31f9662f64f47cf0b8e454e28163171bfc69bafe, verifychain(4,0)==true, terminal 9,280,000-sat UTXO, and all 71 intermediate outputs spent"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_reorg": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json",
+        "Single-block invalidate/2-block competing fork/reattach passed; 4-block split partial reorg at height 105 restored stage-47 UTXO (9,520,000 sats) and re-settled to alternate recipient 1 (9,280,000 sats) with verifychain(4,0)==true"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_reindex": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json",
+        "Clean 4-block -reindex=1 (345.6 ms wall / 850.0 ms CPU) and -reindex-chainstate=1 (341.68 ms wall / 830.0 ms CPU) passed with verifychain(4,0)==true"
+      ],
+      "blockers": []
+    },
+    "circle_private_signet": {
+      "status": "BLOCKED",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json",
+        "Verified unmodified Private Signet/lab.py:354 and lab.py:370 pass PSBT/block hex via CLI argv; stage 1 alone is 117,817 B (235,634 hex chars) > Linux MAX_ARG_STRLEN (131,072 B)"
+      ],
+      "blockers": [
+        "Unmodified Private Signet/lab.py:354/370 hits Linux MAX_ARG_STRLEN (131,072 bytes) on 117,817-byte Circle stage 1; requires separate reviewed harness change to use stdin/HTTP JSON-RPC."
+      ]
+    }
+  },
+  "circle_measurements": {
+    "transitions": 72,
+    "links": 71,
+    "aggregate_transaction_weight": 3437720,
+    "actual_block_weight": 3439221,
+    "peak_total_stack": {
+      "stage0_initial_items": 971,
+      "upstream_plus_wrapper_peak": 980,
+      "core_limit": 1000
+    },
+    "validation_wall_ms": {
+      "verbatim_submitblock_ms": 361.92,
+      "lifecycle_submitblock_ms": 400.17,
+      "restart_ms": 315.86,
+      "reindex_4block_ms": 345.6,
+      "reindex_chainstate_4block_ms": 341.68
+    },
+    "validation_cpu_ms": {
+      "lifecycle_submitblock_cpu_ms": 1450.0,
+      "reindex_4block_cpu_ms": 850.0,
+      "reindex_chainstate_4block_cpu_ms": 830.0
+    },
+    "proof_availability": "Accepted 74-tx block carries 3,410,689 witness bytes out of 3,417,822 total bytes (99.79% witness; stripped size 7,133 bytes). Stage 0 is rejected from standard mempool after funding confirmation with bad-txns-nonstandard-inputs, so proof fragments require miner-direct inclusion and are discarded by pruned nodes.",
+    "recovery": "Partial multi-block reorg at height 105 cleanly restored the intermediate stage-47 UTXO (9,520,000 sats) and allowed alternate recipient 1 completion (9,280,000 sats), but resuming or rerouting requires off-chain retention of stage scripts and witness hints."
+  },
+  "public_broadcast_attempted": false,
+  "production": "disabled",
+  "teardown": {
+    "all_owned_nodes_stopped": true,
+    "all_disposable_datadirs_removed": true,
+    "preexisting_other_worker_processes_untouched": true
+  },
+  "artifact_hashes": {
+    "gate0-preflight.json": "561d6f50387fd1954c376e1139b00b10e267ca2260645ec9ce67f68eba904a9c",
+    "gate1-public-observers.json": "4da57f1f2dcb7653e428ce99eb825d6d83c3746859ec6b2ef9464c48933563a4",
+    "gate2-stock-signet.json": "24e07b750942e06a6fc3c29515afd74950889eb516973cbfe38448b6f3e96c3e",
+    "gate3-patched-signet.json": "68f47b77ef884955fb9e6f1e855dc1f55f791b7a19649bd584c47a3577b9ccbc",
+    "gate4-circle-regtest-and-signet.json": "98f351875753df9240577161f0a19fc28011e22ab6359480823f831eaaa61ca2"
+  },
+  "limitations": [
+    "No production security claim; production remains disabled.",
+    "No stock-consensus enforcement claim for experimental P2MR, TXCOMMIT, OP_CAT, or OP_CHECKSIGFROMSTACK; stock Core 30.2 forked as expected on forbidden research spends.",
+    "Circle-STARK fixture is the upstream 32-row Fibonacci PLONK proof with 8 query groups, not M16/Nova or a production payout circuit.",
+    "No complete compiler theorem or cryptographic soundness proof is claimed by this network validation run.",
+    "circle_private_signet remains BLOCKED by unmodified Private Signet/lab.py CLI argv limit (MAX_ARG_STRLEN 128 KiB), not by consensus validation.",
+    "On-chain proof-fragment data availability (99.79% witness data, mempool-rejected as bad-txns-nonstandard-inputs) and off-chain state recovery remain open gaps."
+  ]
+}
