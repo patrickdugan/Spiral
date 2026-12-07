@@ -1,0 +1,82 @@
+{
+  "schema": "spiral-klvm10-source-v1",
+  "source_pins": [
+    {
+      "id": "limbs",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/m31_limbs.rs",
+      "blob": "7f7d6017e892dd99b0896a64b160c8b5fabbaae8",
+      "anchors": [
+        "M31LimbsVar::new_hint(&cs, limbs)",
+        "M31Mult::compute_q(&c_limbs)",
+        "m31_limbs_mul_gadget",
+        "M31MultGadget::reduce()"
+      ]
+    },
+    {
+      "id": "table",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/table/mod.rs",
+      "blob": "11df12958dc2b80cd253345b386dfa0b28bc721e",
+      "anchors": [
+        "((i * i) / 4) as i64",
+        "generate_table::<9>",
+        "513",
+        "AllocationMode::Constant"
+      ]
+    },
+    {
+      "id": "convolution",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/table/m31.rs",
+      "blob": "14ec84cd1774277f7a4bf639ce5f4149a1c751fb",
+      "anchors": [
+        "pub fn compute_c_limbs_from_limbs",
+        "pub fn compute_q",
+        "pub fn compute_c_limbs(k: usize)",
+        "pub fn reduce()"
+      ]
+    },
+    {
+      "id": "lookup",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/table/lookup.rs",
+      "blob": "af348981189847030516701d7914e0035a8a8f59",
+      "anchors": [
+        "pub fn lookup(k: usize)",
+        "OP_ABS",
+        "OP_PICK"
+      ]
+    },
+    {
+      "id": "utils",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/table/utils.rs",
+      "blob": "75502d407b94b4000e10bab417a7108597b68064",
+      "anchors": [
+        "pub fn convert_m31_to_limbs",
+        "pub fn check_limb_format",
+        "pub fn OP_256MUL",
+        "assume-op-cat"
+      ]
+    },
+    {
+      "id": "wrapper",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/m31.rs",
+      "blob": "e556bc0b0fff33b08df5deaf71c86f82297e97de",
+      "anchors": [
+        "impl Mul<(&TableVar, &M31Var)>",
+        "M31LimbsVar::from(self)",
+        "M31LimbsVar::from(rhs)"
+      ]
+    }
+  ],
+  "production": "disabled"
+}

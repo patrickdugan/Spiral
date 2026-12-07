@@ -1,0 +1,165 @@
+name: Spiral KLVM-10 table limb arithmetic
+on:
+  push:
+    branches: [research/spiral-klvm-10]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay prior source audit and check pinned verifier provenance
+        run: |
+          set -euo pipefail
+          cd BIPSpace/Keyless-CHECKSIG/formal
+          (cd spiral-klvm-01 && python -m unittest test_evidence_audit -v)
+          (cd spiral-klvm-02 && python -m unittest test_provenance_audit -v)
+          (cd spiral-klvm-03 && python -m unittest test_typed_audit -v)
+          (cd spiral-klvm-04 && python -m unittest test_stack_audit -v)
+          cd spiral-klvm-05
+          python -m unittest test_arithmetic_audit -v
+          python arithmetic_audit.py | tee /tmp/spiral-klvm05.json
+          sha256sum /tmp/spiral-klvm05.json
+          cd ../spiral-klvm-06
+          python -m unittest test_native_corpus -v
+          python native_corpus.py corpus /tmp/spiral-klvm06-corpus.json
+          cd ../spiral-klvm-07
+          python -m unittest test_arithmetic_extension -v
+          python arithmetic_extension.py /tmp/spiral-klvm07-corpus.json
+          cd ../spiral-klvm-08
+          python -m unittest test_extension_fields -v
+          python extension_fields.py /tmp/spiral-klvm08-corpus.json
+          cd ../spiral-klvm-09
+          python -m unittest test_multiplication_audit -v
+          python multiplication_audit.py /tmp/spiral-klvm09-corpus.json
+          cd ../spiral-klvm-10
+          python -m unittest test_limb_audit -v
+          python limb_audit.py /tmp/spiral-klvm10-corpus.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-klvm05-evidence
+          path: /tmp/spiral-klvm05.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check prior and successor declarations
+        run: |
+          set -euo pipefail
+          lean --version
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-01/Authorization.lean | tee /tmp/spiral-klvm01-lean.txt
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-02/AccessLog.lean | tee /tmp/spiral-klvm02-lean.txt
+          mkdir -p "$RUNNER_TEMP/spiral-klvm03-olean"
+          (cd BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-01 && lean -o "$RUNNER_TEMP/spiral-klvm03-olean/Authorization.olean" Authorization.lean)
+          LEAN_PATH="$RUNNER_TEMP/spiral-klvm03-olean" lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-03/TypedStatement.lean | tee /tmp/spiral-klvm03-lean.txt
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-04/StackLayout.lean | tee /tmp/spiral-klvm04-lean.txt
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-05/M31Addition.lean | tee /tmp/spiral-klvm05-lean.txt
+          mkdir -p "$RUNNER_TEMP/spiral-klvm07-olean"
+          (cd BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-05 && lean -o "$RUNNER_TEMP/spiral-klvm07-olean/M31Addition.olean" M31Addition.lean)
+          LEAN_PATH="$RUNNER_TEMP/spiral-klvm07-olean" lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-07/M31Extension.lean | tee /tmp/spiral-klvm07-lean.txt
+          (cd BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-07 && LEAN_PATH="$RUNNER_TEMP/spiral-klvm07-olean" lean -o "$RUNNER_TEMP/spiral-klvm07-olean/M31Extension.olean" M31Extension.lean)
+          LEAN_PATH="$RUNNER_TEMP/spiral-klvm07-olean" lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-08/ExtensionFields.lean | tee /tmp/spiral-klvm08-lean.txt
+          LEAN_PATH="$RUNNER_TEMP/spiral-klvm07-olean" lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-09/Multiplication.lean | tee /tmp/spiral-klvm09-lean.txt
+          LEAN_PATH="$RUNNER_TEMP/spiral-klvm07-olean" lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-10/LimbReduction.lean | tee /tmp/spiral-klvm10-lean.txt
+          if grep -q 'sorryAx\|Classical.choice' /tmp/spiral-klvm01-lean.txt /tmp/spiral-klvm02-lean.txt /tmp/spiral-klvm03-lean.txt /tmp/spiral-klvm04-lean.txt /tmp/spiral-klvm05-lean.txt /tmp/spiral-klvm07-lean.txt /tmp/spiral-klvm08-lean.txt /tmp/spiral-klvm09-lean.txt /tmp/spiral-klvm10-lean.txt; then exit 1; fi
+          test "$(wc -l < /tmp/spiral-klvm01-lean.txt)" -eq 10
+          test "$(wc -l < /tmp/spiral-klvm02-lean.txt)" -eq 5
+          test "$(wc -l < /tmp/spiral-klvm03-lean.txt)" -eq 7
+          test "$(wc -l < /tmp/spiral-klvm04-lean.txt)" -eq 9
+          test "$(wc -l < /tmp/spiral-klvm05-lean.txt)" -eq 10
+          test "$(wc -l < /tmp/spiral-klvm07-lean.txt)" -eq 11
+          test "$(wc -l < /tmp/spiral-klvm08-lean.txt)" -eq 10
+          test "$(wc -l < /tmp/spiral-klvm09-lean.txt)" -eq 10
+          test "$(wc -l < /tmp/spiral-klvm10-lean.txt)" -eq 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-klvm10-lean
+          path: /tmp/spiral-klvm10-lean.txt
+  native-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_HUSKY_DONT_INSTALL_HOOKS: 'true'
+      CARGO_PROFILE_TEST_OPT_LEVEL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check out locked Circle dependency graph
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/spiral-klvm10-receipts"
+          git clone --no-checkout --filter=blob:none https://github.com/Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark.git "$RUNNER_TEMP/circle"
+          git -C "$RUNNER_TEMP/circle" checkout --detach 9540164f243b23e4ca995c153f70ec64744df28a
+          cd "$RUNNER_TEMP/circle"
+          test "$(git rev-parse HEAD)" = 9540164f243b23e4ca995c153f70ec64744df28a
+          test "$(git hash-object Cargo.lock)" = b179f9b80f057731284a0b7284754cc7ba00dd89
+          rustup toolchain install nightly-2024-11-06 --profile minimal
+          rustc +nightly-2024-11-06 --version --verbose > "$RUNNER_TEMP/spiral-klvm10-receipts/toolchain.txt"
+          cargo +nightly-2024-11-06 --version >> "$RUNNER_TEMP/spiral-klvm10-receipts/toolchain.txt"
+          cargo +nightly-2024-11-06 metadata --locked --format-version 1 > "$RUNNER_TEMP/circle-metadata.json"
+          python "$GITHUB_WORKSPACE/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-06/native_corpus.py" provenance "$RUNNER_TEMP/circle-metadata.json" Cargo.lock "$RUNNER_TEMP/spiral-klvm10-receipts/build.json"
+      - name: Execute arithmetic fragment and compare exact stack output
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-06"
+          EXT="$GITHUB_WORKSPACE/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-07"
+          FIELDS="$GITHUB_WORKSPACE/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-08"
+          MUL="$GITHUB_WORKSPACE/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-09"
+          LIMB="$GITHUB_WORKSPACE/BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-10"
+          OUT="$RUNNER_TEMP/spiral-klvm10-receipts"
+          python "$LIMB/limb_audit.py" "$OUT/limb-corpus.json"
+          export SPIRAL_LIMB_CORPUS="$OUT/limb-corpus.json"
+          export SPIRAL_LIMB_RECEIPT="$OUT/limb-native.json"
+          python "$MUL/multiplication_audit.py" "$OUT/mul-corpus.json"
+          export SPIRAL_MUL_CORPUS="$OUT/mul-corpus.json"
+          export SPIRAL_MUL_RECEIPT="$OUT/mul-native.json"
+          python "$FIELDS/extension_fields.py" "$OUT/fields-corpus.json"
+          export SPIRAL_FIELDS_CORPUS="$OUT/fields-corpus.json"
+          export SPIRAL_FIELDS_RECEIPT="$OUT/fields-native.json"
+          python "$ROOT/native_corpus.py" corpus "$OUT/corpus.json"
+          python "$EXT/arithmetic_extension.py" "$OUT/extension-corpus.json"
+          export SPIRAL_M31_EXT_CORPUS="$OUT/extension-corpus.json"
+          export SPIRAL_M31_EXT_RECEIPT="$OUT/extension-native.json"
+          export SPIRAL_M31_CORPUS="$OUT/corpus.json"
+          export SPIRAL_M31_RECEIPT="$OUT/native.json"
+          cd "$RUNNER_TEMP/circle"
+          mkdir -p tests
+          cp "$ROOT/spiral_klvm06_arithmetic.rs" tests/spiral_klvm06_arithmetic.rs
+          cp "$EXT/spiral_klvm07_arithmetic.rs" tests/spiral_klvm07_arithmetic.rs
+          cp "$FIELDS/spiral_klvm08_fields.rs" tests/spiral_klvm08_fields.rs
+          cp "$MUL/spiral_klvm09_mul.rs" tests/spiral_klvm09_mul.rs
+          cp "$LIMB/spiral_klvm10_limbs.rs" tests/spiral_klvm10_limbs.rs
+          cargo +nightly-2024-11-06 test --locked --features assume-op-cat --test spiral_klvm06_arithmetic --test spiral_klvm07_arithmetic --test spiral_klvm08_fields --test spiral_klvm09_mul --test spiral_klvm10_limbs 2>&1 | tee "$OUT/test.log"
+          git diff --exit-code -- Cargo.toml Cargo.lock
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["native_gadget_executed"] and r["exact_stack_matches"]==8633 and len(r["negative_cases"])==6 and r["mismatches"]==0' "$OUT/native.json"
+          cat "$OUT/native.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["native_gadget_executed"] and r["total_exact_stack_matches"]==16846 and [x["exact_stack_matches"] for x in r["results"]]==[8633,8213] and all(x["mismatches"]==0 for x in r["results"])' "$OUT/extension-native.json"
+          cat "$OUT/extension-native.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["native_executed"] and r["standalone_matches"]==r["compiled_matches"]==19518 and all(x["mismatches"]==0 for x in r["results"])' "$OUT/fields-native.json"
+          cat "$OUT/fields-native.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["native_executed"] and r["standalone_matches"]==r["compiled_matches"]==8633 and r["bit_matches"]==8213 and r["mismatches"]==0' "$OUT/mul-native.json"
+          cat "$OUT/mul-native.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["native_executed"] and r["products_per_path"]==9129 and r["total_product_comparisons"]==18258 and r["mismatches"]==0' "$OUT/limb-native.json"
+          cat "$OUT/limb-native.json"
+          (cd "$OUT" && sha256sum corpus.json native.json extension-corpus.json extension-native.json fields-corpus.json fields-native.json mul-corpus.json mul-native.json limb-corpus.json limb-native.json build.json toolchain.txt test.log > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spiral-klvm10-native
+          path: ${{ runner.temp }}/spiral-klvm10-receipts
