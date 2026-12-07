@@ -16,21 +16,24 @@ theorem twistRange (b : Int) (hb : canonical b) :
     -modulus ≤ twist b ∧ twist b < 0 := by
   unfold canonical at hb
   unfold twist
-  omega
+  simp only [modulus] at *
+  constructor <;> omega
 
 theorem intermediateRange (a b : Int) (ha : canonical a) (hb : canonical b) :
     -modulus ≤ intermediate a b ∧ intermediate a b < modulus := by
   unfold canonical at ha hb
   unfold intermediate twist
-  omega
+  simp only [modulus] at *
+  constructor <;> omega
 
 theorem resultRange (a b : Int) (ha : canonical a) (hb : canonical b) :
     canonical (result a b) := by
-  have h := intermediateRange a b ha hb
-  unfold canonical result adjust
-  split <;> omega
+  unfold canonical at ha hb
+  unfold canonical result adjust intermediate twist
+  simp only [modulus] at *
+  split <;> constructor <;> omega
 
-theorem resultCongruence (a b : Int) (ha : canonical a) (hb : canonical b) :
+theorem resultCongruence (a b : Int) (_ha : canonical a) (_hb : canonical b) :
     a + b = result a b ∨ a + b = result a b + modulus := by
   unfold result adjust intermediate twist
   split <;> omega
@@ -53,7 +56,9 @@ theorem allNumeric (a b : Int) (ha : canonical a) (hb : canonical b) :
   unfold canonical at ha hb hr
   unfold numeric
   simp only [modulus] at *
-  omega
+  exact ⟨⟨by omega,by omega⟩,⟨by omega,by omega⟩,
+    ⟨by omega,by omega⟩,⟨by omega,by omega⟩,
+    ⟨by omega,by omega⟩,⟨by omega,by omega⟩⟩
 
 -- Top-first local stack semantics, separate from byte decoding.
 def bin (f : Int → Int → Int) : List Int → Option (List Int)
