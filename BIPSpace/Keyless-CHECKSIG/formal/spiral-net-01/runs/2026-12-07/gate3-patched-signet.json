@@ -1,0 +1,189 @@
+{
+  "schema": "spiral-net01-gate3-patched-private-signet-v1",
+  "status": "PASS",
+  "binaries": {
+    "patched_bitcoind": {
+      "version": "/Satoshi:30.0.0/",
+      "base": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patch_sha256": "0c1e9512553e63ab4f985edf9b2fba5ce1c449e4b92a5979b2c811fb5aaae47f",
+      "sha256": "f9b9b557e7d7f78c9f2e4eb92f8a2e964a4a41b7ef885474e83ac1341b62b5ea"
+    },
+    "legacy_stock_bitcoind": {
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785"
+    },
+    "signet_miner": {
+      "sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b"
+    }
+  },
+  "default_public_signet_refusal_guard": {
+    "command": "bitcoind -signet -keylessresearch=1 (without -signetchallenge)",
+    "refused": true,
+    "observed_error": "Error: -keylessresearch on signet requires a custom -signetchallenge"
+  },
+  "interpreter_vectors": {
+    "suite": "script_tests/keyless_research_transaction_vectors",
+    "count": 34,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "regtest_ab_matrices": {
+    "nodes": {
+      "new": "/Satoshi:30.0.0/ (-keylessresearch=1)",
+      "old-flag": "/Satoshi:30.0.0/ (flag off)",
+      "old-stock": "/Satoshi:30.2.0/ (stock)"
+    },
+    "ab_regtest_csfs": {
+      "trials": 55,
+      "mismatches": 0,
+      "seconds": 9.9,
+      "breakdown": {
+        "A": "5 A/A/A, 8 r/r/r",
+        "B": "8 A/A/A, 12 r/A/A",
+        "K3": "1 A/A/A, 1 r/A/A",
+        "NO": "1 A/A/A",
+        "BB": "1 A/A/A",
+        "C": "3 A/A/A, 9 r/A/A",
+        "CS": "2 A/A/A, 4 r/A/A"
+      }
+    },
+    "shz_k1_regtest": {
+      "trials": 19,
+      "mismatches": 0,
+      "seconds": 5.0,
+      "breakdown": {
+        "K1": "8 A/A/A, 10 r/A/A, 1 r/r/r"
+      }
+    },
+    "shz_k2_regtest": {
+      "trials": 26,
+      "mismatches": 0,
+      "seconds": 23.5,
+      "breakdown": {
+        "K2": "5 A/A/A, 14 r/A/A, 2 r/r/r",
+        "BOOK": "3 A/A/A, 2 r/A/A"
+      }
+    },
+    "total_trials": 100,
+    "total_mismatches": 0
+  },
+  "custom_signet_lab": {
+    "isolation": {
+      "port_base": 39832,
+      "challenge": "2102abfd741283268d03b8810f52cc43f359cdeb2bcba55e03a1814795cc65827157ac",
+      "challenge_sha256": "d7ab362b79704408a778934060397cde9e06b42c8e351eec5ba763f7c0ffb77b",
+      "genesis_hash": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+      "node_args": [
+        "-keylessresearch=1"
+      ],
+      "nodes": {
+        "miner": "/Satoshi:30.0.0/",
+        "observer": "/Satoshi:30.0.0/",
+        "legacy": "/Satoshi:30.2.0/"
+      },
+      "loopback_peers_verified_pre_and_post": true,
+      "observed_peer_counts": {
+        "miner": 2,
+        "observer": 1,
+        "legacy": 1
+      },
+      "external_peers": 0
+    },
+    "keyless_k4_c1_k3_armc": {
+      "k4_settlement_txid": "ce898009b00c1e9db5b2c4842e54d5c2e4a618f1411028a093273668df04bd75",
+      "k4_block": "000003562270695b82163a71b7aaa6f2a1767e5a03dc54b229d23552fac56243",
+      "k4_mempool": {
+        "miner": "bad-txns-nonstandard-inputs",
+        "legacy": "bad-txns-nonstandard-inputs"
+      },
+      "k4_accepted_by_all": true,
+      "c1_forbidden_txid": "bc04ed871c4e57cf216ad412bdef2bca0161d0b2dc5e871aaf05d54eee3463da",
+      "c1_block": "0000020fc00d8234fc9639e45708e1b812bcffed2e37fd0500d9e03778b1568c",
+      "c1_verdicts": {
+        "miner": "block-script-verify-flag-failed (Invalid Schnorr signature)",
+        "observer": "duplicate-invalid",
+        "legacy": "duplicate (active fork, then invalidated)"
+      },
+      "c1_patched_rejected": true,
+      "c1_legacy_forked_as_expected": true,
+      "k3_bare_txcommit_theft_txid": "513c3088c560b92e5e3fa05ffb85710c4e6a123f9ba2778b9614d459e0832c03",
+      "k3_block": "000001d75ad27dc117e478e0068487dc2f6686a051d35f9b33093372950e0da8",
+      "k3_accepted_on_all_nodes": true,
+      "arm_c_transfer_txid": "9810180e474f15d3057e7d7afd0aab5ed397148fa8e08357e6c8ca966f57accf",
+      "arm_c_transfer_block": "0000015f6848683084485ea4522f27a7f9ad3f0712267b86ab71bacfa3b98748",
+      "arm_c_double_sale_block": "a278a76d232b5e1ee99d251d43c7b03a104375fb952f8d41791c78e7d345b49e",
+      "arm_c_double_sale_rejected_everywhere": true,
+      "agreement_after": true
+    },
+    "shz_k1": {
+      "transfer_txid": "ea27eb4920f066b54ac1bb40e1747a718ee34ce4cdea51cb509aad6e47c9b9e3",
+      "transfer_block": "0000012a5be883a49cdbef8da003346112ec5f072efe068b000119dd7612b0bf",
+      "transfer_vsize": 794,
+      "outputs_sats": [
+        1075,
+        550
+      ],
+      "mempool": {
+        "miner": "bad-txns-nonstandard-inputs",
+        "legacy": "bad-txns-nonstandard-inputs"
+      },
+      "double_sale_rejected_everywhere": true,
+      "split_1sat_shave_block": "0000000c6005a40ff65187b92c3375fff1b015178f6478363ebd6b6846dc179c",
+      "split_verdicts": {
+        "miner": "invalid",
+        "observer": "invalid",
+        "legacy": "active (expected fork, then invalidated)"
+      },
+      "agreement_after": true
+    },
+    "shz_k2": {
+      "transfer_txid": "7d632f622a2da92ee1094102e9c5989788c85566da27194669ab0712c901f56f",
+      "transfer_block": "000002206f046920d23cbf249db9119f4e3841a1cc6c7b306d211d109fa8c0b6",
+      "transfer_vsize": 408,
+      "mempool": {
+        "miner": "bad-txns-nonstandard-inputs",
+        "legacy": "bad-txns-nonstandard-inputs"
+      },
+      "double_sale_rejected_everywhere": true,
+      "former_owner_split_verdicts": {
+        "miner": "invalid",
+        "observer": "invalid",
+        "legacy": "active (expected fork, then invalidated)"
+      },
+      "frost_settle_txid": "625ab604c5dd9dbb6c23fecb1159209c053cc16adbf0d835dd0fe8b6f3fbb148",
+      "frost_settle_outputs_sats": [
+        1075,
+        550
+      ],
+      "netted_book_txid": "8d082bda5c7a6a1ff4bc856c9ef509182283b87e318e028856bb481796181b70",
+      "netted_book_outputs_sats": [
+        1475,
+        1250,
+        825
+      ],
+      "netted_book_vsize": 892,
+      "refund_early_rejection": "non-BIP68-final",
+      "refund_after_csv144_txid": "eea2f8b4de1755c6132d7c0e6c1aa9adf2deb9b31d6a08c2bc3eeaa44bea8d7b",
+      "refund_outputs_sats": [
+        625,
+        1000
+      ],
+      "agreement_after": true
+    },
+    "final_agreement": {
+      "agree": true,
+      "height": {
+        "miner": 401,
+        "observer": 401,
+        "legacy": 401
+      },
+      "tip": "00000078557830103b660ce44947e951ad9ec706da18609fc0d63d574db7639e",
+      "chainwork": "0000000000000000000000000000000000000000000000000000000073ef0768"
+    }
+  },
+  "teardown": {
+    "clean_stop": true,
+    "datadir_removed": true,
+    "remaining_processes": 0
+  }
+}

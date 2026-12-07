@@ -1,0 +1,106 @@
+{
+  "schema": "spiral-net01-gate2-stock-private-signet-v1",
+  "status": "PASS",
+  "binaries": {
+    "bitcoind": {
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785"
+    },
+    "bitcoin_cli": {
+      "sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c"
+    },
+    "bitcoin_util": {
+      "sha256": "a68e561b475a76068ed555327559e6f670976463b95e52f5f82537511bfb1087"
+    },
+    "signet_miner": {
+      "tag": "v30.2",
+      "commit": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+      "sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b"
+    }
+  },
+  "isolation": {
+    "port_base": 39732,
+    "challenge": "21033c1f08536365bbc2bb06b54f9198ad0dc444583ff6db3b881a42285a68ea9c47ac",
+    "challenge_sha256": "aff0d22ab44f58c2f9d1fb16830302188f9c741e8e67419878231f32ddd833db",
+    "genesis_hash": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+    "node_args": [],
+    "nodes": [
+      "miner",
+      "observer"
+    ],
+    "loopback_peers_verified_pre_and_post": true,
+    "observed_peer_counts": {
+      "miner": 1,
+      "observer": 1
+    },
+    "external_peers": 0
+  },
+  "mining_and_agreement": {
+    "initial_101_blocks": {
+      "height": 101,
+      "tip": "000001c92b7be6d0f1534ca037ff81fe3b205fcad75e43376333e6a953157de3",
+      "chainwork": "000000000000000000000000000000000000000000000000000000001d6a7ff8",
+      "elapsed_seconds": 23.074,
+      "agree": true
+    },
+    "final_agreement": {
+      "agree": true,
+      "height": {
+        "miner": 107,
+        "observer": 107
+      },
+      "tip": "000001ce03609cd1be4f36ee4e23e0d7ce7341f8cb6bdf1b438f4e805f447879",
+      "chainwork": "000000000000000000000000000000000000000000000000000000001f257870",
+      "versions": {
+        "miner": "/Satoshi:30.2.0/",
+        "observer": "/Satoshi:30.2.0/"
+      }
+    }
+  },
+  "fixtures": {
+    "fund_demo_wallet_tx": {
+      "txid": "a5613ba972765ad6c90ed7e3f6f9f309a20c314ec85d337c0c831cdc892654e6",
+      "block": "000001dd80586234a0fd505cd76d9cf4baa434e9615bef0feffaf59e4cdeb0a9",
+      "height": 102,
+      "standard_mempool_relay": true,
+      "confirmed_on_both": true
+    },
+    "vanilla_adaptor_dlc": {
+      "funding_txid": "3c8d10d1b5b68ae000f5d3b1fb1403cd552069fc9fb4ccbc36da8c537da8cf1a",
+      "cet_txid": "fe36fc349b4bcf3b1d90080c1a59598876b13ef1eac7213dc10c0d4369e4b401",
+      "cet_weight": 612,
+      "standard_mempool_allowed": true,
+      "settlement_block": "00000111dc8a8e1b762fbbf4c87b635e6f40e76ec293ce5a99ed748ffd1d642f",
+      "height": 104,
+      "confirmed_on_both": true
+    },
+    "dlc_ownership_rollover_signet": {
+      "funding_txid": "fbb5f3fa8f6487e37f8067d59ebedb074e25ec69d65a4118dc0bcd5b51c1edb5",
+      "rollover_txid": "a7620a1a9adfe0e25010f76da193a713380fa5a6da834537736633bd2ae3f5f0",
+      "rollover_height": 106,
+      "old_cet_valid_before_rollover": true,
+      "old_cet_rejected_after_rollover": true,
+      "former_owner_rejected": true,
+      "buyer_cet_txid": "023c1936b75b04dee8312837bc2c6892fa4a58db2c282dfa06805f5e042c84c3",
+      "buyer_confirmed_on_both": true
+    },
+    "dlc_ownership_rollover_regtest": {
+      "original_cet_txid": "e5ab5b55c6bbca785a93ecd1a5046d247922bd3ac44bf522bb81b708561d5c5a",
+      "old_cet_before": {
+        "old-miner": "accepted",
+        "old-observer": "accepted"
+      },
+      "old_cet_after": {
+        "old-miner": "bad-txns-inputs-missingorspent",
+        "old-observer": "bad-txns-inputs-missingorspent"
+      },
+      "buyer_cet_txid": "a5e3c57e1c310c94f792871ae528f62a229c5aad91c64fec0fce3645c6ab67ca",
+      "payout_block": "779dff6601cdacc473068166ce2dc7affc2604c2d49bf9e751d9abdcd8142833"
+    }
+  },
+  "teardown": {
+    "clean_stop": true,
+    "datadir_removed": true,
+    "remaining_processes": 0
+  }
+}

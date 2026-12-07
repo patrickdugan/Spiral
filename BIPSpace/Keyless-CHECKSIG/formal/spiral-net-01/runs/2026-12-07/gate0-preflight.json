@@ -1,0 +1,190 @@
+{
+  "schema": "spiral-net01-gate0-preflight-v1",
+  "status": "PASS",
+  "source_commit": "905aa553e3fbb167928cbb20365909cb0f77136b",
+  "parent_klvm10_commit": "79f9c533ca706d7cf83baad998e47d98a3cb2f9c",
+  "host_environment": {
+    "os": "Linux WSL2 Ubuntu 24.04 (6.18.58.1-microsoft-standard-WSL2 x86_64)",
+    "cpu_cores": 20,
+    "ram_gib": 19,
+    "gpu_used": false,
+    "compiler": "g++ 13.3.0 / cmake / ninja",
+    "rust_toolchain_circle": "nightly-2024-11-06 (rustc 1.84.0-nightly bc5cf994d 2024-11-05)"
+  },
+  "static_and_unit_tests": {
+    "spiral_net_01_test_observe_testnet4": {
+      "ran": 9,
+      "passed": 9,
+      "status": "PASS"
+    },
+    "spiral_net_01_preflight": {
+      "source_pins_checked": 9,
+      "historical_circle_transitions": 72,
+      "historical_testnet4_fixtures": 2,
+      "status": "PASS"
+    },
+    "spiral_klvm_10_test_limb_audit": {
+      "ran": 5,
+      "passed": 5,
+      "source_pins": 6,
+      "lookup_pairs": 65536,
+      "canonical_pairs": 8633,
+      "batch_cases": 8673,
+      "status": "PASS"
+    },
+    "private_signet_test_lab": {
+      "ran": 7,
+      "passed": 7,
+      "status": "PASS"
+    },
+    "private_signet_test_ab": {
+      "ran": 12,
+      "passed": 12,
+      "status": "PASS"
+    },
+    "private_signet_test_rollover": {
+      "ran": 6,
+      "passed": 6,
+      "status": "PASS"
+    },
+    "private_signet_test_shz": {
+      "ran": 15,
+      "passed": 15,
+      "status": "PASS"
+    },
+    "private_signet_test_patch_core_signet": {
+      "ran": 4,
+      "passed": 4,
+      "status": "PASS"
+    },
+    "private_signet_test_patch_core_csfs": {
+      "ran": 4,
+      "passed": 4,
+      "status": "PASS"
+    },
+    "keyless_checksig_test_reference": {
+      "ran": 33,
+      "passed": 33,
+      "status": "PASS"
+    },
+    "keyless_checksig_verifiers_suite": {
+      "ran": 137,
+      "passed": 137,
+      "status": "PASS"
+    }
+  },
+  "pinned_sources": {
+    "core_research_base": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+    "core_v30_2_miner_tag_commit": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+    "circle_stark_upstream": "9540164f243b23e4ca995c153f70ec64744df28a",
+    "bitcoin_script_dsl_tag_0_2_0": "e6f986abd27aebfe76617e4017eb3a390a7fc984"
+  },
+  "binary_and_patch_identities": [
+    {
+      "role": "stock_core_30_2_tarball",
+      "version": "v30.2.0",
+      "sha256": "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8",
+      "verified_against": "pinned CORE_SHA256 in .github/workflows/private-signet.yml"
+    },
+    {
+      "role": "stock_core_30_2_bitcoind",
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785"
+    },
+    {
+      "role": "stock_core_30_2_bitcoin_cli",
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c"
+    },
+    {
+      "role": "stock_core_30_2_bitcoin_util",
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "a68e561b475a76068ed555327559e6f670976463b95e52f5f82537511bfb1087"
+    },
+    {
+      "role": "stock_core_30_2_signet_miner",
+      "source_commit": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+      "sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b"
+    },
+    {
+      "role": "stock_core_31_1_tarball",
+      "version": "v31.1.0",
+      "sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "verified_against": "bitcoincore.org/bin/bitcoin-core-31.1/SHA256SUMS"
+    },
+    {
+      "role": "stock_core_31_1_bitcoind",
+      "version": "/Satoshi:31.1.0/",
+      "sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08"
+    },
+    {
+      "role": "stock_core_31_1_bitcoin_cli",
+      "version": "/Satoshi:31.1.0/",
+      "sha256": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034"
+    },
+    {
+      "role": "patched_core_signet_patch",
+      "base_commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patches": [
+        "patch_core.py",
+        "patch_core_regtest.py",
+        "patch_core_signet.py",
+        "patch_core_csfs.py"
+      ],
+      "sha256": "0c1e9512553e63ab4f985edf9b2fba5ce1c449e4b92a5979b2c811fb5aaae47f"
+    },
+    {
+      "role": "patched_core_signet_bitcoind",
+      "version": "/Satoshi:30.0.0/",
+      "cmake_flags": "-DENABLE_WALLET=ON -DENABLE_IPC=OFF -DBUILD_GUI=OFF -DBUILD_TESTS=ON -DBUILD_BENCH=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE='-O1 -g0'",
+      "sha256": "f9b9b557e7d7f78c9f2e4eb92f8a2e964a4a41b7ef885474e83ac1341b62b5ea"
+    },
+    {
+      "role": "patched_core_signet_bitcoin_cli",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "c767cfd76943318531d1ef83f374d295a580db8c076265c858adf696b54e5161"
+    },
+    {
+      "role": "patched_core_signet_bitcoin_util",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "9adcbc745712c7809a2cb8f3753ed03832664642de748139b3f877b14bd74d7a"
+    },
+    {
+      "role": "patched_core_signet_test_bitcoin",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "6cdee86d266b927ce1a517cf96cad4d595bd98e1b34511ffc4cf4acc2537f9f8",
+      "vector_regression": "34/34 KEYLESS_CORE_VECTOR_COUNT passed"
+    },
+    {
+      "role": "patched_core_circle_regtest_patch",
+      "base_commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patches": [
+        "patch_core.py",
+        "patch_core_regtest.py"
+      ],
+      "sha256": "e6b3e5dbc5a937cae9dd894dcb148308b9e75cb65af3f7faeb16a0304fb52bc6"
+    },
+    {
+      "role": "patched_core_circle_regtest_bitcoind",
+      "version": "/Satoshi:30.0.0/",
+      "cmake_flags": "-DENABLE_WALLET=OFF -DENABLE_IPC=OFF -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE='-O1 -g0'",
+      "sha256": "c10cbe6599f7f532b4ed544e4e683e6438a69e029c334904bab21a682795a000"
+    },
+    {
+      "role": "patched_core_circle_interp_patch",
+      "base_commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patches": [
+        "patch_core.py",
+        "patch_core_chain_checks.py"
+      ],
+      "sha256": "d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9",
+      "matches_archived_circle_linked_core_patch": true
+    },
+    {
+      "role": "patched_core_circle_interp_test_bitcoin",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "10ebf0728334bc34b570ad6f1b46cee8f59bf292eb57e6b60ddfb03ac1ea9373",
+      "vector_regression": "223/223 KEYLESS_CORE_VECTOR_COUNT (72 linked transitions, 71 consecutive edges, 76 accepted, 147 rejected)"
+    }
+  ]
+}

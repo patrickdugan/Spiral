@@ -1,0 +1,181 @@
+{
+  "schema": "spiral-net01-gate4-circle-lifecycle-v1",
+  "fixture_identity": {
+    "application": "Upstream 32-row Fibonacci PLONK proof with eight query groups (NOT M16/Nova or production payout circuit)",
+    "circle_revision": "9540164f243b23e4ca995c153f70ec64744df28a",
+    "dsl_revision": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+    "core_revision": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+    "stage_count": 72,
+    "link_count": 71,
+    "verifier_program_manifest_sha256": "9c3b9adc80b339403c0e249797728446a36273607ef312569347deca18fff1a8",
+    "root_spent_script": "522063e07e45a5fa047ec2e2ed9c702f46c1727bcab3fe77c906fbecb5fc48c05d54",
+    "terminal_state_commitment": "296aed562273daf6ed9a4a7e66ccc2c77bfb60fc23b01c9cfa107a87b8d76fb1",
+    "circle_chain_vectors_sha256": "3d56ce8d29a2576142148f3733b29e398ad6794d74f07183d9e055ce309fbfd0",
+    "matches_archived_vectors_exact": true
+  },
+  "original_interpreter_regression": {
+    "status": "PASS",
+    "patch_sha256": "d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9",
+    "matches_archived_patch_exact": true,
+    "linked_transitions": 72,
+    "consecutive_outpoint_checks": 71,
+    "total_vectors": 223,
+    "accepted": 76,
+    "rejected": 147,
+    "compiled_upstream_verifier_bytes": 3104345,
+    "sum_contract_script_bytes": 3270088,
+    "sum_linked_transaction_weight": 3437720,
+    "maximum_initial_stack_items": 971
+  },
+  "archived_run_43195556843_reconciliation": {
+    "archived_run_id": 43195556843,
+    "archived_branch": "origin/research/keyless-regtest-blocks (commit e923fd6, NOT present on pinned 905aa553 source)",
+    "archived_failure_cause": "NotImplementedError in CScript concatenation in legacy test_framework-based block assembly script BIPSpace/Keyless-CHECKSIG/core/regtest_circle_blocks.py.",
+    "resolution_on_pinned_source": "Pinned main-derived BIPSpace/Keyless-CHECKSIG/verifiers/regtest_circle_block.py uses pure-Python transaction/block serialization without test_framework CScript concatenation and passed verbatim without edits."
+  },
+  "circle_regtest_block": {
+    "status": "PASS",
+    "verbatim_harness": "BIPSpace/Keyless-CHECKSIG/verifiers/regtest_circle_block.py",
+    "bitcoind_sha256": "c10cbe6599f7f532b4ed544e4e683e6438a69e029c334904bab21a682795a000",
+    "regtest_core_patch_sha256": "e6b3e5dbc5a937cae9dd894dcb148308b9e75cb65af3f7faeb16a0304fb52bc6",
+    "block_height": 102,
+    "block_hash_verbatim_run": "34b704521ee660854e00e8fdc9b628308e58d720a45a6f33263923bda06ba6fb",
+    "transactions_in_block": 74,
+    "aggregate_stage_tx_weight": 3437720,
+    "funding_tx_weight": 553,
+    "actual_block_weight": 3439221,
+    "block_size_bytes": 3417822,
+    "block_strippedsize_bytes": 7133,
+    "block_witness_bytes_approx": 3410689,
+    "valid_block_hex_sha256": "a2e1df152c0fefef5e68e292ca88ef1a97fa7207cb2d8fc0a6597c1d77756fb5",
+    "invalid_block_hex_sha256": "6c1ae5cc280fb88105c4e6b259e65c44bb19f0b811390286299c40c5eb09a7fc",
+    "invalid_block_rejection": "block-script-verify-flag-failed (Invalid Schnorr signature)",
+    "valid_block_submit_result": null,
+    "terminal_txid": "deae2000f774444d9bc92b5c149a315f0374b29d2d9a3ac745b84bd300f3dcfd",
+    "terminal_value_sats": 9280000,
+    "all_intermediate_outputs_spent": true,
+    "connected_peers": 0,
+    "verbatim_submit_wall_ms": 118.12,
+    "timed_lifecycle_submit_wall_ms": 114.75,
+    "timed_lifecycle_submit_cpu_ms": 270.0,
+    "peak_total_stack": {
+      "stage": 0,
+      "upstream_max_nb_stack_items_main_plus_alt": 972,
+      "wrapper_altstack_items_during_stage": 8,
+      "peak_total_main_plus_alt_stack": 980,
+      "core_stack_limit": 1000
+    },
+    "mempool_probes": {
+      "funding_to_p2mr_allowed": true,
+      "funding_vsize": 139,
+      "stage0_spend_p2mr_allowed": false,
+      "stage0_reject_reason": "bad-txns-nonstandard-inputs"
+    }
+  },
+  "circle_regtest_restart": {
+    "status": "PASS",
+    "scope": "Operator lifecycle test reusing unmodified regtest_circle_block.py helpers and exact 2-patch Core daemon on fresh disposable regtest datadir.",
+    "tip_before": "5d5b8bd28ed282a1d5e046f729140af6e1dc93a153c5a3471c29d8e6e9a672f7",
+    "tip_after": "5d5b8bd28ed282a1d5e046f729140af6e1dc93a153c5a3471c29d8e6e9a672f7",
+    "height_after": 102,
+    "verifychain_level4_all": true,
+    "terminal_utxo_intact": true,
+    "terminal_value_sats": 9280000,
+    "all_intermediate_spent": true,
+    "restart_wall_ms": 255.24
+  },
+  "circle_regtest_reorg": {
+    "status": "PASS",
+    "scope": "Operator lifecycle test covering (a) full single-block invalidation, 2-block competing fork, and reattachment, plus (b) 3-chunk multi-block split and partial reorg at height 105 restoring stage-47 UTXO and re-settling to alternate recipient 1.",
+    "single_block_invalidate_restored_tip": "2145018d1d639d29d759d01645e3cf4247c6211f857024c5b205b59ddd9a7dce",
+    "competing_fork_height": 103,
+    "reattached_single_block_hash": "5d5b8bd28ed282a1d5e046f729140af6e1dc93a153c5a3471c29d8e6e9a672f7",
+    "multi_block_funding_hash": "3dbf53870918d411497adfa2e98d97228048ae535c404bd404b7c7dd090f16fd",
+    "multi_block_chunks_recipient0": [
+      "182c3abb723f1ecec60d2e98f0cea6378270367fb2f4605eadeea79950da3b23",
+      "17084e249f301fada7539cc08de6296c9db52694aa5a09cdfec8b9c7be905921",
+      "3e469fa7bd69e8740108036bcc0d56888c614f2c1183b4200c361f92a01f7407"
+    ],
+    "partial_reorg_restored_stage47_txid": "f1b8c401f79c25d39ade1de00ca6c3edd447d1cbdf37ce7a5516d5aa308f2ea6",
+    "partial_reorg_restored_stage47_value_sats": 9520000,
+    "alternate_recipient_final_block": "58e70a10e6ee0648cbc1b3232991c9ab67553f37ecb1680078439c046eef4689",
+    "alternate_recipient_terminal_txid": "8ff7f325ae362d5680a21d66c1ca79daf6dd474fcdf811344c23b825442b6e92",
+    "alternate_recipient_value_sats": 9280000,
+    "verifychain_level4_all": true
+  },
+  "circle_regtest_reindex": {
+    "status": "PASS",
+    "clean_single_chain_full_reindex": {
+      "tip_before": "255a3b2e5dc6a3fbbf1a0daae01c2e28e181d6a0bdd13f600b10cfce9ae6fd89",
+      "tip_after": "255a3b2e5dc6a3fbbf1a0daae01c2e28e181d6a0bdd13f600b10cfce9ae6fd89",
+      "height": 102,
+      "verifychain_level4_all": true,
+      "terminal_value_sats": 9280000,
+      "wall_ms": 214.36,
+      "cpu_ms": 420.0
+    },
+    "multi_fork_reindex_and_reindex_chainstate": {
+      "full_reindex_height": 105,
+      "full_reindex_tip": "3e469fa7bd69e8740108036bcc0d56888c614f2c1183b4200c361f92a01f7407",
+      "full_reindex_active_terminal_txid": "deae2000f774444d9bc92b5c149a315f0374b29d2d9a3ac745b84bd300f3dcfd",
+      "full_reindex_active_value_sats": 9280000,
+      "full_reindex_verifychain_level4_all": true,
+      "full_reindex_cpu_ms": 1240.0,
+      "reindex_chainstate_wall_ms": 254.78,
+      "reindex_chainstate_cpu_ms": 400.0,
+      "reindex_chainstate_verifychain_level4_all": true
+    }
+  },
+  "circle_private_signet": {
+    "status": "BLOCKED",
+    "challenge": "210373e6ee37063299ea8a2aec3fa61d310cad7f9092adf081627c5be7b33df7b1afac",
+    "challenge_sha256": "6bf51d43cf8e6ebe5ac8a2a05110d67c39681fd4562970b98b4630f523875b55",
+    "setup_verified": {
+      "nodes": [
+        "miner (/Satoshi:30.0.0/ -keylessresearch=1)",
+        "observer (/Satoshi:30.0.0/ -keylessresearch=1)",
+        "legacy (/Satoshi:30.2.0/)"
+      ],
+      "initial_101_blocks_agreed": true,
+      "funding_txid": "2959e95e489241fc78c47d1cfa757465bcf6a3fb8dda544af0dc38a9803468f3",
+      "funding_vout": 0,
+      "funding_block": "0000007cc438dfc42781d9d6f71bcb46f67d1df10826500b7d891734149ceec8"
+    },
+    "reproduced_blocker": {
+      "exception": "OSError: [Errno 7] Argument list too long",
+      "location": "Private Signet/lab.py:354 in mine_with -> rpc('miner', 'walletprocesspsbt', psbt, wallet='signer') (and symmetrically lab.py:370 submit_block -> cli(n, 'submitblock', block['hex']))",
+      "root_cause": "contrib/signet/miner genpsbt embeds the serialized candidate block inside PSBT proprietary data (~4.5 MB base64 for 72 stages), exceeding Linux MAX_ARG_STRLEN (131072 bytes). Even split to 1 stage per block, stage 1 alone is 117817 raw bytes (235634 hex chars, >157 KB base64 PSBT), still exceeding MAX_ARG_STRLEN.",
+      "largest_stages_bytes": [
+        {
+          "stage": 1,
+          "raw_bytes": 117817,
+          "hex_chars": 235634,
+          "weight": 118099
+        },
+        {
+          "stage": 0,
+          "raw_bytes": 64608,
+          "hex_chars": 129216,
+          "weight": 64890
+        },
+        {
+          "stage": 2,
+          "raw_bytes": 56507,
+          "hex_chars": 113014,
+          "weight": 56789
+        }
+      ],
+      "consensus_failure": false,
+      "required_fix_outside_baseline": "Separate reviewed harness change to pass large PSBTs and block hex via -stdin / HTTP JSON-RPC instead of argv."
+    },
+    "teardown": {
+      "clean_stop": true,
+      "datadir_removed": true,
+      "remaining_processes": 0
+    }
+  },
+  "proof_availability_and_recovery": {
+    "proof_availability": "Observed block carries 3,410,689 witness bytes out of 3,417,822 total block bytes (99.79% witness; stripped size 7,133 bytes). Standard mempool rejects stage 0 with bad-txns-nonstandard-inputs, so proof fragments do not relay over stock P2P mempools and require miner-direct inclusion. Pruned nodes discard historical witness/block bodies; no on-chain proof-fragment data-availability guarantee exists in the fixed fixture.",
+    "recovery": "Partial multi-block reorg at height 105 cleanly restored the intermediate stage-47 UTXO (9,520,000 sats) and permitted alternate-recipient completion of stages 48..71, but resuming or switching recipients requires off-chain retention of stage scripts and witness hints; no built-in on-chain state-recovery or liveness fallback mechanism exists in the fixed fixture."
+  }
+}

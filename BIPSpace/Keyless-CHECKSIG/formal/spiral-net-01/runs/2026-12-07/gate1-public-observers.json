@@ -1,0 +1,76 @@
+{
+  "schema": "spiral-net01-gate1-public-observers-v1",
+  "public_testnet4_observation": {
+    "status": "BLOCKED",
+    "wallet_accessed": false,
+    "broadcast_attempted": false,
+    "public_experimental_activation": false,
+    "historical_fixtures_target": [
+      {
+        "label": "historical_stock_musig2_funding",
+        "height": 162577,
+        "blockhash": "0000000000336b91a9b1db20cdd5b8d7e7c5441cd44ee4231cc2f66253b6c4d4",
+        "txid": "fb68d5fff4a97aadae48281dbd327a67692e65e5ac0e15872196aca9b7eb1ff8",
+        "observed_status": "not_reconciled_blocked_storage"
+      },
+      {
+        "label": "historical_stock_musig2_settlement",
+        "height": 162584,
+        "blockhash": "00000000007c96a56a9ec3a9c44f67d1a752172c3ff8415ad72bbcbca12bab1b",
+        "txid": "70890635794b97d8faefb0afe146b98b2cde1d094dfa613a5b9197730864597c",
+        "observed_status": "not_reconciled_blocked_storage"
+      }
+    ],
+    "host_observer_audit": {
+      "preexisting_live_testnet4_daemons": 0,
+      "archived_pruned_datadir_found": true,
+      "archived_pruned_datadir_reused": false,
+      "archived_pruned_datadir_reason_excluded": "Stopped archived Oct-2026 pruned Windows node at height 157341 (5243 blocks below target fixture height 162584) belonging to a separate archived project; excluded per Gate 0 ownership and isolation rules."
+    },
+    "fresh_disposable_observer_attempt": {
+      "binaries": [
+        "stock Bitcoin Core v30.2.0",
+        "stock Bitcoin Core v31.1.0"
+      ],
+      "flags": "-testnet4 -disablewallet=1 -listen=0 -rpcbind=127.0.0.1 -rpcallowip=127.0.0.1",
+      "max_tip_reached": {
+        "observer": "t4-core30",
+        "blocks": 101749,
+        "headers": 165286,
+        "verificationprogress": 0.518
+      },
+      "stop_reason": "Host volume backing WSL2 ext4.vhdx reached 0.01 GiB (14.6 MiB) free space during unpruned IBD (and Windows system volume had only 13.6 GiB / 1% free), causing WSL2 EIO (errno 5) before reaching heights 162577/162584."
+    },
+    "blockers": [
+      "No pre-existing live synced operator-owned stock Testnet4 observer daemon was present on the host.",
+      "Fresh disposable unpruned stock Testnet4 IBD reached height 101749/165286 before host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining); observe_testnet4.py could not be run against a caught-up tip."
+    ]
+  },
+  "public_signet_observation": {
+    "status": "BLOCKED",
+    "wallet_accessed": false,
+    "broadcast_attempted": false,
+    "public_experimental_activation": false,
+    "default_signet_genesis": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+    "default_signet_challenge_from_pinned_core_source": "512103ad5e0edad18cb1f0fc0d28a3d4f1f3e445640337489abb10404f2d1e086be430210359ef5021964fe22d6f8e05b2463c9540ce96883fe3b278760f048f5189f2e6c452ae",
+    "default_signet_challenge_sha256": "e7ca5a64c79122c334478abd9755f44388bf5e73863d06a3e3c2d81f71f12e24",
+    "fresh_disposable_observer_attempt": {
+      "binaries": [
+        "stock Bitcoin Core v30.2.0",
+        "stock Bitcoin Core v31.1.0"
+      ],
+      "flags": "-signet -disablewallet=1 -listen=0 -rpcbind=127.0.0.1 -rpcallowip=127.0.0.1 (no -signetchallenge)",
+      "max_tip_reached": {
+        "observer": "sig-core30",
+        "blocks": 231417,
+        "headers": 334133,
+        "verificationprogress": 0.204
+      },
+      "stop_reason": "Host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining) during simultaneous unpruned IBD before reaching tip 334133."
+    },
+    "blockers": [
+      "No pre-existing live synced operator-owned default public Signet observer daemon was present on the host.",
+      "Fresh disposable unpruned stock public Signet IBD reached height 231417/334133 before host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining)."
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "spiral-net01-agent-receipt-v1",
+  "status": "PARTIAL",
+  "source_commit": "905aa553e3fbb167928cbb20365909cb0f77136b",
+  "run_commit": "see-git-head-research-spiral-net-01-run",
+  "started_at": "2026-12-07T08:08:00Z",
+  "ended_at": "2026-12-07T09:24:00Z",
+  "source_pins_verified": true,
+  "binary_identities": [
+    {
+      "role": "stock_core_30_2_tarball",
+      "version": "v30.2.0",
+      "sha256": "6aa7bb4feb699c4c6262dd23e4004191f6df7f373b5d5978b5bcdd4bb72f75d8",
+      "verified_against": "pinned CORE_SHA256 in .github/workflows/private-signet.yml"
+    },
+    {
+      "role": "stock_core_30_2_bitcoind",
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "87fc011683f72ce1113add2d2c67085ac7acbba1266a538cccbadb08b6926785"
+    },
+    {
+      "role": "stock_core_30_2_bitcoin_cli",
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "2f4a391973d399d47de0c103ea99ed59355f597f6d32884200c00b40a1b8829c"
+    },
+    {
+      "role": "stock_core_30_2_bitcoin_util",
+      "version": "/Satoshi:30.2.0/",
+      "sha256": "a68e561b475a76068ed555327559e6f670976463b95e52f5f82537511bfb1087"
+    },
+    {
+      "role": "stock_core_30_2_signet_miner",
+      "source_commit": "4d7d5f6b79d4c11c47e7a828d81296918fd11d4d",
+      "sha256": "d149511a83d98a096df893e1e9304f60f66a77fb6f01b98b81c389799089914b"
+    },
+    {
+      "role": "stock_core_31_1_tarball",
+      "version": "v31.1.0",
+      "sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "verified_against": "bitcoincore.org/bin/bitcoin-core-31.1/SHA256SUMS"
+    },
+    {
+      "role": "stock_core_31_1_bitcoind",
+      "version": "/Satoshi:31.1.0/",
+      "sha256": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08"
+    },
+    {
+      "role": "stock_core_31_1_bitcoin_cli",
+      "version": "/Satoshi:31.1.0/",
+      "sha256": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034"
+    },
+    {
+      "role": "patched_core_signet_patch",
+      "base_commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patches": [
+        "patch_core.py",
+        "patch_core_regtest.py",
+        "patch_core_signet.py",
+        "patch_core_csfs.py"
+      ],
+      "sha256": "0c1e9512553e63ab4f985edf9b2fba5ce1c449e4b92a5979b2c811fb5aaae47f"
+    },
+    {
+      "role": "patched_core_signet_bitcoind",
+      "version": "/Satoshi:30.0.0/",
+      "cmake_flags": "-DENABLE_WALLET=ON -DENABLE_IPC=OFF -DBUILD_GUI=OFF -DBUILD_TESTS=ON -DBUILD_BENCH=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE='-O1 -g0'",
+      "sha256": "f9b9b557e7d7f78c9f2e4eb92f8a2e964a4a41b7ef885474e83ac1341b62b5ea"
+    },
+    {
+      "role": "patched_core_signet_bitcoin_cli",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "c767cfd76943318531d1ef83f374d295a580db8c076265c858adf696b54e5161"
+    },
+    {
+      "role": "patched_core_signet_bitcoin_util",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "9adcbc745712c7809a2cb8f3753ed03832664642de748139b3f877b14bd74d7a"
+    },
+    {
+      "role": "patched_core_signet_test_bitcoin",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "6cdee86d266b927ce1a517cf96cad4d595bd98e1b34511ffc4cf4acc2537f9f8",
+      "vector_regression": "34/34 KEYLESS_CORE_VECTOR_COUNT passed"
+    },
+    {
+      "role": "patched_core_circle_regtest_patch",
+      "base_commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patches": [
+        "patch_core.py",
+        "patch_core_regtest.py"
+      ],
+      "sha256": "e6b3e5dbc5a937cae9dd894dcb148308b9e75cb65af3f7faeb16a0304fb52bc6"
+    },
+    {
+      "role": "patched_core_circle_regtest_bitcoind",
+      "version": "/Satoshi:30.0.0/",
+      "cmake_flags": "-DENABLE_WALLET=OFF -DENABLE_IPC=OFF -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE='-O1 -g0'",
+      "sha256": "c10cbe6599f7f532b4ed544e4e683e6438a69e029c334904bab21a682795a000"
+    },
+    {
+      "role": "patched_core_circle_interp_patch",
+      "base_commit": "d0f6d9953a15d7c7111d46dcb76ab2bb18e5dee3",
+      "patches": [
+        "patch_core.py",
+        "patch_core_chain_checks.py"
+      ],
+      "sha256": "d6008da9d9cd23186079504aa407b0f9ad4314b1a2763ae60d0fc635a9de58d9",
+      "matches_archived_circle_linked_core_patch": true
+    },
+    {
+      "role": "patched_core_circle_interp_test_bitcoin",
+      "version": "/Satoshi:30.0.0/",
+      "sha256": "10ebf0728334bc34b570ad6f1b46cee8f59bf292eb57e6b60ddfb03ac1ea9373",
+      "vector_regression": "223/223 KEYLESS_CORE_VECTOR_COUNT (72 linked transitions, 71 consecutive edges, 76 accepted, 147 rejected)"
+    }
+  ],
+  "isolation": {
+    "owned_processes_verified": true,
+    "disposable_datadirs_verified": true,
+    "private_challenge_fingerprint": {
+      "gate2_stock_private_signet_sha256": "aff0d22ab44f58c2f9d1fb16830302188f9c741e8e67419878231f32ddd833db",
+      "gate3_patched_private_signet_sha256": "d7ab362b79704408a778934060397cde9e06b42c8e351eec5ba763f7c0ffb77b",
+      "gate4_circle_private_signet_sha256": "6bf51d43cf8e6ebe5ac8a2a05110d67c39681fd4562970b98b4630f523875b55"
+    },
+    "private_peer_set_verified": true,
+    "public_experimental_activation": false
+  },
+  "lanes": {
+    "public_testnet4_observation": {
+      "status": "BLOCKED",
+      "evidence": [
+        "gate1-public-observers.json"
+      ],
+      "blockers": [
+        "No pre-existing live synced operator-owned stock Testnet4 observer daemon was present on the host.",
+        "Fresh disposable unpruned stock Testnet4 IBD reached height 101749/165286 before host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining); observe_testnet4.py could not be run against a caught-up tip."
+      ]
+    },
+    "public_signet_observation": {
+      "status": "BLOCKED",
+      "evidence": [
+        "gate1-public-observers.json"
+      ],
+      "blockers": [
+        "No pre-existing live synced operator-owned default public Signet observer daemon was present on the host.",
+        "Fresh disposable unpruned stock public Signet IBD reached height 231417/334133 before host volume backing WSL2 ext4.vhdx exhausted free space (0.01 GiB remaining)."
+      ]
+    },
+    "stock_private_signet": {
+      "status": "PASS",
+      "evidence": [
+        "gate2-stock-signet.json"
+      ],
+      "blockers": []
+    },
+    "patched_private_signet": {
+      "status": "PASS",
+      "evidence": [
+        "gate0-preflight.json",
+        "gate3-patched-signet.json"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_block": {
+      "status": "PASS",
+      "evidence": [
+        "gate0-preflight.json",
+        "gate4-circle-regtest-and-signet.json"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_restart": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_reorg": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json"
+      ],
+      "blockers": []
+    },
+    "circle_regtest_reindex": {
+      "status": "PASS",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json"
+      ],
+      "blockers": []
+    },
+    "circle_private_signet": {
+      "status": "BLOCKED",
+      "evidence": [
+        "gate4-circle-regtest-and-signet.json"
+      ],
+      "blockers": [
+        "Unmodified Private Signet/lab.py:354 (walletprocesspsbt argv) and lab.py:370 (submitblock argv) hit OSError [Errno 7] Argument list too long; stage 1 alone is 117817 raw bytes (235634 hex chars, >157 KB base64 PSBT), exceeding Linux MAX_ARG_STRLEN (131072 bytes). Not a consensus failure."
+      ]
+    }
+  },
+  "circle_measurements": {
+    "transitions": 72,
+    "links": 71,
+    "aggregate_transaction_weight": 3437720,
+    "actual_block_weight": 3439221,
+    "peak_total_stack": 980,
+    "validation_wall_ms": 114.75,
+    "validation_cpu_ms": 270.0,
+    "proof_availability": "Observed block carries 3,410,689 witness bytes out of 3,417,822 total block bytes (99.79% witness; stripped size 7,133 bytes). Standard mempool rejects stage 0 with bad-txns-nonstandard-inputs, so proof fragments do not relay over stock P2P mempools and require miner-direct inclusion. Pruned nodes discard historical witness/block bodies; no on-chain proof-fragment data-availability guarantee exists in the fixed fixture.",
+    "recovery": "Partial multi-block reorg at height 105 cleanly restored the intermediate stage-47 UTXO (9,520,000 sats) and permitted alternate-recipient completion of stages 48..71, but resuming or switching recipients requires off-chain retention of stage scripts and witness hints; no built-in on-chain state-recovery or liveness fallback mechanism exists in the fixed fixture."
+  },
+  "public_broadcast_attempted": false,
+  "production": "disabled",
+  "teardown": {
+    "gate2_stock_private_signet": "clean stop, disposable datadir removed, 0 remaining processes",
+    "gate3_patched_private_signet": "clean stop, disposable datadir removed, 0 remaining processes",
+    "gate4_circle_regtest_and_lifecycle": "clean stop, disposable datadirs removed, 0 remaining processes",
+    "gate4_circle_private_signet": "clean stop, disposable datadir removed, 0 remaining processes",
+    "gate1_public_observers": "observers stopped when WSL2 host volume D: reached 0.01 GiB free; WSL2 stopped with 0 running bitcoind processes; operator cleanup of temporary workdir inside WSL2 VHDX recommended after freeing D: space"
+  },
+  "artifact_hashes": {
+    "REPORT.md": "9939f61210c743a0b902935d68f14d8c42065e59f26d345eb38d7c20acfce394",
+    "gate0-preflight.json": "ec5f2ffd25e01300133274c1002ad0ca033afa28859487b8f30941550822a911",
+    "gate1-public-observers.json": "e7ce422c2bff894aab7c22988c28a66cb86e96a84e7b9197a11636317edd0959",
+    "gate2-stock-signet.json": "337389b573793889747ecc4390dc55edf135df445372328d116a194b1853b33f",
+    "gate3-patched-signet.json": "f8ea58c40711991b9e568cec7ff43ff49333e2132cafe372cb6d6bba03b579a3",
+    "gate4-circle-regtest-and-signet.json": "d4b196b05d7a61469691740f6c9628acdb01a2be635d5837ea40d661508bd833"
+  },
+  "limitations": [
+    "No production security claim; production remains disabled.",
+    "No stock-consensus enforcement claim for experimental P2MR, TXCOMMIT, OP_CAT, or OP_CHECKSIGFROMSTACK rules; legacy stock Core 30.2 forked as expected on forbidden research spends.",
+    "Circle-STARK fixture is the upstream 32-row Fibonacci PLONK proof with 8 query groups, not M16/Nova or a production payout circuit.",
+    "No complete compiler theorem or cryptographic soundness proof is claimed by this network validation run.",
+    "Public Testnet4 and default public Signet read-only observation lanes remain BLOCKED due to absence of pre-existing synced host observers and host storage exhaustion (D: 0.01 GiB free) during fresh unpruned IBD.",
+    "circle_private_signet remains BLOCKED by unmodified Private Signet/lab.py CLI argv length limits (MAX_ARG_STRLEN 128 KiB), not by consensus validation.",
+    "On-chain proof-fragment data availability (99.79% witness data, mempool-rejected as nonstandard) and state recovery without off-chain prover storage remain open gaps."
+  ]
+}
