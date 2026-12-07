@@ -1,0 +1,3 @@
+# SPIRAL-KLVM-04 review gate
+
+Use the pinned KLVM-03 typed coordinate and public-statement specification. Prioritize independent review of the real public AIR/statement relation and the compiler's primitive and byte-decoding proof obligations. Distinguish abstract field coordinates from serialized runtime values. Establish only claims supported by a source correspondence, with actual range, abort, resource, proof provenance and terminal closure premises. Review availability and block replay separately. No proof of production security or on-chain M16/Nova integration follows from the current fixture. This is a defensive verification lane; no new transaction generation, signing, cryptographic search, activation, or real funds.

@@ -1,0 +1,57 @@
+name: Spiral KLVM-03 typed statement refinement
+on:
+  push:
+    branches: [research/spiral-klvm-03]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay prior source audit and check pinned verifier provenance
+        run: |
+          set -euo pipefail
+          cd BIPSpace/Keyless-CHECKSIG/formal
+          (cd spiral-klvm-01 && python -m unittest test_evidence_audit -v)
+          (cd spiral-klvm-02 && python -m unittest test_provenance_audit -v)
+          cd spiral-klvm-03
+          python -m unittest test_typed_audit -v
+          python typed_audit.py | tee /tmp/spiral-klvm03.json
+          sha256sum /tmp/spiral-klvm03.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-klvm03-evidence
+          path: /tmp/spiral-klvm03.json
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check prior and successor declarations
+        run: |
+          set -euo pipefail
+          lean --version
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-01/Authorization.lean | tee /tmp/spiral-klvm01-lean.txt
+          lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-02/AccessLog.lean | tee /tmp/spiral-klvm02-lean.txt
+          mkdir -p "$RUNNER_TEMP/spiral-klvm03-olean"
+          (cd BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-01 && lean -o "$RUNNER_TEMP/spiral-klvm03-olean/Authorization.olean" Authorization.lean)
+          LEAN_PATH="$RUNNER_TEMP/spiral-klvm03-olean" lean BIPSpace/Keyless-CHECKSIG/formal/spiral-klvm-03/TypedStatement.lean | tee /tmp/spiral-klvm03-lean.txt
+          if grep -q 'sorryAx\|Classical.choice' /tmp/spiral-klvm01-lean.txt /tmp/spiral-klvm02-lean.txt /tmp/spiral-klvm03-lean.txt; then exit 1; fi
+          test "$(wc -l < /tmp/spiral-klvm01-lean.txt)" -eq 10
+          test "$(wc -l < /tmp/spiral-klvm02-lean.txt)" -eq 5
+          test "$(wc -l < /tmp/spiral-klvm03-lean.txt)" -eq 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spiral-klvm03-lean
+          path: /tmp/spiral-klvm03-lean.txt

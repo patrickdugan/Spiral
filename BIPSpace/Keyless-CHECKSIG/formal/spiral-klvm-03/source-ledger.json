@@ -1,0 +1,172 @@
+{
+  "schema": "spiral-klvm03-typed-statement-v1",
+  "parent": "2c3321c331d4b569cde3d06e7e9aed9991b60c75",
+  "source_pins": [
+    {
+      "id": "m31",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/m31.rs",
+      "blob": "e556bc0b0fff33b08df5deaf71c86f82297e97de",
+      "anchors": [
+        "vec![self.variable]",
+        "cs.alloc(Element::Num(data.0 as i32), mode)"
+      ]
+    },
+    {
+      "id": "cm31",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/cm31.rs",
+      "blob": "29d314fbe7503eada7ae1776c30739bb2f9bdae2",
+      "anchors": [
+        "vec![self.imag.variable, self.real.variable]",
+        "CM31::from_m31(self.real.value, self.imag.value)"
+      ]
+    },
+    {
+      "id": "qm31",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/primitives/qm31.rs",
+      "blob": "1905a118f8c99274a8c16e97d6247aaf87a200b7",
+      "anchors": [
+        "self.second.imag.variable",
+        "self.second.real.variable",
+        "self.first.imag.variable",
+        "self.first.real.variable"
+      ]
+    },
+    {
+      "id": "allocation",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/constraint_system.rs",
+      "blob": "1b4a892b101ec3d0dab7604e0ce56a012395d97d",
+      "anchors": [
+        "TraceEntry::DeclareConstant(idx)",
+        "TraceEntry::RequestHint(idx)",
+        "TraceEntry::DeclareOutput(idx)",
+        "Inputs can only be allocated before"
+      ]
+    },
+    {
+      "id": "stack",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/stack.rs",
+      "blob": "947f0cedee64d735a4b430e653679ad2794137e9",
+      "anchors": [
+        "pub fn get_relative_position",
+        "fenwick_tree.sum(idx..self.size)"
+      ]
+    },
+    {
+      "id": "str",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/builtins/str.rs",
+      "blob": "3b7ae1bc8f2dd7b1b1e26e99607057c94ca0472d",
+      "anchors": [
+        "cs.alloc(Element::Str(data.clone()), mode)",
+        "pub fn len_equalverify"
+      ]
+    },
+    {
+      "id": "i32",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/builtins/i32.rs",
+      "blob": "7433f5bcc6d319f9aa70d8f159c948bfacafb3e8",
+      "anchors": [
+        "cs.alloc(Element::Num(data), mode)"
+      ]
+    },
+    {
+      "id": "bvar",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/bvar.rs",
+      "blob": "446086082c1e35e8fb9576ff3574c96e327c0a4e",
+      "anchors": [
+        "pub enum AllocationMode",
+        "fn equalverify",
+        "self.variables().iter().zip(rhs.variables().iter())"
+      ]
+    },
+    {
+      "id": "compiler",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/compiler.rs",
+      "blob": "4932b4f8715984cec915acfb623d5cbbe44da9c4",
+      "anchors": [
+        "TraceEntry::DeclareConstant",
+        "TraceEntry::RequestHint",
+        "get_relative_position",
+        "// recover the output from the altstack"
+      ]
+    },
+    {
+      "id": "hash",
+      "repo": "Bitcoin-Wildlife-Sanctuary/dsl",
+      "ref": "e6f986abd27aebfe76617e4017eb3a390a7fc984",
+      "path": "src/builtins/hash.rs",
+      "blob": "8da9faab903f33f3b2409f94dc5aac03d35f77e1",
+      "anchors": [
+        "impl<T: BVar> From<&T> for HashVar",
+        "bitcoin_num_to_bytes",
+        "fn hash_many"
+      ]
+    },
+    {
+      "id": "native_plonk",
+      "repo": "Bitcoin-Wildlife-Sanctuary/stwo",
+      "ref": "d4c18cb8c5ea823312b097bc620e99e4da8f864b",
+      "path": "crates/prover/src/examples/plonk/mod.rs",
+      "blob": "f1553384b972ddf858b1f1607b29161471d8d17d",
+      "anchors": [
+        "pub claimed_sum: SecureField",
+        "TODO: Create Air instance independently.",
+        "Check claimed sum against first and last instances."
+      ]
+    },
+    {
+      "id": "script_plonk",
+      "repo": "Bitcoin-Wildlife-Sanctuary/bitcoin-circle-stark",
+      "ref": "9540164f243b23e4ca995c153f70ec64744df28a",
+      "path": "src/dsl/plonk/part2_fiat_shamir2_and_constraint_num.rs",
+      "blob": "41228b10ad05adc4f427c9e190eaced8ca3660d6",
+      "anchors": [
+        "for testing purposes, claimed sum divided is given as an unrestrained hint"
+      ]
+    }
+  ],
+  "logical_layout": {
+    "m31": [
+      "self.variable"
+    ],
+    "cm31": [
+      "self.imag.variable",
+      "self.real.variable"
+    ],
+    "qm31": [
+      "self.second.imag.variable",
+      "self.second.real.variable",
+      "self.first.imag.variable",
+      "self.first.real.variable"
+    ]
+  },
+  "gate_status": {
+    "logical_coordinate_layout": "source_pinned_and_abstractly_proved",
+    "byte_decoding": "open",
+    "runtime_domain_checks": "open",
+    "primitive_arithmetic_refinement": "open",
+    "compiler_stack_refinement": "open",
+    "independent_air_and_public_boundary": "open",
+    "actual_application_statement_binding": "open",
+    "ldm_closure_correspondence": "open",
+    "production": "disabled"
+  },
+  "scope": "defensive typed representation and semantic statement audit; no cryptographic execution"
+}
