@@ -2,7 +2,7 @@
 
 **How Bitcoin Upgrades Earn Consent**
 
-Version 0.2 is a research paper dated 13 November 2026. It examines how Bitcoin
+Version 0.2.1 (3 December 2026) adds a constructive scope control: NestedMuSig2 and a prospective nested signer descriptor BIP. The historical evidence remains pinned to 13 November 2026. It examines how Bitcoin
 proposals move through technical review and coordination, using historical
 outcomes to frame the questions facing Spiral's recent designs.
 
@@ -16,9 +16,9 @@ ProvenSpend and Canonical Proof Authority.
 
 | File | Contents |
 |---|---|
-| [cohorts.json](cohorts.json) | 35 historical episodes, related designs and scope controls; 5 recent portfolio records |
+| [cohorts.json](cohorts.json) | 35 historical episodes, related designs and scope controls; 5 recent portfolio records; 1 December constructive scope control |
 | [historical-frame.json](historical-frame.json) | Reproducible extraction of all 63 consensus-labelled documents, retaining 39 assigned during 2011–2017 |
-| [objections.json](objections.json) | 14 attributed concerns and tradeoffs with responses and affected versions |
+| [objections.json](objections.json) | 14 historical concerns and tradeoffs; 2 December concerns and 1 application question |
 | [portfolio-evidence.json](portfolio-evidence.json) | Revision checks, recorded native evidence and authority boundaries |
 | [benchmarks/REPORT.md](benchmarks/REPORT.md) | Paired-versus-merged claim comparison, executable harness and serialized costs |
 | [references.json](references.json) | Primary-source index, exact repository revisions and provenance notes |

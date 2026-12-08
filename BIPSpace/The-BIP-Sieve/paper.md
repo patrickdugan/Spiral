@@ -1,6 +1,6 @@
 # The BIP Sieve: How Bitcoin Upgrades Earn Consent
 
-**Version 0.2 | Research draft | 13 November 2026**
+**Version 0.2.1 | Research draft | 3 December 2026**
 
 Spiral / BIPSpace. This research paper studies proposal selection and develops a review framework for the repository's recent designs.
 
@@ -8,9 +8,9 @@ Spiral / BIPSpace. This research paper studies proposal selection and develops a
 
 Bitcoin proposals pass through several kinds of selection. Authors must specify a rule precisely enough for independent implementation. Reviewers examine what it permits and who bears its cost. Software projects decide what they can maintain, while users and miners choose which rules to enforce. An activation campaign adds another decision about timing and coordination. A proposal can advance through some of these stages while remaining unresolved at another.
 
-This paper calls that process the *BIP sieve*. It combines a purposive historical cohort with a reproducible frame of 39 consensus-labelled documents assigned during 2011–2017. Document status is recorded separately from network outcomes. The expanded frame includes transaction redesigns outside the block-size campaigns, although their closure causes remain unestablished. A ledger of 14 attributed concerns preserves responses and the versions under discussion.
+This paper calls that process the *BIP sieve*. It combines a purposive historical cohort with a reproducible frame of 39 consensus-labelled documents assigned during 2011–2017. Document status is recorded separately from network outcomes. The expanded frame includes transaction redesigns outside the block-size campaigns, although their closure causes remain unestablished. A ledger of 14 historical attributed concerns preserves responses and versions; a December supplement records two concerns and a wallet-extension question.
 
-The framework separates compatibility from validation cost and represents applications through their minimum consensus dependencies. It applies six review gates to CHECKSIBLINGVERIFY, MULADDMOD, Keyless CHECKSIG, ProvenSpend, and Canonical Proof Authority. A matched one-shot claim model reproduces the paired-output construction's terminal outcomes using a merged output. Exact serialization adds 84 base bytes for the paired route under the stated profile. This result identifies a concrete burden of proof for an additional sibling predicate: demonstrate an application benefit that requires separate protected outputs. Native execution and real proof artifacts remain further experiments.
+The framework separates compatibility from validation cost and represents applications through their minimum consensus dependencies. It applies six review gates to CHECKSIBLINGVERIFY, MULADDMOD, Keyless CHECKSIG, ProvenSpend, and Canonical Proof Authority. A matched one-shot claim model reproduces the paired-output construction's terminal outcomes using a merged output. Exact serialization adds 84 base bytes for the paired route under the stated profile. This result identifies a concrete burden of proof for an additional sibling predicate: demonstrate an application benefit that requires separate protected outputs. Native execution and real proof artifacts remain further experiments. A new scope control studies NestedMuSig2 and a possible nested signer descriptor standard as constructive wallet capabilities under deployed consensus rules.
 
 ## 1. Question, scope, and evidence
 
@@ -28,7 +28,7 @@ The primary unit is a *proposal episode*: a specified design, its target network
 
 The accompanying [cohort ledger](cohorts.json) preserves the distinction between current BIP metadata and outcomes such as deployment on Bitcoin mainnet, an explicitly suspended campaign, or launch of a separate chain. Conceptual contributions to a later design are recorded as lineage evidence. Open proposals remain censored at the cutoff: their eventual outcome has yet to be observed.
 
-The snapshot of the official BIP repository is b34d9f751791d4feb22feff4f2ed00bcac83961b. The initial Spiral inspection used cfafbec4ae072b859f0140b2487baac14fac3a44; version 0.2 also inspects 76071a0195f48961386e46d56df7b5e0276637fc. Its new presigned application graph leaves the sibling, ProvenSpend and Keyless specifications unchanged. Recent designs on separate branches and bitcoin-rs pull requests are pinned individually. Source dates describe publication where available; the common observation date is 13 November 2026. The [portfolio evidence](portfolio-evidence.json) records the revision check.
+The snapshot of the official BIP repository is b34d9f751791d4feb22feff4f2ed00bcac83961b. The initial Spiral inspection used cfafbec4ae072b859f0140b2487baac14fac3a44; version 0.2 also inspects 76071a0195f48961386e46d56df7b5e0276637fc. Its new presigned application graph leaves the sibling, ProvenSpend and Keyless specifications unchanged. Recent designs on separate branches and bitcoin-rs pull requests are pinned individually. Source dates describe publication where available; the historical observation date is 13 November 2026; the NestedMuSig2 supplement is observed on 3 December 2026. The [portfolio evidence](portfolio-evidence.json) records the revision check.
 
 ### 1.3 Source and inference rules
 
@@ -86,6 +86,29 @@ Tapscript provides several such extension points, including unknown key types an
 BIP324 concerns encrypted peer transport. BIP125 specifies transaction replacement signaling and mempool behavior. Their adoption changes how software communicates or admits transactions without assigning them an SF or HF label. They appear as scope controls in the ledger. Canonical Proof Authority belongs in this same broad classification exercise: its retrieved draft is an application protocol with dependencies on experimental consensus primitives. [BIP324] [BIP125] [CPA]
 
 Relay policy remains relevant to a consensus proposal's usefulness. A valid transaction graph may need a workable path through mempools, fee replacement and mining. Conversely, an individual miner's willingness to include a transaction supplies no general relay guarantee.
+
+### 2.4 Constructive capability under deployed rules: NestedMuSig2 and wallet descriptors
+
+A constructive proposal can add a coordination capability while leaving the set of consensus-valid spends unchanged. Here the adjective describes a design route independently of publication status or political prospects. NestedMuSig2 is a current scope control. Beulah Evanjalin's unnumbered draft in bitcoin/bips PR 2297 specifies recursive n-of-n signing groups whose aggregate public key and successful signature have ordinary BIP340 encodings. It retains Taproot validation and requires no new opcode or activation. The proposal remains under review as of 3 December 2026. [NMS2SPEC] [NMS2PR]
+
+A subgroup contributes an aggregate key, external nonce and partial-signature aggregate to its parent. Participants need compatible off-chain algorithms, authenticated session context, fresh nonce handling and recovery arrangements. A flat signing group provides a matched baseline under the same all-signers-required policy. Hierarchy alone supplies neither threshold availability nor an established reduction in total communication. [NMS2SPEC]
+
+The draft leaves a descriptor extension for nested signer trees outside its scope. BIP390 v0.2.0 prohibits one `musig()` expression inside another. Edil Medeiros asked on 2 December whether the author was developing a separate proposal, citing possible wallet utility. For example, a future standard might represent a tree schematically as `tr(musig(A,musig(B,C)))`; this expression is invalid under current BIP390 and is illustrative, not assigned syntax. An opaque aggregate key can already appear in an existing descriptor but loses the subgroup structure needed for coordination and recovery. [NMS2SPEC] [NMS2WALLET] [NMS2BIP390]
+
+This suggests a constructive companion BIP for versioned nested signer descriptors. Its minimum new consensus dependency set is empty under deployed Taproot rules. Its software dependencies include the nested signing protocol, descriptor parsers, derivation and recovery tooling. A candidate must preserve tree shape and duplicate key occurrences, define canonical ordering at each node, distinguish root-only tweaks from intermediate keys, specify ranged derivation or defer it explicitly, and retain the signing semantics needed to reconstruct a funded wallet after an upgrade. A descriptor checksum detects some transcription errors; it cannot establish that an implementation uses the intended cryptographic semantics. Existing descriptors should keep their meaning and unsupported nested policies should be rejected explicitly. These are research requirements proposed here; the reviewer asked about a wallet specification without endorsing particular semantics.
+
+Medeiros also raised the risk of inherited specification changes and incompatible software upgrades. The draft links to BIP327 on master while its checkout contains version 1.0.4. Upstream version 1.0.5, pinned at the November 16 commit, records added test vectors. This is observed dependency version drift; there is no demonstrated change in aggregate keys or loss of funds. A normative version pin and migration tests for old descriptors, output keys and spendability would make the concern inspectable. The author's November 24 reply invites small patches and reserves changes to signing behavior and security assumptions for separate review. [NMS2VERSION] [NMS2RECOVERY] [NMS2BIP327OLD] [NMS2BIP327] [NMS2BIP327CHANGE] [NMS2REPLY]
+
+| Gate | Evidence required for the nested descriptor route |
+|---|---|
+| G1: meaning | Versioned grammar, canonical serialization, rejection vectors and identical output keys across independent parsers |
+| G2: resources | Bounds on depth, fan-out, parser work, signer state and message size; comparison with flat coordination |
+| G3: authority | Exact all-signers policy, retained assumptions, nonce lifecycle, backup and recovery; separate analysis of threshold extensions |
+| G4: usefulness | Matched wallet coordination and restore exercise against flat MuSig2 and opaque subgroup keys |
+| G5: composition | Pinned BIP327 semantics, explicit BIP390 extension rules, derivation and tweak compatibility, independent BIP340 verification |
+| G6: deployment | Wallet and signer interoperability, version negotiation, rejection of unsupported versions and restoration of old funded policies; consensus activation unnecessary |
+
+The companion remains a research direction with all six gates open. Users of the wallet protocol must agree on signing and recovery rules while existing consensus validators keep their deployed obligations. Its usefulness depends on measured coordination and recovery gains for applications with a real hierarchy.
 
 ## 3. Historical cohorts
 
@@ -243,7 +266,7 @@ A direct HF encoding can simplify implementation while creating migration obliga
 
 ### 4.4 A versioned objection ledger
 
-The [objection ledger](objections.json) records fourteen concerns and design tradeoffs. Each entry identifies the speaker or reporting author and preserves the response found in the source. Publication dates remain distinct from a BIP's assignment date. A proposed experiment is labelled as our analytical response; the participant's willingness to reconsider after it remains unobserved.
+The [objection ledger](objections.json) records fourteen historical concerns and design tradeoffs, with a December supplement for NestedMuSig2. Each entry identifies the speaker or reporting author and preserves the response found in the source. Publication dates remain distinct from a BIP's assignment date. A proposed experiment is labelled as our analytical response; the participant's willingness to reconsider after it remains unobserved.
 
 The March 2021 Speedy Trial discussion shows why this detail matters. Matt Corallo questioned whether the proposed signaling interval would preserve coordination and suggested fewer periods beginning later. David Harding defended participants' choice of rules and explained the compromise behind the schedule. Corallo then clarified his goal of keeping the node community together. The exchange gives direct evidence about the objectives used to judge an activation procedure. [SPEEDYCORALLO] [SPEEDYHARDINGREPLY] [SPEEDYCORALLOCLARIFY]
 
@@ -294,6 +317,8 @@ Existing activated primitives can be removed from each displayed set after recor
 **Proposition 2.** Adding a mandatory primitive to a fixed route can only narrow the activation states that satisfy that route. Providing an additional genuinely sufficient alternative route can only expand the activation states that satisfy the disjunction.
 
 This follows directly from conjunction and disjunction. It says nothing about how often either state occurs in the real world. The corresponding probability bound P(A and B) <= min(P(A), P(B)) requires no independence assumption, but supplying numerical probabilities would require data absent from this paper.
+
+An empty additional consensus dependency set makes consensus readiness true under the stated baseline, while software interoperability and security evidence may remain open. NestedMuSig2 and its possible descriptor extension illustrate this distinction (Section 2.4).
 
 A count of dependencies also fails to measure their total burden. One native proof verifier may demand more novel cryptographic review than several small Script extensions. The ledger must retain the content of each dependency.
 
@@ -519,6 +544,8 @@ The arithmetic comparison should hold operand range and authenticated wire commi
 
 Version 0.3 should extend outcome coding across the historical frame and execute a concrete verifier under the paired and merged contracts. A separate application should identify an independently useful connector role if it seeks to establish additional value for the sibling predicate. Every proposed readiness improvement should point to the evidence that changed its gate.
 
+The nested descriptor companion should be evaluated by deriving and restoring the same output keys across independent implementations and versions, testing malformed trees, and measuring a matched signing workflow under an identical all-signers policy. Keep this prospective exercise separate from the historical consensus outcome frame.
+
 A later activation recommendation would require a wider body of review than this repository can supply. The immediate deliverable is an inspectable specification and experiment package that makes unresolved choices concrete.
 
 ## 10. Limits of the present draft
@@ -638,3 +665,13 @@ The [source index](references.json) records exact URLs, repository pins and sour
 [SPEEDYDASHJR]: https://gnusha.org/pi/bitcoindev/202103150251.46902.luke@dashjr.org/ "Luke Dashjr, activation-window overlap concern"
 [SPEEDYHARDINGREPLY]: https://gnusha.org/pi/bitcoindev/20210306202350.qdcpvxgedn6qhuxa@ganymede/ "David A. Harding, reply on self-determination and timing"
 [UAHF]: https://github.com/Bitcoin-ABC/bitcoin-abc/blob/v0.16.0/doc/abc/uahf-technical-spec.md "Bitcoin ABC v0.16.0 UAHF technical specification"
+[NMS2SPEC]: https://github.com/BEULAHEVANJALIN/bips/blob/c0a867d8278921342e7603d70af25c10542da606/bip-nested-musig2.mediawiki "Beulah Evanjalin, proposed NestedMuSig2 specification"
+[NMS2PR]: https://github.com/bitcoin/bips/pull/2297 "NestedMuSig2 proposal, bitcoin/bips PR 2297"
+[NMS2WALLET]: https://github.com/bitcoin/bips/pull/2297#discussion_r4772233186 "Edil Medeiros, nested signer descriptor question"
+[NMS2VERSION]: https://github.com/bitcoin/bips/pull/2297#discussion_r4771911703 "Edil Medeiros, versioned specification dependency"
+[NMS2RECOVERY]: https://github.com/bitcoin/bips/pull/2297#discussion_r4772314669 "Edil Medeiros, upgrade and spendability concern"
+[NMS2REPLY]: https://github.com/bitcoin/bips/pull/2297#issuecomment-7139503882 "Beulah Evanjalin, incremental review and depth guidance"
+[NMS2BIP390]: https://github.com/bitcoin/bips/blob/61a775497f821b5e985c132c3d5a01f9272d9d60/bip-0390.mediawiki "BIP390 v0.2.0, musig() Descriptor Key Expression"
+[NMS2BIP327]: https://github.com/bitcoin/bips/blob/61a775497f821b5e985c132c3d5a01f9272d9d60/bip-0327.mediawiki "BIP327 v1.0.5, pinned MuSig2 specification"
+[NMS2BIP327OLD]: https://github.com/BEULAHEVANJALIN/bips/blob/c0a867d8278921342e7603d70af25c10542da606/bip-0327.mediawiki "BIP327 v1.0.4 in NestedMuSig2 checkout"
+[NMS2BIP327CHANGE]: https://github.com/bitcoin/bips/commit/61a775497f821b5e985c132c3d5a01f9272d9d60 "BIP327 v1.0.5 update"

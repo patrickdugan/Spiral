@@ -516,5 +516,108 @@
       "concern_attribution": "The BIP348 authors"
     }
   ],
-  "source_index": "references.json"
+  "source_index": "references.json",
+  "constructive_supplement": {
+    "observed_on": "2026-12-03",
+    "records": [
+      {
+        "id": "NMS2-OBS-001",
+        "episode_id": "nested_musig2_2026",
+        "family_id": "nested_musig2_wallet_interoperability",
+        "source_authors": [
+          "Edil Medeiros"
+        ],
+        "statement_kind": "participant_concern",
+        "source_publication_date": "2026-12-02",
+        "source_document_assigned_date": null,
+        "first_publication_date_of_specific_concern": "2026-12-02",
+        "affected_design_revision": "c0a867d8278921342e7603d70af25c10542da606",
+        "concern": "Unpinned BIP327 dependencies may inherit specification changes.",
+        "response_in_source": null,
+        "evidence_that_would_address_concern": "Pin normative version and compare inherited algorithms and original vectors.",
+        "present_evidential_status": "Recorded review comment; response and resolution unestablished.",
+        "inferential_limits": "Evidence proposed by this paper; no reviewer commitment, adoption result or demonstrated loss of funds.",
+        "review_gates": [
+          "G1",
+          "G5"
+        ],
+        "sources": [
+          {
+            "id": "NMS2VERSION",
+            "url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4771911703"
+          }
+        ],
+        "source_section": "NestedMuSig2 review",
+        "observed_on": "2026-12-03",
+        "direct_quote": null,
+        "concern_attribution": "Edil Medeiros"
+      },
+      {
+        "id": "NMS2-OBS-002",
+        "episode_id": "nested_musig2_2026",
+        "family_id": "nested_musig2_wallet_interoperability",
+        "source_authors": [
+          "Edil Medeiros"
+        ],
+        "statement_kind": "participant_concern",
+        "source_publication_date": "2026-12-02",
+        "source_document_assigned_date": null,
+        "first_publication_date_of_specific_concern": "2026-12-02",
+        "affected_design_revision": "c0a867d8278921342e7603d70af25c10542da606",
+        "concern": "An incompatible upgrade could make previously generated keys unspendable.",
+        "response_in_source": null,
+        "evidence_that_would_address_concern": "Restore old wallet policies and reproduce output keys and valid spending signatures across upgrades.",
+        "present_evidential_status": "Recorded review comment; response and resolution unestablished.",
+        "inferential_limits": "Evidence proposed by this paper; no reviewer commitment, adoption result or demonstrated loss of funds.",
+        "review_gates": [
+          "G3",
+          "G5",
+          "G6"
+        ],
+        "sources": [
+          {
+            "id": "NMS2RECOVERY",
+            "url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4772314669"
+          }
+        ],
+        "source_section": "NestedMuSig2 review",
+        "observed_on": "2026-12-03",
+        "direct_quote": null,
+        "concern_attribution": "Edil Medeiros"
+      },
+      {
+        "id": "NMS2-OBS-003",
+        "episode_id": "nested_musig2_2026",
+        "family_id": "nested_musig2_wallet_interoperability",
+        "source_authors": [
+          "Edil Medeiros"
+        ],
+        "statement_kind": "participant_application_question",
+        "source_publication_date": "2026-12-02",
+        "source_document_assigned_date": null,
+        "first_publication_date_of_specific_concern": "2026-12-02",
+        "affected_design_revision": "c0a867d8278921342e7603d70af25c10542da606",
+        "concern": "Reviewer asks whether a separate nested descriptor proposal is planned and notes potential wallet usefulness.",
+        "response_in_source": null,
+        "evidence_that_would_address_concern": "Specify versioned grammar and run matched wallet restore and signing tests.",
+        "present_evidential_status": "Recorded review comment; response and resolution unestablished.",
+        "inferential_limits": "Evidence proposed by this paper; no reviewer commitment, adoption result or demonstrated loss of funds.",
+        "review_gates": [
+          "G4",
+          "G5",
+          "G6"
+        ],
+        "sources": [
+          {
+            "id": "NMS2WALLET",
+            "url": "https://github.com/bitcoin/bips/pull/2297#discussion_r4772233186"
+          }
+        ],
+        "source_section": "NestedMuSig2 review",
+        "observed_on": "2026-12-03",
+        "direct_quote": null,
+        "concern_attribution": "Edil Medeiros"
+      }
+    ]
+  }
 }
