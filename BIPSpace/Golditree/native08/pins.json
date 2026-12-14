@@ -1,6 +1,6 @@
 {
   "campaign": "GOLD-08",
-  "status": "native_build_unqualified",
+  "status": "PASS_FIXED_PUBLIC_NATIVE_FIXTURES",
   "crrl": {
     "crate": "0.9.0",
     "source_commit": "c46946514b5118a12341a62f15651b6ab93185be",
@@ -24,5 +24,8 @@
   },
   "sha2": "0.10.9",
   "rust": "1.88.0",
-  "artifact_note": "Direct registry crate versions are fixed. The first hosted build will generate and log the resolved lockfile with checksums. Source commit to packaged artifact equivalence and transitive lock reproducibility remain open until inspected."
+  "artifact_note": "Resolved Cargo.lock extracted from the successful job, digest verified independently and tracked. Registry package checksums fixed; upstream source-to-packaged-artifact correspondence not separately qualified.",
+  "successful_native_run": 49398396941,
+  "lock_sha256": "23da6f01522fa99d2713e56e86587991ca0c4cf858c930deb6cdbc1c6e2e7445",
+  "public_fixtures_sha256": "609b1026a5ad835c7fc62ad0d3ef4b72e1ce5ff1d0df7386c1454d8c50765afe"
 }

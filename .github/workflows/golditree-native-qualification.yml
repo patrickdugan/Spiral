@@ -27,17 +27,17 @@ jobs:
       - name: Public fixtures and toolchain
         run: |
           python3 fixtures.py > public-fixtures.txt
-          sha256sum public-fixtures.txt
+          echo '609b1026a5ad835c7fc62ad0d3ef4b72e1ce5ff1d0df7386c1454d8c50765afe  public-fixtures.txt' | sha256sum --check
           rustup toolchain install 1.88.0 --profile minimal
           rustc +1.88.0 -Vv
           cc --version
           lscpu
-      - name: Resolve and record native library build
+      - name: Verify locked native library build
         run: |
-          cargo +1.88.0 generate-lockfile
+          echo '23da6f01522fa99d2713e56e86587991ca0c4cf858c930deb6cdbc1c6e2e7445  Cargo.lock' | sha256sum --check
           cat Cargo.lock
-          sha256sum Cargo.lock
           cargo +1.88.0 tree --locked
           cargo +1.88.0 build --release --locked
+          git diff --exit-code -- Cargo.lock
       - name: Fixed public conformance and benchmark
         run: ./target/release/golditree-native08
