@@ -1,0 +1,3 @@
+# GOLD-08 native qualification
+
+Fixed public known-answer and ordinary verification timing experiment. Read ../REPORT08.md and pins.json for status and source provenance. Generate the public fixture file with fixtures.py, then compile with Rust 1.88.0 and the declared exact direct crate versions. The CI job prints resolved dependency checksums; preserve the resolved Cargo.lock after successful qualification before treating the environment as fixed. Generated fixtures, the initial lockfile and build products are ignored. The executable has no user input, secret key, signing, wallet, transaction or network interface. This is an experimental reference comparison, not a calibrated production consensus charge.

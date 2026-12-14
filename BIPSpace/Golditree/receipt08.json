@@ -1,0 +1,268 @@
+{
+  "campaign": "GOLD-08",
+  "status": "historical_ci_pass_native_harness_uncompiled",
+  "source": {
+    "run_id": 49397560788,
+    "run_url": "https://github.com/patrickdugan/Spiral/actions/runs/49397560788",
+    "head": "c5389229c16fa85e49ff0959eb232132419258f3",
+    "checkout_merge": "aa83253521e936a486c4ab38f3370fb6d4187c48",
+    "jobs": [
+      {
+        "name": "lean",
+        "id": 152038219459,
+        "conclusion": "success"
+      },
+      {
+        "name": "public-vectors",
+        "id": 152038219040,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "lean": {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "release_digest_check": "lean.tar.zst: OK",
+    "axioms": [
+      "'Golditree.activation_fixed' depends on axioms: [propext, Quot.sound]",
+      "'Golditree.grace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Golditree.single_item_bound' depends on axioms: [propext, Quot.sound]",
+      "'Golditree.partition_bound' depends on axioms: [propext, Quot.sound]",
+      "'Golditree.residue_deviation_numerator' depends on axioms: [propext, Quot.sound]",
+      "'Golditree07.rounding_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Golditree07.rounding_multiple' depends on axioms: [propext, Quot.sound]",
+      "'Golditree07.list_capacity' depends on axioms: [propext, Quot.sound]",
+      "'Golditree07.reserved_capacity' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  "reference": {
+    "prior_conformance": {
+      "generator_vectors": 16,
+      "invalid_classes": {
+        "noncanonical": 7,
+        "negative": 7,
+        "nonsquare": 7
+      }
+    },
+    "generator_decode_encode": 16,
+    "generator_multiply_encode": 16,
+    "derivation_group_equality": 7,
+    "derivation_canonical_encoding": 7,
+    "derivation_decode_encode": 7,
+    "schnorr448_public_vectors": 2
+  },
+  "historical_arithmetic_replay": {
+    "verified_historical_theorems": 5,
+    "distinct_rfc_fixtures": 44,
+    "measured_calls": 124,
+    "quartile_definition": "sorted 31 samples, indices 7, 15, 23 (zero-based)",
+    "stats": [
+      {
+        "fixture": 1,
+        "bip340": {
+          "n": 31,
+          "min_ns": 1108160,
+          "q1_ns": 1175360,
+          "median_ns": 1234708,
+          "q3_ns": 1346886,
+          "max_ns": 1999096
+        },
+        "decaf448": {
+          "n": 31,
+          "min_ns": 4898554,
+          "q1_ns": 4991392,
+          "median_ns": 5071360,
+          "q3_ns": 5124920,
+          "max_ns": 6133773
+        },
+        "ratio_of_medians": 4.107335499567509
+      },
+      {
+        "fixture": 2,
+        "bip340": {
+          "n": 31,
+          "min_ns": 1182200,
+          "q1_ns": 1220687,
+          "median_ns": 1261668,
+          "q3_ns": 1315960,
+          "max_ns": 2307606
+        },
+        "decaf448": {
+          "n": 31,
+          "min_ns": 4882429,
+          "q1_ns": 4986184,
+          "median_ns": 5063159,
+          "q3_ns": 5124971,
+          "max_ns": 6802558
+        },
+        "ratio_of_medians": 4.013067621593002
+      }
+    ],
+    "finite_rounding_cases": 262208,
+    "finite_capacity_cases": 1001
+  },
+  "independent": {
+    "library": "@noble/curves@2.0.0",
+    "node": "v22.16.0",
+    "generator_vectors": 16,
+    "invalid_vectors": 21,
+    "derivation_vectors": 7,
+    "schnorr448_vectors": 2,
+    "bip340_vectors": 2,
+    "methods": [
+      "noble_bip340",
+      "noble_decaf448_adapter"
+    ],
+    "samples_ns": [
+      [
+        [
+          2440101,
+          2833883,
+          3021532,
+          1692744,
+          1671934,
+          1632645,
+          1612126,
+          1698063,
+          1589252,
+          1628019,
+          1809838,
+          2633767,
+          2250240,
+          1563013,
+          1524857,
+          1614729,
+          1575181,
+          1555241,
+          1488723,
+          1520320,
+          1659276,
+          1548822,
+          1486080,
+          1532167,
+          1502543,
+          1803068,
+          1518867,
+          1556653,
+          1502063,
+          1550975,
+          1483996
+        ],
+        [
+          6652174,
+          6672494,
+          7054028,
+          6425578,
+          6566978,
+          6444997,
+          6312932,
+          6498787,
+          6487941,
+          6272943,
+          6304669,
+          6592115,
+          6332381,
+          6322456,
+          6528221,
+          6551224,
+          6374122,
+          6585866,
+          6602440,
+          6278581,
+          6278751,
+          6481602,
+          6270199,
+          6303558,
+          6495372,
+          6319712,
+          6284570,
+          6504815,
+          6521430,
+          6391418,
+          6424738
+        ]
+      ],
+      [
+        [
+          1835186,
+          1921403,
+          2894583,
+          1782388,
+          1692094,
+          1677542,
+          1911469,
+          1654308,
+          1652275,
+          1662630,
+          1711533,
+          1629341,
+          1902446,
+          1593127,
+          1580859,
+          1579427,
+          1570244,
+          1589823,
+          1555342,
+          1564615,
+          1727276,
+          1563163,
+          1720777,
+          1786914,
+          1566548,
+          1596973,
+          1534691,
+          1591705,
+          1554350,
+          1568271,
+          1553739
+        ],
+        [
+          8390746,
+          6452499,
+          6390506,
+          6599896,
+          6275766,
+          6495412,
+          6525366,
+          6268536,
+          6291510,
+          6452478,
+          6697181,
+          6317368,
+          6321845,
+          6644513,
+          6273944,
+          6494991,
+          6555361,
+          6261706,
+          6268767,
+          6433650,
+          6721416,
+          6250088,
+          6284399,
+          6268716,
+          6261005,
+          7067979,
+          6495943,
+          6373752,
+          6283628,
+          6478577,
+          6417186
+        ]
+      ]
+    ]
+  },
+  "medians": [
+    {
+      "fixture": 1,
+      "bip340_median_ns": 1589252,
+      "decaf448_median_ns": 6444997,
+      "ratio": 4.055365039653875
+    },
+    {
+      "fixture": 2,
+      "bip340_median_ns": 1629341,
+      "decaf448_median_ns": 6417186,
+      "ratio": 3.9385162467525214
+    }
+  ]
+}

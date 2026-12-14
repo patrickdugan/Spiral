@@ -1,0 +1,43 @@
+name: Golditree native public qualification
+
+on:
+  pull_request:
+    paths:
+      - 'BIPSpace/Golditree/native08/**'
+      - 'BIPSpace/Golditree/gold02.py'
+      - 'BIPSpace/Golditree/gold03.py'
+      - 'BIPSpace/Golditree/gold06.py'
+      - '.github/workflows/golditree-native-qualification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-public-fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: BIPSpace/Golditree/native08
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Public fixtures and toolchain
+        run: |
+          python3 fixtures.py > public-fixtures.txt
+          sha256sum public-fixtures.txt
+          rustup toolchain install 1.88.0 --profile minimal
+          rustc +1.88.0 -Vv
+          cc --version
+          lscpu
+      - name: Resolve and record native library build
+        run: |
+          cargo +1.88.0 generate-lockfile
+          cat Cargo.lock
+          sha256sum Cargo.lock
+          cargo +1.88.0 tree --locked
+          cargo +1.88.0 build --release --locked
+      - name: Fixed public conformance and benchmark
+        run: ./target/release/golditree-native08

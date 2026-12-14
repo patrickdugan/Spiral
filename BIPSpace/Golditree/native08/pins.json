@@ -1,0 +1,28 @@
+{
+  "campaign": "GOLD-08",
+  "status": "native_build_unqualified",
+  "crrl": {
+    "crate": "0.9.0",
+    "source_commit": "c46946514b5118a12341a62f15651b6ab93185be",
+    "source_blobs": {
+      "Cargo.toml": "7d6c75bcf63e2a07c6158059f9648b4d75b9aeb9",
+      "src/decaf448.rs": "f575dc7c733e7e3875f9fa66fb68c59228912f99",
+      "src/ed448.rs": "97f49ffb332cee94bd0a2ffda0db19c0a1cd46ba",
+      "src/backend/w64/gfgen.rs": "433fc8df12e0be7743039c9b928a4a71db7734a8"
+    },
+    "qualification_note": "CRRL is an independently authored native research library. The release source describes a draft predecessor to RFC9496, so published RFC fixtures must pass before timing."
+  },
+  "secp256k1": {
+    "crate": "0.31.1",
+    "sys_crate": "0.11.0",
+    "source_commit": "0dfa825a320faba036e87515de2c0850950659d1",
+    "source_blobs": {
+      "Cargo.toml": "5a70f145d736ea210489e2d017c27e9707a7dbcb",
+      "secp256k1-sys/Cargo.toml": "7a5e98b620e92f7fb9576e732cc386b556aeb5fe",
+      "src/schnorr.rs": "b23e71bb06f7482e0279cdc9290782efb4ee5fb9"
+    }
+  },
+  "sha2": "0.10.9",
+  "rust": "1.88.0",
+  "artifact_note": "Direct registry crate versions are fixed. The first hosted build will generate and log the resolved lockfile with checksums. Source commit to packaged artifact equivalence and transitive lock reproducibility remain open until inspected."
+}
