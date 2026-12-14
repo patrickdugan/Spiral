@@ -29,6 +29,8 @@ jobs:
           python3 gold06.py > /tmp/gold06-replay.json
           diff -u receipt06.json /tmp/gold06-replay.json
           cat /tmp/gold06-replay.json
+      - name: Historical evidence replay
+        run: node replay07.mjs
       - name: Independent public fixture replay
         run: |
           npm install --ignore-scripts --no-audit --no-fund --package-lock=false
@@ -60,4 +62,13 @@ jobs:
           if grep -E 'sorryAx|declaration uses .sorry.' /tmp/gold02-lean.log; then exit 1; fi
           for name in activation_fixed grace_bounds single_item_bound partition_bound residue_deviation_numerator; do
             grep -F "Golditree.$name" /tmp/gold02-lean.log
+          done
+      - name: Compile additional arithmetic proofs
+        shell: bash
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/lean-4.34.1-linux/bin/lean" Gold07.lean | tee /tmp/gold07-lean.log
+          if grep -E 'sorryAx|declaration uses .sorry.' /tmp/gold07-lean.log; then exit 1; fi
+          for name in rounding_bounds rounding_multiple list_capacity reserved_capacity; do
+            grep -F "Golditree07.$name" /tmp/gold07-lean.log
           done

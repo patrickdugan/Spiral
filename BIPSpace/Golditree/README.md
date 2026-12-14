@@ -1,9 +1,17 @@
-# Golditree research (GOLD-01)
+# Golditree research
 
-Independent BIPSpace work on the December 2026 Golditree proposal. Start with [REPORT.md](REPORT.md), [source_pins.json](source_pins.json) and [receipt.json](receipt.json). The [offline exact arithmetic model](gold01.mjs) reproduces schedule and witness framing checks plus a conditional probability calculation. Run from repository root:
+Independent BIPSpace work on the December 2026 Golditree proposal. Immutable draft baseline: [source_pins.json](source_pins.json).
 
-```sh
-node BIPSpace/Golditree/gold01.mjs
-```
+| Campaign | Evidence |
+|---|---|
+| GOLD-01 | [Schedule and framing mathematics](REPORT.md) |
+| GOLD-02 | [Public signature fixtures, lifecycle and arithmetic](REPORT02.md) |
+| GOLD-03 | [Settlement size profile](REPORT03.md) |
+| GOLD-04 | [Native public timing and resource ceiling](REPORT04.md) |
+| GOLD-05 | [Comparative native timing](REPORT05.md) |
+| GOLD-06 | [Complete RFC9496 reference fixture suite](REPORT06.md) |
+| GOLD-07 | [Independent library and Lean CI evidence](REPORT07.md), [receipt](receipt07.json) |
+
+From repository root, run `node BIPSpace/Golditree/replay07.mjs` for archived timing statistics and finite arithmetic checks. The original schedule model is `gold01.mjs`. See each report for qualifications and limitations.
 
 Full consensus, cryptographic, application and deployment qualification remain open. No live Bitcoin or signing integration is part of this work.
