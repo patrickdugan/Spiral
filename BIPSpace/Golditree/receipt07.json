@@ -1,0 +1,269 @@
+{
+  "campaign": "GOLD-07",
+  "source": {
+    "repository": "patrickdugan/Spiral",
+    "run_id": 49395092150,
+    "run_url": "https://github.com/patrickdugan/Spiral/actions/runs/49395092150",
+    "tested_head": "a57a3308fe9611d69e56395ca471d932b154f17f",
+    "checked_out_merge": "5a53c81e0ec471c1d6c6937c1d7aba3838d11a08",
+    "base_commit": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+    "jobs": [
+      {
+        "id": 152029389881,
+        "name": "lean",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 152029390760,
+        "name": "public-vectors",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "input_blobs": {
+      "Gold02.lean": "7ecaf6446a6f7bb697e26d579901cc6910cf47e5",
+      "gold02.py": "bd911f72c58273e10de8b3ee71f120d60c6be7a8",
+      "gold03.py": "c4f1c1f0099abce5e695852b4fe1cdb67f8bed95",
+      "gold06.py": "c945a45b103f9c22eda60abd90586f3622c61cb3",
+      "independent06.mjs": "833028d77bce390fc83404a74d2dfa9b8c6f806a",
+      "package.json": "d3b75692a02ca897fd041b4f2b613986c2c4b47e",
+      "receipt06.json": "3750596ea28d0ea88481afd2606b69c70c201832"
+    },
+    "runner_image": "ubuntu-24.04 20261129.29.1",
+    "npm": "10.9.2",
+    "packages": {
+      "@noble/curves": "2.0.0",
+      "@noble/hashes": "2.0.0"
+    },
+    "npm_artifact_integrity": "not independently pinned"
+  },
+  "lean": {
+    "version": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "release_digest_check": "lean.tar.zst: OK",
+    "axiom_output": [
+      "'Golditree.activation_fixed' depends on axioms: [propext, Quot.sound]",
+      "'Golditree.grace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Golditree.single_item_bound' depends on axioms: [propext, Quot.sound]",
+      "'Golditree.partition_bound' depends on axioms: [propext, Quot.sound]",
+      "'Golditree.residue_deviation_numerator' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  "reference": {
+    "prior_conformance": {
+      "generator_vectors": 16,
+      "invalid_classes": {
+        "noncanonical": 7,
+        "negative": 7,
+        "nonsquare": 7
+      }
+    },
+    "generator_decode_encode": 16,
+    "generator_multiply_encode": 16,
+    "derivation_group_equality": 7,
+    "derivation_canonical_encoding": 7,
+    "derivation_decode_encode": 7,
+    "schnorr448_public_vectors": 2
+  },
+  "independent": {
+    "library": "@noble/curves@2.0.0",
+    "node": "v22.16.0",
+    "generator_vectors": 16,
+    "invalid_vectors": 21,
+    "derivation_vectors": 7,
+    "schnorr448_vectors": 2,
+    "bip340_vectors": 2,
+    "methods": [
+      "noble_bip340",
+      "noble_decaf448_adapter"
+    ],
+    "samples_ns": [
+      [
+        [
+          1888872,
+          1445161,
+          1381247,
+          1346886,
+          1279224,
+          1268198,
+          1256150,
+          1265525,
+          1214438,
+          1250712,
+          1353626,
+          1999096,
+          1966047,
+          1254207,
+          1175360,
+          1354757,
+          1210953,
+          1199797,
+          1145255,
+          1167688,
+          1234708,
+          1194349,
+          1145716,
+          1180097,
+          1141139,
+          1337061,
+          1166628,
+          1214479,
+          1145866,
+          1187458,
+          1108160
+        ],
+        [
+          5374131,
+          6133773,
+          5763110,
+          5025712,
+          5212211,
+          5116789,
+          4923420,
+          5049469,
+          5030329,
+          5058472,
+          5005924,
+          5190058,
+          5078812,
+          5099533,
+          5061095,
+          5027926,
+          5109868,
+          5187143,
+          5155977,
+          4954166,
+          4988537,
+          5124920,
+          4927527,
+          4910792,
+          5101396,
+          4968437,
+          4991392,
+          5098821,
+          5078191,
+          4898554,
+          5071360
+        ]
+      ],
+      [
+        [
+          1446203,
+          1526654,
+          2307606,
+          1389018,
+          1262419,
+          1314316,
+          1503057,
+          1315960,
+          1260887,
+          1284994,
+          1602196,
+          1315008,
+          1463900,
+          1261668,
+          1225204,
+          1294888,
+          1208059,
+          1227317,
+          1212535,
+          1232665,
+          1182200,
+          1214258,
+          1295049,
+          1303370,
+          1215850,
+          1237142,
+          1201880,
+          1220687,
+          1222611,
+          1231514,
+          1209150
+        ],
+        [
+          6162175,
+          5073133,
+          5063159,
+          5191620,
+          4921908,
+          5093825,
+          5133854,
+          5038792,
+          4903000,
+          5109718,
+          6802558,
+          5055927,
+          5054045,
+          5250217,
+          5236897,
+          5124971,
+          5094756,
+          4941708,
+          4986374,
+          5046374,
+          5121215,
+          5042979,
+          4907277,
+          4882429,
+          4966124,
+          5072813,
+          5139042,
+          4960856,
+          4986184,
+          5082918,
+          4989298
+        ]
+      ]
+    ]
+  },
+  "analysis": {
+    "verified_historical_theorems": 5,
+    "distinct_rfc_fixtures": 44,
+    "measured_calls": 124,
+    "quartile_definition": "sorted 31 samples, indices 7, 15, 23 (zero-based)",
+    "stats": [
+      {
+        "fixture": 1,
+        "bip340": {
+          "n": 31,
+          "min_ns": 1108160,
+          "q1_ns": 1175360,
+          "median_ns": 1234708,
+          "q3_ns": 1346886,
+          "max_ns": 1999096
+        },
+        "decaf448": {
+          "n": 31,
+          "min_ns": 4898554,
+          "q1_ns": 4991392,
+          "median_ns": 5071360,
+          "q3_ns": 5124920,
+          "max_ns": 6133773
+        },
+        "ratio_of_medians": 4.107335499567509
+      },
+      {
+        "fixture": 2,
+        "bip340": {
+          "n": 31,
+          "min_ns": 1182200,
+          "q1_ns": 1220687,
+          "median_ns": 1261668,
+          "q3_ns": 1315960,
+          "max_ns": 2307606
+        },
+        "decaf448": {
+          "n": 31,
+          "min_ns": 4882429,
+          "q1_ns": 4986184,
+          "median_ns": 5063159,
+          "q3_ns": 5124971,
+          "max_ns": 6802558
+        },
+        "ratio_of_medians": 4.013067621593002
+      }
+    ],
+    "finite_rounding_cases": 262208,
+    "finite_capacity_cases": 1001
+  }
+}

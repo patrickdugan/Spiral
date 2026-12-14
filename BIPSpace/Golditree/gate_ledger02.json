@@ -1,0 +1,69 @@
+{
+  "campaign": "GOLD-02",
+  "baseline": "63efe3af28855da9dc58b07df16870c0391a8db0",
+  "source_rfc": "https://www.rfc-editor.org/rfc/rfc9496.html#section-5",
+  "source_rfc_vectors": "https://www.rfc-editor.org/rfc/rfc9496.html#appendix-B",
+  "source_draft": "https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-schnorr448sf.md",
+  "gates": {
+    "meaning": {
+      "status": "open",
+      "evidence": "2 published Schnorr tuples, selected RFC9496 vectors and group-order fixture pass in independently authored Python reference. Full vectors and independent maintained library still needed."
+    },
+    "resources": {
+      "status": "open",
+      "evidence": "Exact incremental fee rounding, conditional fixed-base witness profiles; production verifier timing outstanding."
+    },
+    "authority": {
+      "status": "open",
+      "evidence": "Four-slot two-client abstract lifecycle fully explored; durable atomic ledger and authorized terminal retirement are assumptions."
+    },
+    "usefulness": {
+      "status": "open",
+      "evidence": "Fee sensitivity only; complete application workload missing."
+    },
+    "composition": {
+      "status": "open",
+      "evidence": "Resource requirement matrix; no native integration."
+    },
+    "deployment": {
+      "status": "open",
+      "evidence": "Stage 1 proposal pinned, Stage 2 only roadmap; no activation or wallet adoption demonstrated."
+    }
+  },
+  "milestones": [
+    {
+      "layer": "consensus",
+      "milestone": "Stage 1 draft bundle",
+      "status": "announced",
+      "evidence": "immutable six-draft snapshot"
+    },
+    {
+      "layer": "consensus",
+      "milestone": "Stage 1 mainnet activation",
+      "status": "unestablished",
+      "evidence": "mainnet startheight TBD in draft"
+    },
+    {
+      "layer": "consensus",
+      "milestone": "Stage 2 Hashgrind",
+      "status": "roadmap",
+      "evidence": "no frozen Stage 2 algorithms in baseline"
+    },
+    {
+      "layer": "wallet",
+      "milestone": "P2ST address and signing utility drafts",
+      "status": "announced",
+      "evidence": "two pinned wallet drafts"
+    },
+    {
+      "layer": "wallet",
+      "milestone": "independent adoption or production support",
+      "status": "unestablished",
+      "evidence": "not measured"
+    }
+  ],
+  "lean": {
+    "status": "draft_uncompiled",
+    "reason": "No lean/lake/elan on PATH or in searched installation paths; container DNS lookup for GitHub failed."
+  }
+}

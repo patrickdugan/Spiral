@@ -1,0 +1,180 @@
+{
+  "conformance": {
+    "generator_vectors": 16,
+    "invalid_classes": {
+      "noncanonical": 7,
+      "negative": 7,
+      "nonsquare": 7
+    }
+  },
+  "resource_profiles": {
+    "stripped_bytes": 94,
+    "taproot_key_path": {
+      "witness_bytes": 66,
+      "weight": 444,
+      "vbytes": 111
+    },
+    "depth_cases": 65,
+    "selected_rows": [
+      {
+        "depth": 0,
+        "taproot_script": {
+          "witness_bytes": 135,
+          "weight": 513,
+          "vbytes": 129
+        },
+        "p2st_256": {
+          "witness_bytes": 102,
+          "weight": 480,
+          "vbytes": 120
+        },
+        "p2st_448": {
+          "witness_bytes": 174,
+          "weight": 552,
+          "vbytes": 138
+        }
+      },
+      {
+        "depth": 1,
+        "taproot_script": {
+          "witness_bytes": 167,
+          "weight": 545,
+          "vbytes": 137
+        },
+        "p2st_256": {
+          "witness_bytes": 134,
+          "weight": 512,
+          "vbytes": 128
+        },
+        "p2st_448": {
+          "witness_bytes": 206,
+          "weight": 584,
+          "vbytes": 146
+        }
+      },
+      {
+        "depth": 6,
+        "taproot_script": {
+          "witness_bytes": 327,
+          "weight": 705,
+          "vbytes": 177
+        },
+        "p2st_256": {
+          "witness_bytes": 294,
+          "weight": 672,
+          "vbytes": 168
+        },
+        "p2st_448": {
+          "witness_bytes": 366,
+          "weight": 744,
+          "vbytes": 186
+        }
+      },
+      {
+        "depth": 7,
+        "taproot_script": {
+          "witness_bytes": 361,
+          "weight": 739,
+          "vbytes": 185
+        },
+        "p2st_256": {
+          "witness_bytes": 326,
+          "weight": 704,
+          "vbytes": 176
+        },
+        "p2st_448": {
+          "witness_bytes": 398,
+          "weight": 776,
+          "vbytes": 194
+        }
+      },
+      {
+        "depth": 8,
+        "taproot_script": {
+          "witness_bytes": 393,
+          "weight": 771,
+          "vbytes": 193
+        },
+        "p2st_256": {
+          "witness_bytes": 360,
+          "weight": 738,
+          "vbytes": 185
+        },
+        "p2st_448": {
+          "witness_bytes": 432,
+          "weight": 810,
+          "vbytes": 203
+        }
+      },
+      {
+        "depth": 16,
+        "taproot_script": {
+          "witness_bytes": 649,
+          "weight": 1027,
+          "vbytes": 257
+        },
+        "p2st_256": {
+          "witness_bytes": 616,
+          "weight": 994,
+          "vbytes": 249
+        },
+        "p2st_448": {
+          "witness_bytes": 688,
+          "weight": 1066,
+          "vbytes": 267
+        }
+      },
+      {
+        "depth": 64,
+        "taproot_script": {
+          "witness_bytes": 2185,
+          "weight": 2563,
+          "vbytes": 641
+        },
+        "p2st_256": {
+          "witness_bytes": 2152,
+          "weight": 2530,
+          "vbytes": 633
+        },
+        "p2st_448": {
+          "witness_bytes": 2224,
+          "weight": 2602,
+          "vbytes": 651
+        }
+      }
+    ]
+  },
+  "reference_benchmark": {
+    "runtime": "3.13.5",
+    "platform": "Linux x86_64",
+    "implementation": "GOLD-02 affine Python reference",
+    "samples": [
+      {
+        "fixture": 1,
+        "samples_ns": [
+          79884219,
+          79972622,
+          79718861,
+          84774783,
+          79308046,
+          79833753,
+          79235067
+        ],
+        "median_ns": 79833753
+      },
+      {
+        "fixture": 2,
+        "samples_ns": [
+          81172018,
+          79827825,
+          79309659,
+          79517971,
+          79802036,
+          79797779,
+          79544521
+        ],
+        "median_ns": 79797779
+      }
+    ]
+  }
+}

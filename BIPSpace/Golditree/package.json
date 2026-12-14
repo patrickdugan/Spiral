@@ -1,0 +1,9 @@
+{
+  "name": "spiral-golditree-research",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@noble/curves": "2.0.0",
+    "@noble/hashes": "2.0.0"
+  }
+}

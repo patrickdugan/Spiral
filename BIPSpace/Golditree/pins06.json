@@ -1,0 +1,43 @@
+{
+  "campaign": "GOLD-06",
+  "parent": "e02758dfdf4c744011bbf78dc1e6b6ffe82c45bb",
+  "rfc9496": "https://www.rfc-editor.org/rfc/rfc9496.html#appendix-B",
+  "prior_blobs": {
+    "gold02.py": "bd911f72c58273e10de8b3ee71f120d60c6be7a8",
+    "gold03.py": "c4f1c1f0099abce5e695852b4fe1cdb67f8bed95",
+    "Gold02.lean": "7ecaf6446a6f7bb697e26d579901cc6910cf47e5"
+  },
+  "independent_libraries": {
+    "@noble/curves": {
+      "version": "2.0.0",
+      "repository": "paulmillr/noble-curves",
+      "source_commit": "24d3110a07601654d9fcfa1791029e4f05b783b9",
+      "source_blobs": {
+        "src/ed448.ts": "b9297098947894e0c5b80172095510dd76261c8a",
+        "src/abstract/edwards.ts": "5aefa5dc15a0eaedf5ef8a7c7bcb7789167353b4",
+        "src/secp256k1.ts": "383412ff080068f7ddd29067aa6cceba150c6c8c",
+        "package.json": "5f33fdd2e0987780558daa4ee4861c16f1af35fc"
+      }
+    },
+    "@noble/hashes": {
+      "version": "2.0.0",
+      "repository": "paulmillr/noble-hashes",
+      "source_commit": "8c3a3bcc3a0eb2a2685b933a26f86a3a94ea0d25"
+    }
+  },
+  "lean": {
+    "version": "v4.34.1",
+    "source_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "linux_x86_64_release_url": "https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst",
+    "release_asset_sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4",
+    "size_bytes": 580432872
+  },
+  "status": {
+    "reference_rfc_B1_B2_B3": "PASS",
+    "independent_runner_syntax": "PASS",
+    "independent_library_execution": "BLOCKED_ERR_MODULE_NOT_FOUND",
+    "native_maintained_library_calibration": "OPEN",
+    "lean_kernel": "BLOCKED_NO_LOCAL_TOOLCHAIN",
+    "npm_package_integrity": "UNVERIFIED"
+  }
+}

@@ -1,0 +1,48 @@
+name: Golditree native public qualification
+
+on:
+  pull_request:
+    paths:
+      - 'BIPSpace/Golditree/native08/**'
+      - 'BIPSpace/Golditree/gold02.py'
+      - 'BIPSpace/Golditree/gold03.py'
+      - 'BIPSpace/Golditree/gold06.py'
+      - '.github/workflows/golditree-native-qualification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-public-fixtures:
+    name: Native public fixtures (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: BIPSpace/Golditree/native08
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Public fixtures and toolchain
+        run: |
+          python3 fixtures.py > public-fixtures.txt
+          echo '609b1026a5ad835c7fc62ad0d3ef4b72e1ce5ff1d0df7386c1454d8c50765afe  public-fixtures.txt' | sha256sum --check
+          rustup toolchain install 1.88.0 --profile minimal
+          rustc +1.88.0 -Vv
+          cc --version
+          lscpu
+      - name: Verify locked native library build
+        run: |
+          echo '23da6f01522fa99d2713e56e86587991ca0c4cf858c930deb6cdbc1c6e2e7445  Cargo.lock' | sha256sum --check
+          cat Cargo.lock
+          cargo +1.88.0 tree --locked
+          cargo +1.88.0 build --release --locked
+          git diff --exit-code -- Cargo.lock
+      - name: Fixed public conformance and benchmark
+        run: ./target/release/golditree-native08

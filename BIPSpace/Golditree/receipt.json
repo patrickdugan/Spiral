@@ -1,0 +1,136 @@
+{
+  "experiment": "GOLD-01",
+  "model_version": 1,
+  "checks": 51222,
+  "activation": {
+    "retarget_blocks": 2016,
+    "threshold": 1916,
+    "threshold_percent": 95.03968253968254,
+    "signal_periods": 13,
+    "activation_offset_blocks": 52416,
+    "grace_blocks_min": 26208,
+    "grace_blocks_max": 50400,
+    "threshold_patterns": 8192,
+    "first_period_count_cases": 2017,
+    "activated": 8191,
+    "failed": 1,
+    "grace_period_histogram": {
+      "13": 1,
+      "14": 2,
+      "15": 4,
+      "16": 8,
+      "17": 16,
+      "18": 32,
+      "19": 64,
+      "20": 128,
+      "21": 256,
+      "22": 512,
+      "23": 1024,
+      "24": 2048,
+      "25": 4096
+    }
+  },
+  "payload_rows": [
+    {
+      "payload_bytes": 64,
+      "min_item_count": 1,
+      "largest_item_first_prefix_bytes": 1,
+      "min_prefix_bytes": 1,
+      "items_at_min_prefix": 1,
+      "min_framed_payload_bytes": 65,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 65,
+      "min_item_count": 1,
+      "largest_item_first_prefix_bytes": 1,
+      "min_prefix_bytes": 1,
+      "items_at_min_prefix": 1,
+      "min_framed_payload_bytes": 66,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 112,
+      "min_item_count": 1,
+      "largest_item_first_prefix_bytes": 1,
+      "min_prefix_bytes": 1,
+      "items_at_min_prefix": 1,
+      "min_framed_payload_bytes": 113,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 113,
+      "min_item_count": 1,
+      "largest_item_first_prefix_bytes": 1,
+      "min_prefix_bytes": 1,
+      "items_at_min_prefix": 1,
+      "min_framed_payload_bytes": 114,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 293,
+      "min_item_count": 1,
+      "largest_item_first_prefix_bytes": 3,
+      "min_prefix_bytes": 2,
+      "items_at_min_prefix": 2,
+      "min_framed_payload_bytes": 295,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 338,
+      "min_item_count": 1,
+      "largest_item_first_prefix_bytes": 3,
+      "min_prefix_bytes": 2,
+      "items_at_min_prefix": 2,
+      "min_framed_payload_bytes": 340,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 2000,
+      "min_item_count": 4,
+      "largest_item_first_prefix_bytes": 12,
+      "min_prefix_bytes": 8,
+      "items_at_min_prefix": 8,
+      "min_framed_payload_bytes": 2008,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 2048,
+      "min_item_count": 4,
+      "largest_item_first_prefix_bytes": 12,
+      "min_prefix_bytes": 9,
+      "items_at_min_prefix": 9,
+      "min_framed_payload_bytes": 2057,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 5000,
+      "min_item_count": 10,
+      "largest_item_first_prefix_bytes": 30,
+      "min_prefix_bytes": 20,
+      "items_at_min_prefix": 20,
+      "min_framed_payload_bytes": 5020,
+      "count_field_if_standalone": 1
+    },
+    {
+      "payload_bytes": 5120,
+      "min_item_count": 10,
+      "largest_item_first_prefix_bytes": 30,
+      "min_prefix_bytes": 21,
+      "items_at_min_prefix": 21,
+      "min_framed_payload_bytes": 5141,
+      "count_field_if_standalone": 1
+    }
+  ],
+  "ideal_uniform_reduction": {
+    "group_order_decimal": "181709681073901722637330951972001133588410340171829515070372549795146003961539585716195755291692375963310293709091662304773755859649779",
+    "draw_bits": 896,
+    "remainder": "147668628621171957057112387621969195182055809201420682994801573049888069728093190823333659396398114406917008656190971581810051687095136",
+    "tv_numerator": "5026795532515986510338463598054621781097853654922885757834607752615019453959905714067580751862718007243569432397251385241977636606609581346139068332681119605339656535496558891649582814499514877992117581650026508244374502535010503902515185833623299967285621992899516448",
+    "tv_denominator": "95996230765748175548276809692076497643992828700697218523786418300511698839127979034599367264381671513644199001921820863952722012806675801843985148172861124616416302743959831444056902237586983108657190183146106866171068441097493148877490264052008481906509339585212647215227394827217227041307593576855108552473159188280088952974889597107866724719357067554671985237108057238332745372892071760563549444767744",
+    "strict_upper_power_of_two_exponent": 452,
+    "lower_power_of_two_exponent": 453
+  },
+  "signature_payload_difference_bytes": 48,
+  "signature_plus_explicit_pubkey_payload_difference_bytes": 72
+}

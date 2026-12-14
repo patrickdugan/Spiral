@@ -1,0 +1,16 @@
+{
+  "prior_conformance": {
+    "generator_vectors": 16,
+    "invalid_classes": {
+      "noncanonical": 7,
+      "negative": 7,
+      "nonsquare": 7
+    }
+  },
+  "generator_decode_encode": 16,
+  "generator_multiply_encode": 16,
+  "derivation_group_equality": 7,
+  "derivation_canonical_encoding": 7,
+  "derivation_decode_encode": 7,
+  "schnorr448_public_vectors": 2
+}
