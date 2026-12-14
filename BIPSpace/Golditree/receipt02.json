@@ -1,0 +1,54 @@
+{
+  "rfc9496_multiples": 5,
+  "rfc9496_invalid_encodings": 3,
+  "group_order_check": 1,
+  "schnorr448_public_vectors": 2,
+  "small_residue_pairs": 8192,
+  "fee_rounding": [
+    {
+      "delta_wu": 48,
+      "delta_vbytes_min": 12,
+      "delta_vbytes_max": 12,
+      "fee_delta_sat_at_10_sat_vb": [
+        120,
+        120
+      ]
+    },
+    {
+      "delta_wu": 72,
+      "delta_vbytes_min": 18,
+      "delta_vbytes_max": 18,
+      "fee_delta_sat_at_10_sat_vb": [
+        180,
+        180
+      ]
+    },
+    {
+      "delta_wu": 1943,
+      "delta_vbytes_min": 485,
+      "delta_vbytes_max": 486,
+      "fee_delta_sat_at_10_sat_vb": [
+        4850,
+        4860
+      ]
+    },
+    {
+      "delta_wu": 1992,
+      "delta_vbytes_min": 498,
+      "delta_vbytes_max": 498,
+      "fee_delta_sat_at_10_sat_vb": [
+        4980,
+        4980
+      ]
+    },
+    {
+      "delta_wu": 4955,
+      "delta_vbytes_min": 1238,
+      "delta_vbytes_max": 1239,
+      "fee_delta_sat_at_10_sat_vb": [
+        12380,
+        12390
+      ]
+    }
+  ]
+}

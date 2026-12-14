@@ -1,0 +1,10 @@
+{
+  "slots": 4,
+  "clients": 2,
+  "reachable_states": 486,
+  "transitions": 1701,
+  "assertions": 21330,
+  "retired_states": 81,
+  "exhausted_active_states": 128,
+  "crash_transitions": 432
+}
