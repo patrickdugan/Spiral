@@ -31,6 +31,8 @@ jobs:
           cat /tmp/gold06-replay.json
       - name: Historical evidence replay
         run: node replay07.mjs
+      - name: Cross-hardware receipt replay
+        run: node replay10.mjs
       - name: Independent public fixture replay
         run: |
           npm install --ignore-scripts --no-audit --no-fund --package-lock=false

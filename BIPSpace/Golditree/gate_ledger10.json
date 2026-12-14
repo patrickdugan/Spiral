@@ -1,0 +1,67 @@
+{
+  "campaign": "GOLD-10",
+  "baseline": "f0a434df688dda169b894e5f37ddb7bd65920ae7",
+  "spiral_parent": "9daa9a6749164713f57774dda05a50125ea92c33",
+  "full_gates": {
+    "meaning": {
+      "status": "open",
+      "qualified": [
+        "RFC9496 Appendix B public known answers in independent reference paths",
+        "two published positive Schnorr448 signatures"
+      ],
+      "remaining": "Full consensus semantics and independent node correspondence."
+    },
+    "resources": {
+      "status": "open",
+      "qualified": [
+        "fixed-profile serialization and abstract rounding theorems",
+        "locked public native timing replication on Intel and AMD x86_64"
+      ],
+      "remaining": "Arm64 replay, representative production validation cost and complete application measurements."
+    },
+    "authority": {
+      "status": "open",
+      "qualified": [
+        "finite ideal durable-reservation lifecycle"
+      ],
+      "remaining": "Operational recovery, persistence, authorization and migration qualification."
+    },
+    "usefulness": {
+      "status": "open",
+      "qualified": [
+        "conditional ordinary settlement size comparison"
+      ],
+      "remaining": "Executed application with measured alternative."
+    },
+    "composition": {
+      "status": "open",
+      "qualified": [
+        "abstract necessary resource ceilings"
+      ],
+      "remaining": "Complete protocol composition qualification."
+    },
+    "deployment": {
+      "status": "open",
+      "qualified": [
+        "fixed-history activation arithmetic",
+        "nine kernel-verified arithmetic declarations"
+      ],
+      "remaining": "Independent consensus enforcement, adoption and activation evidence."
+    }
+  },
+  "ci": {
+    "locked_native": {
+      "status": "pass",
+      "run_id": 49399108007
+    },
+    "public_lean": {
+      "status": "pass",
+      "run_id": 49399107896
+    },
+    "arm64": {
+      "status": "planned_in_workflow",
+      "runner": "ubuntu-24.04-arm"
+    }
+  },
+  "scope": "Fixed public known answers, ordinary positive verification timing and abstract arithmetic. No production consensus charge recommendation."
+}
