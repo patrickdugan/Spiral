@@ -1,0 +1,23 @@
+{
+  "observed": "2026-12-14",
+  "upstream_repository": "BP-WG/bips",
+  "upstream_commit": "f0a434df688dda169b894e5f37ddb7bd65920ae7",
+  "upstream_blobs": {
+    "bip-p2st.md": "5f412b64d35577e147677c2e73e39986556f98c4",
+    "bip-golditree.md": "669c87d0a9da1c4b1f1fd84786d8416bd8ede51c",
+    "bip-leafscript.md": "b951490480902225a865b700b78fc67902bfc650",
+    "bip-schnorr448sf.md": "f0986d9d1f83e722cb301fcee5c70125d835bca6",
+    "bip-schnorr448util.md": "3184cfc71e8fcdf87014d2abdae614371c491350",
+    "bip-p2staddr.md": "e363cf88ef552163d92e30ba3ca22bc9941fec6e"
+  },
+  "bip8": {
+    "repository": "bitcoin/bips",
+    "commit": "b34d9f751791d4feb22feff4f2ed00bcac83961b",
+    "path": "bip-0008.mediawiki",
+    "blob": "91379f039894fe16182c66de588565f3bad678ed"
+  },
+  "spiral_base": "c22156ebe1401a40f8e3e1ac1801d1ff4dc6b861",
+  "announcement": "https://mirror.b10c.me/lists/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn%40googlegroups.com/",
+  "live_tracking": "https://github.com/BP-WG/bips/pull/1",
+  "scope": "All six blobs retrieved at the immutable upstream commit. Exact mathematical review limited to P2ST size parameters, LeafScript signature sizes, BIP8 schedule and Schnorr448SF reduction; other drafts pinned for later review."
+}
