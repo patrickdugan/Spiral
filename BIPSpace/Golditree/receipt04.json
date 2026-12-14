@@ -1,0 +1,194 @@
+{
+  "campaign": "GOLD-04",
+  "platform": "Linux x86_64",
+  "python": "3.13.5",
+  "native": {
+    "group_order_fixture": true,
+    "public_signature_vectors": 2,
+    "samples_ns": [
+      [
+        2772753,
+        2744040,
+        2774215,
+        2739893,
+        2729818,
+        2863059,
+        2777400,
+        2758001,
+        2694925,
+        2735316,
+        2717169,
+        2693403,
+        2716968,
+        2728586,
+        3006596,
+        2735306,
+        2714395,
+        2711300,
+        3033757,
+        2799243,
+        2713554
+      ],
+      [
+        2728015,
+        2711229,
+        2677789,
+        2705361,
+        2782077,
+        2773844,
+        2718791,
+        2701375,
+        2696117,
+        2690929,
+        2708045,
+        2693854,
+        2718451,
+        2759002,
+        2700693,
+        2710809,
+        2716087,
+        2690839,
+        2712342,
+        2722116,
+        2680964
+      ]
+    ]
+  },
+  "python_samples_ns": [
+    [
+      90835386,
+      94097908,
+      90370902,
+      93677682,
+      90593499,
+      93457220,
+      98523360,
+      99307725,
+      99286244,
+      97334272,
+      97791367,
+      100749079,
+      95550368,
+      97224857,
+      95085817,
+      92139376,
+      93611510,
+      92656527,
+      93373690,
+      94443877,
+      95676048
+    ],
+    [
+      98407973,
+      97099838,
+      95941908,
+      92042600,
+      96363226,
+      98555486,
+      99086037,
+      93301822,
+      96128341,
+      96644139,
+      96862790,
+      96788237,
+      95617890,
+      95052856,
+      97266500,
+      94221501,
+      97248663,
+      98095031,
+      98690701,
+      95801828,
+      102480034
+    ]
+  ],
+  "median_ns": {
+    "native": [
+      2735316,
+      2710809
+    ],
+    "python": [
+      94443877,
+      96788237
+    ]
+  },
+  "prior_conformance": {
+    "generator_vectors": 16,
+    "invalid_classes": {
+      "noncanonical": 7,
+      "negative": 7,
+      "nonsquare": 7
+    }
+  },
+  "capacity": {
+    "script_cap_bytes": 10000,
+    "initial_argument_item_cap_bytes": 520,
+    "initial_argument_count_cap": 1000,
+    "reserved_slot_cases": 1001,
+    "selected_capacity_rows": [
+      {
+        "other_arguments": 0,
+        "raw_payload_ceiling_bytes": 520000
+      },
+      {
+        "other_arguments": 1,
+        "raw_payload_ceiling_bytes": 519480
+      },
+      {
+        "other_arguments": 2,
+        "raw_payload_ceiling_bytes": 518960
+      },
+      {
+        "other_arguments": 8,
+        "raw_payload_ceiling_bytes": 515840
+      },
+      {
+        "other_arguments": 16,
+        "raw_payload_ceiling_bytes": 511680
+      },
+      {
+        "other_arguments": 64,
+        "raw_payload_ceiling_bytes": 486720
+      },
+      {
+        "other_arguments": 128,
+        "raw_payload_ceiling_bytes": 453440
+      },
+      {
+        "other_arguments": 256,
+        "raw_payload_ceiling_bytes": 386880
+      },
+      {
+        "other_arguments": 999,
+        "raw_payload_ceiling_bytes": 520
+      },
+      {
+        "other_arguments": 1000,
+        "raw_payload_ceiling_bytes": 0
+      }
+    ],
+    "source_reported_profiles": [
+      {
+        "profile": "four-row trace script",
+        "quantity": "script",
+        "bytes": 296,
+        "limit_bytes": 10000,
+        "passes_necessary_size_condition": true
+      },
+      {
+        "profile": "reported no-CAT permutation script",
+        "quantity": "script",
+        "bytes": 572228,
+        "limit_bytes": 10000,
+        "passes_necessary_size_condition": false
+      },
+      {
+        "profile": "illustrative 1.1 MB wrapped proof",
+        "quantity": "initial payload",
+        "bytes": 1100000,
+        "limit_bytes": 520000,
+        "passes_necessary_size_condition": false
+      }
+    ]
+  }
+}
