@@ -21,7 +21,7 @@
 \definecolor{shade}{HTML}{EAF3F2}
 \hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
   pdftitle={Mathematical bounds and conjectures in the SHRINCS security proof},
-  pdfsubject={A review of chosen-message unforgeability and its assumptions in the SHRINCS research drafts},
+  pdfsubject={A review of chosen-message unforgeability and its assumptions in the SHRINCS research drafts, with signer-state tests},
   pdfauthor={OpenAI},pdfkeywords={SHRINCS, FXMSS, quantum random oracle model, hash-based signatures, EU-CMA}}
 \IfFileExists{shrincs-margins.pdf}{
   \pagestyle{empty}
@@ -30,7 +30,7 @@
   \pagestyle{fancy}\fancyhf{}
   \fancyhead[L]{\sffamily\small\bfseries\color{accent}SHRINCS}
   \fancyhead[R]{\sffamily\small\color{subtle}Post-quantum signatures}
-  \fancyfoot[L]{\sffamily\small\color{subtle}Mathematical review\quad 20 December 2026}
+  \fancyfoot[L]{\sffamily\small\color{subtle}Mathematical review and signer-state tests\quad 20 December 2026}
   \fancyfoot[R]{\sffamily\color{accent}\bfseries\thepage}
   \renewcommand{\footrulewidth}{0.4pt}
 }
@@ -80,7 +80,7 @@
 \vspace{4pt}
 
 \tagline{ABSTRACT}\quad
-The SHRINCS security analysis bounds the probability that an adversary can sign a fresh message after requesting signatures on messages of its choice. The analysis has two stages. A reduction expresses that probability in terms of properties of the underlying hash functions. A numerical evaluation then assigns bounds to those properties. The distinction matters because the full reduction assumes one explicit conjecture, while the principal numerical estimates rely on three. For both example trees, the draft reports that the full bound reaches one at about \(2^{121.47}\) classical or \(2^{58.0}\) quantum hash queries. These figures describe the reach of a conditional proof. They give no estimate of actual forgery cost.\par
+The SHRINCS security analysis bounds the probability that an adversary can sign a fresh message after requesting signatures on messages of its choice. The analysis has two stages. A reduction expresses that probability in terms of properties of the underlying hash functions. A numerical evaluation then assigns bounds to those properties. The distinction matters because the full reduction assumes one explicit conjecture, while the principal numerical estimates rely on three. For both example trees, the draft reports that the full bound reaches one at about \(2^{121.47}\) classical or \(2^{58.0}\) quantum hash queries. These figures describe the reach of a conditional proof. They give no estimate of actual forgery cost. In a separate experiment with the reference signer, all 128 signatures from concurrent callers verified with no repeated positions per key. We also tested six process crashes and two static backup restores.\par
 
 \sub{1\quad Two ways to sign under one public key}
 SHRINCS combines two hash-based signature schemes. The stateful path, flexible XMSS (FXMSS), uses a fresh WOTS+C one-time key for each signature. The stateless path uses SLH-DSA with a project-specific parameter set. Either path can produce a valid signature. If the signer loses track of which one-time keys it has used, the specification requires it to use only the stateless path \src{2}{Overview and On Managing State}.
@@ -266,7 +266,7 @@ Stateful & UXMSS-256 &122.75&\(-114.2\)&59.2&\(-101.3\)\\
 At \(\xm\) the inequality says only that a probability is at most one. The table gives neither an achievable success probability nor an estimate of hardware cost. The specification separately states design targets of 128 classical bits and 64 quantum bits \src{2}{Abstract}.
 
 
-\secstart{7}{The December refinement}
+\secstart{7}{Distinct inputs and signer state}
 The November proof counts earlier calls when bounding the effect of reprogramming the stateful message oracle. In the 8 December note, Kudinov observes that every stateful message-hash input includes the signing leaf's identifier. Using each leaf only once makes those inputs pairwise distinct \src{5}{Corollary 4 and Remark 10}.
 
 Let \(r_0,r_1\) be the probabilities that the reduction outputs one in the two oracle experiments of the note. Suppose a halting reduction forwards at most \(q\) queries, makes at most \(R\) genuine reprogramming calls on distinct inputs, and obeys the note's padding and final verification conditions. With \(N_R\) possible randomizers, the note gives
@@ -276,18 +276,91 @@ Let \(r_0,r_1\) be the probabilities that the reduction outputs one in the two o
 \end{equation}
 For the stateful example \(R=L\) and \(N_R=2^{128}\). The new expressions depend on \(Lq\), so the term \(L(L-1)/2\) in the November count \(S\) disappears from this particular step. The change concerns the simulation of distinct inputs. Section~6 retains the November figures as published.
 
+\sub{What the signer must preserve}
+A leaf identifier stays distinct only if the signer remembers which positions it has used. The BIP 363 reference implementation takes the next position as an argument and delegates storage to its caller \source{7}. We tested a caller written for this study against the state rules of \source{2}. It uses the unmodified reference implementation for key generation, signing and verification, with fresh disposable keys.
+
+Two callers can request signatures at the same time. The fixture serializes their work with a Linux file lock held across the counter update and the entire signing call. Write \(j\) for the next unused position and \(L\) for capacity. For a stateful call, the required order is
+\begin{equation}
+ \operatorname{commit}\bigl(\operatorname{next}(j)\bigr)
+ \ \prec\ \operatorname{sign}(j)\ \prec\ \operatorname{deliver},
+ \qquad
+ \operatorname{next}(j)=
+ \begin{cases}
+    j+1 & j+1<L,\\
+    \mathrm{exhausted} & j+1=L .
+ \end{cases}
+\end{equation}
+A committed reservation remains spent even if the process dies without returning a signature. Losing a position in this way reduces the remaining capacity. It preserves the one-use rule needed by the proof.
+
+\sub{How the experiment observes that order}
+The fixture uses a SQLite rollback journal with full synchronization on a single Linux host. Before calling the signer, a separate connection reads back the committed successor or exhaustion marker. We also record the start and end of each concurrent signing call using a monotonic clock. The test checks the position encoded in the verified signature against the position selected for its counter.
+
+The experiments use small trees to reach exhaustion. The bounds in Section~6 retain the original parameters.
+\note{Two complete runs with fresh keys on Python 3.12.14 and SQLite 3.53.1 produced identical JSON reports. Both runs checked the reference file against its pinned SHA-256 digest \source{8}.}
+
+\secstart{8}{Concurrent requests and crashes}
+\lead{All 128 signatures verified.} Each of four trials used a separate key with 32 positions. Eight callers synchronized at a barrier before each of four rounds. In every trial at least one caller encountered a held lock. No measured signing intervals overlapped, and no position appeared twice under the same key.
+
+\sub{Concurrent callers under one key}
+{\tablefont\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}Y l r r r@{}}
+\toprule
+\thd{Tree and depth} &\thd{Callers} &\thd{Verified}&\thd{Distinct positions}&\thd{Overlaps}\\
+\midrule
+BXMSS, depth 5 & 8 threads & 32/32 & 32 & 0\\
+BXMSS, depth 5 & 8 processes & 32/32 & 32 & 0\\
+UXMSS, depth 31 & 8 threads & 32/32 & 32 & 0\\
+UXMSS, depth 31 & 8 processes & 32/32 & 32 & 0\\
+\bottomrule
+\end{tabularx}\par}
+\note{A position is an index and height within a single tree. The test checked that the signing order matched counters 0 through 31 and that the store recorded exhaustion for each key \source{8}.}
+
+\lead{One position left.} In a separate trial, two processes requested signatures on a depth-1 balanced tree after the first of its two positions had been used. One process used the last position. The other received a stateless signature. Both signatures verified and the exhaustion marker remained in the store.
+
+\sub{Six forced stops and six verified retries}
+A parent process waited for a worker to signal each checkpoint, then terminated it with \textsf{SIGKILL}. After confirming process death, the parent reopened the store and started a new worker to retry the same message. These six tests ran in sequence on one depth-9 unbalanced tree with ten positions.
+
+{\tablefont\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\thd{Checkpoint at termination} &\thd{Slot}&\thd{Next on disk}&\thd{Retry used}\\
+\midrule
+Update staged, before commit & 0 & 0 & 0\\
+Commit complete, before signing & 1 & 2 & 2\\
+Inside the signer, entering FXMSS & 3 & 4 & 4\\
+Signature computed, before return & 5 & 6 & 6\\
+Result delivered to parent & 7 & 8 & 8\\
+Exhaustion committed, before signing & 9 & Exhausted & Stateless\\
+\bottomrule
+\end{tabularx}\par}
+\note{Slots start at zero. The first worker died before it entered the signing routine, so its uncommitted reservation of slot 0 could safely roll back. All committed reservations survived process termination.}
+
+The delivery case distinguishes one-time use from exactly-once delivery. The parent received and verified a signature from slot 7. Retrying that same message produced another valid signature from slot 8. An application that needs to suppress duplicate responses must handle that separately.
+
+\secstart{9}{Backup recovery and limits}
+The static backup contained a 48-byte seed and a two-byte tree descriptor. After saving it, the original signer used two of four positions. We restored twice in fresh processes. Each recovery passed \textsf{None} as the counter and produced a 5,777-byte stateless signature that verified under the original public key \source{8}.
+
+With the old database present, the next position stayed at 2. With the database absent, recovery created no new counter. Both restores used only the stateless path, even though the original tree had unused positions.
+
+\sub{Storage failures and scope}
+The live signer aborted before signing in three cases. SQLite denied a commit, the stored public key differed, or the database was missing. After the denied commit rolled back, the retry used the still-unused slot 0 and verified.
+
+These checks cover cooperating callers and process death on one host. They do not test power loss, tampering, separate devices or disk rollback. SQLite alone cannot provide the rollback resistance required in practice \source{7}.
+
 \sub{Conclusion}
-The three conjectures play different logical roles. Counter completeness is a premise of the full unforgeability theorem. The collection conjecture justifies one way of counting queries. The multi-target SM-DSPR conjecture supplies a numerical value for a term that the theorem leaves symbolic. The December refinement of the simulation bound leaves all three premises in place for the cited numerical result. Applying any of the numerical conclusions to a signer also presupposes the hash model and correct one-time state management.
+The full theorem assumes counter completeness. Its main numerical estimates also use the collection and multi-target SM-DSPR conjectures. The experiments check a separate premise. The fixture preserved one-time use in the observed runs and kept recovered keys on the stateless path. These observations neither settle the conjectures nor certify a production wallet.
 
 \sub{Sources and versions}
-{\fontsize{9.95}{12.7}\selectfont\setlength{\parskip}{5pt}
+{\fontsize{9.95}{12.7}\selectfont\setlength{\parskip}{4.2pt}
 \paperref{1}{Mikhail Kudinov. \analysislink{SHRINCS-Security-Analysis.pdf}{\emph{SHRINCS: Shrunken SPHINCS+\,---\,Security analysis}}. Draft, 18 November 2026. Especially pp.~28--31, 38, 41--48, 75--86 and 117--120.}
 \paperref{2}{conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Jonas Nick and remix7531. \biplink{\emph{SHRINCS: A Compact Hash-Based Signature Scheme}}. Draft BIP 363, v0.2.0, revision \textsf{72c56c1}, 18~Dec.~2026.}
 \paperref{3}{Mikhail Kudinov. \analysislink{Undetectability.pdf}{\emph{A quadratic quantum bound for multi-target undetectability of tweakable hash functions}}. Draft, 18 November 2026, pp.~12--13.}
 \paperref{4}{Mikhail Kudinov. \analysislink{ITSR-Classical.pdf}{\emph{Interleaved target subset resilience without reprogramming --- classical bounds with exact constants}}. Draft, 18 November 2026, Theorem 2, p.~9.}
 \paperref{5}{Mikhail Kudinov. \analysislink{Reprogramming-Techniques.pdf}{\emph{Note on reprogramming techniques with application to hash-based signatures}}. Draft, 8 December 2026, pp.~26--28.}
 \paperref{6}{Mikhail Kudinov. \analysislink{README.md}{\emph{SHRINCS Security Analysis}}. Repository overview, review status and license. References [1] and [3]--[6] use repository revision \textsf{1507370}, 8~Dec.~2026.}
+\paperref{7}{SHRINCS contributors. \href{https://github.com/SHRINCS/shrincs-bip/blob/72c56c18557e030ac49fe7ade8ba054685540d03/impl/shrincs.py}{\emph{Python reference implementation}} and \href{https://github.com/SHRINCS/shrincs-bip/blob/72c56c18557e030ac49fe7ade8ba054685540d03/docs/state.md}{\emph{State Management Guide}}. Same revision as [2]. See also \src{2}{On Managing State}.}
+\paperref{8}{Spiral. \href{https://github.com/patrickdugan/Spiral/tree/3a5a3beb99c7e511b9c9e9d819f76018274ea007/SHRINCS/state-tests}{\emph{SHRINCS signer-state tests}} and \href{https://github.com/patrickdugan/Spiral/blob/3a5a3beb99c7e511b9c9e9d819f76018274ea007/SHRINCS/state-tests/results.json}{\emph{recorded results}}. Revision \textsf{3a5a3be}. Reproduce from the SHRINCS directory with \textsf{python3 -B state-tests/run.py}.}
 }
-\note{Equations and tables adapt Kudinov's drafts under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. This review regroups terms, changes notation and numbering, and condenses the numerical tables. Linked titles open the cited revisions.}
+\note{Sections 1--7 adapt Kudinov's drafts under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. This review regroups terms, changes notation and numbering, and condenses the numerical tables. The signer-state experiments are original to this review.}
 \end{document}
 
