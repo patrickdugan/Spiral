@@ -1,0 +1,181 @@
+{
+  "backup": {
+    "restores": [
+      {
+        "bytes": 5777,
+        "previous_store_present": true,
+        "slot": null,
+        "verified_under_original_key": true
+      },
+      {
+        "bytes": 5777,
+        "previous_store_present": false,
+        "slot": null,
+        "verified_under_original_key": true
+      }
+    ],
+    "stateful_before_backup_restore": 2
+  },
+  "concurrency": [
+    {
+      "clients": "threads",
+      "contention_observed": true,
+      "depth": 5,
+      "distinct_positions": 32,
+      "exhausted": true,
+      "overlaps": 0,
+      "rounds": 4,
+      "tree": "BXMSS",
+      "verified": 32,
+      "workers": 8
+    },
+    {
+      "clients": "processes",
+      "contention_observed": true,
+      "depth": 5,
+      "distinct_positions": 32,
+      "exhausted": true,
+      "overlaps": 0,
+      "rounds": 4,
+      "tree": "BXMSS",
+      "verified": 32,
+      "workers": 8
+    },
+    {
+      "clients": "threads",
+      "contention_observed": true,
+      "depth": 31,
+      "distinct_positions": 32,
+      "exhausted": true,
+      "overlaps": 0,
+      "rounds": 4,
+      "tree": "UXMSS",
+      "verified": 32,
+      "workers": 8
+    },
+    {
+      "clients": "processes",
+      "contention_observed": true,
+      "depth": 31,
+      "distinct_positions": 32,
+      "exhausted": true,
+      "overlaps": 0,
+      "rounds": 4,
+      "tree": "UXMSS",
+      "verified": 32,
+      "workers": 8
+    }
+  ],
+  "crashes": {
+    "cases": [
+      {
+        "after_kill": 0,
+        "after_retry": 1,
+        "delivered_before_kill": false,
+        "interrupted_slot": 0,
+        "killed_at": "staged",
+        "retry_slot": 0,
+        "retry_verified": true
+      },
+      {
+        "after_kill": 2,
+        "after_retry": 3,
+        "delivered_before_kill": false,
+        "interrupted_slot": 1,
+        "killed_at": "committed",
+        "retry_slot": 2,
+        "retry_verified": true
+      },
+      {
+        "after_kill": 4,
+        "after_retry": 5,
+        "delivered_before_kill": false,
+        "interrupted_slot": 3,
+        "killed_at": "inside_sign",
+        "retry_slot": 4,
+        "retry_verified": true
+      },
+      {
+        "after_kill": 6,
+        "after_retry": 7,
+        "delivered_before_kill": false,
+        "interrupted_slot": 5,
+        "killed_at": "computed",
+        "retry_slot": 6,
+        "retry_verified": true
+      },
+      {
+        "after_kill": 8,
+        "after_retry": 9,
+        "delivered_before_kill": true,
+        "interrupted_slot": 7,
+        "killed_at": "returned",
+        "retry_slot": 8,
+        "retry_verified": true
+      },
+      {
+        "after_kill": null,
+        "after_retry": null,
+        "delivered_before_kill": false,
+        "interrupted_slot": 9,
+        "killed_at": "committed",
+        "retry_slot": null,
+        "retry_verified": true
+      }
+    ],
+    "signals": 6,
+    "stateful_entries": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "environment": {
+    "os": "Linux",
+    "process_start_method": "spawn",
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "final_position": {
+    "exhausted": true,
+    "overlaps": 0,
+    "request_slots": [
+      1,
+      null
+    ],
+    "verified": 2
+  },
+  "reference_revision": "72c56c18557e030ac49fe7ade8ba054685540d03",
+  "reference_sha256": "cd481acc116bab3ada824498389e76735ca4a8f0beccfa7ee0fb8ab22228778a",
+  "storage": {
+    "cases": [
+      {
+        "case": "commit_denied",
+        "events": [
+          "staged"
+        ],
+        "outcome": "aborted"
+      },
+      {
+        "case": "wrong_key",
+        "events": [],
+        "outcome": "aborted"
+      },
+      {
+        "case": "missing_store",
+        "events": [],
+        "outcome": "aborted"
+      }
+    ],
+    "verified_after_denied_commit": 1
+  },
+  "test_sha256": {
+    "run.py": "5d2462f9d4adc3a113a5d1923f24bb6978bf277040a12734e7f4cd650a70a82a",
+    "signer_fixture.py": "3a04818956f166f0ab3e92f1e6ff5b318f0bccf28ebc296ec2a5208a8fc76c8e"
+  }
+}
