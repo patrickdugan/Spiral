@@ -1,0 +1,293 @@
+% Standalone source. Compile twice with pdfLaTeX (TeX Live).
+% Standard running heads are included. The edition distributed as a PDF
+% also uses a typeset margin layer, which is optional.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23.5mm,top=26mm,bottom=25mm,headheight=13pt,headsep=17pt,footskip=33pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=0.91]{helvet}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,tabularx,graphicx,eso-pic,fancyhdr}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{ink}{HTML}{1C2C39}
+\definecolor{navy}{HTML}{152F44}
+\definecolor{accent}{HTML}{076360}
+\definecolor{subtle}{HTML}{425B6A}
+\definecolor{linecolor}{HTML}{B4C7CA}
+\definecolor{shade}{HTML}{EAF3F2}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Mathematical bounds and conjectures in the SHRINCS security proof},
+  pdfsubject={A review of chosen-message unforgeability and its assumptions in the SHRINCS research drafts},
+  pdfauthor={OpenAI},pdfkeywords={SHRINCS, FXMSS, quantum random oracle model, hash-based signatures, EU-CMA}}
+\IfFileExists{shrincs-margins.pdf}{
+  \pagestyle{empty}
+  \AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[page=\thepage,width=\paperwidth,height=\paperheight]{shrincs-margins.pdf}}}
+}{
+  \pagestyle{fancy}\fancyhf{}
+  \fancyhead[L]{\sffamily\small\bfseries\color{accent}SHRINCS}
+  \fancyhead[R]{\sffamily\small\color{subtle}Post-quantum signatures}
+  \fancyfoot[L]{\sffamily\small\color{subtle}Mathematical review\quad 20 December 2026}
+  \fancyfoot[R]{\sffamily\color{accent}\bfseries\thepage}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{6pt}
+\setlength{\arrayrulewidth}{.45pt}
+\arrayrulecolor{linecolor}
+\setlength{\aboverulesep}{2pt}
+\setlength{\belowrulesep}{3pt}
+\setlength{\defaultaddspace}{5pt}
+\newcommand{\body}{\fontsize{11.25}{15.2}\selectfont
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}}
+\newcommand{\secstart}[2]{\clearpage\pdfbookmark[1]{#1. #2}{s#1}%
+ {\sffamily\bfseries\color{accent}\fontsize{19}{22}\selectfont #1\hspace{.52em}}%
+ {\fontsize{22.2}{25}\selectfont\color{navy}\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{12.5pt}{\sffamily\bfseries\fontsize{13.25}{15.4}\selectfont\color{accent}#1\par}\nobreak\vspace{-2.3pt}}
+\newcommand{\lead}[1]{{\bfseries\color{navy}#1}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{accent}\fontsize{9.1}{11}\selectfont\textls[90]{#1}}}
+\newcommand{\note}[1]{\par{\color{subtle}\fontsize{9.65}{12.75}\selectfont #1\par}}
+\newcommand{\thd}[1]{\textsf{\bfseries\color{navy}#1}}
+\newcommand{\tablefont}{\fontsize{10.25}{13.3}\selectfont}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\source}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\src}[2]{\hyperlink{ref#1}{[#1, #2]}}
+\newcommand{\sfc}{\mathrm{sf}}
+\newcommand{\slc}{\mathrm{sl}}
+\newcommand{\ds}{\mathrm{ds}}
+\newcommand{\cB}{B_{\mathrm C}}
+
+\newcommand{\adv}{\operatorname{Adv}}
+\newcommand{\succp}{\operatorname{Succ}}
+
+\newcommand{\ps}{p_{\mathrm{sum}}}
+\newcommand{\PrF}{P_{\mathrm{forge}}}
+\newcommand{\xm}{\xi^{\star}}
+\newcommand{\analysislink}[2]{\href{https://github.com/SHRINCS/Security-Analysis/blob/1507370cb408d53e527c4411de88079adf7f2972/#1}{#2}}
+\newcommand{\biplink}[1]{\href{https://github.com/SHRINCS/shrincs-bip/blob/72c56c18557e030ac49fe7ade8ba054685540d03/SHRINCS.md}{#1}}
+\newcommand{\paperref}[2]{\par\noindent\hangindent=20pt\hangafter=1\makebox[20pt][l]{\hypertarget{ref#1}{\textsf{\color{accent}\bfseries[#1]}}}#2\par}
+\begin{document}
+\color{ink}\body\raggedbottom
+\pdfbookmark[1]{1. Scope and findings}{s1}
+{\fontsize{26.5}{29.7}\selectfont\bfseries\color{navy}Mathematical bounds and conjectures\\in the SHRINCS security proof\par}
+\vspace{4pt}
+
+\tagline{ABSTRACT}\quad
+The SHRINCS security analysis bounds the probability that an adversary can sign a fresh message after requesting signatures on messages of its choice. The analysis has two stages. A reduction expresses that probability in terms of properties of the underlying hash functions. A numerical evaluation then assigns bounds to those properties. The distinction matters because the full reduction assumes one explicit conjecture, while the principal numerical estimates rely on three. For both example trees, the draft reports that the full bound reaches one at about \(2^{121.47}\) classical or \(2^{58.0}\) quantum hash queries. These figures describe the reach of a conditional proof. They give no estimate of actual forgery cost.\par
+
+\sub{1\quad Two ways to sign under one public key}
+SHRINCS combines two hash-based signature schemes. The stateful path, flexible XMSS (FXMSS), uses a fresh WOTS+C one-time key for each signature. The stateless path uses SLH-DSA with a project-specific parameter set. Either path can produce a valid signature. If the signer loses track of which one-time keys it has used, the specification requires it to use only the stateless path \src{2}{Overview and On Managing State}.
+
+This distinction separates two questions about reliability. \lead{Correctness} asks whether an honest signature verifies and how often signing can fail. \lead{Unforgeability} asks how likely an adversary is to produce a valid signature on a new message. A bound on one event does not give a bound on the other.
+
+\sub{Three conjectures in the full numerical result}
+{\tablefont
+\begin{tabularx}{\linewidth}{@{}L{.245\linewidth}Y L{.22\linewidth}@{}}
+\toprule
+\thd{Source in \source{1}}&\thd{Claim the calculation uses}&\thd{Where it enters}\\
+\midrule
+Conjecture 3.1 & Every allowed stateful digest, seed and address has an acceptable counter. & Stateful path and full reduction\\
+\addlinespace[6pt]
+Conjecture 4.1 & Access to the hash collection at disjoint addresses leaves the optimal advantage or success probability unchanged. & Both paths under Convention I\\
+\addlinespace[6pt]
+Table 6, SM-DSPR & A multi-target decision advantage obeys specific bounds independent of the number of targets. & Stateless and full numerical bounds\\
+\bottomrule
+\end{tabularx}\par}
+\note{The draft also models several functions as independent and places distributional conditions on public values. These premises have a different role from the three conjectures \src{1}{Assumption 4.1 and \S6}.}
+
+\lead{Scope.} The primary source is Kudinov's 18 November 2026 analysis \source{1}. The December specification \source{2} supplies signing rules. A later note \source{5} sharpens one proof step. Conjecture status here reflects what these versions establish. The project describes the analysis as a research draft awaiting further review \source{6}.
+
+
+\secstart{2}{The full unforgeability bound}
+\lead{The experiment.} In Definition 4.15 of \source{1}, the adversary chooses a valid FXMSS tree shape before key generation. It then receives the public key and adaptively requests signatures, choosing a path for each request. Write \(m=(\mathit{context},M)\) for the encoded message and \(\mathcal{Q}_s\) for all pairs submitted on either path. The event of interest is
+\begin{equation}
+   \PrF=\Pr\bigl[\operatorname{Verify}(pk,m^*,\sigma^*)=1
+                      \ \land\ m^*\notin\mathcal{Q}_s\bigr].
+\end{equation}
+This is existential unforgeability under chosen-message attack (EU-CMA). A second signature on a previously submitted pair falls outside the event. The stateful signing oracle uses each one-time position at most once.
+
+\sub{How the proof combines the two paths}
+Theorem 4.1 of \source{1} assumes counter completeness and models the hash functions as in Assumption 4.1. It compares a sequence of experiments, called games. Write \(p_i\) for the success probability in game \(i\). The proof bounds the changes between games until it reaches \(p_6=0\). Claim 6.3 groups the terms as follows.
+
+\lead{Up to game 3.} The inequality \(p_0-p_3\le T_0\) covers two pseudorandom function (PRF) replacements and a target-collision term for the randomized stateful message hash. The replacements account for generating secret values and message randomizers. The proof counts each once across both paths. With \(\xi\) hash evaluations, the draft bounds the two PRF terms together by \(2\xi/2^{128}\) classically and \(4\xi/2^{64}\) quantumly \src{1}{\S6.7}.
+
+\lead{From game 4 onward.} The proof bounds \(p_4\) by \(\Sigma=\Sigma_{\sfc}+\Sigma_{\slc}\). The first sum contains seven stateful hash terms. The second contains ten stateless terms, including the digest-coverage and decisional terms discussed in Section~5. The theorem specifies a query budget for each term.
+
+\sub{The shared change between games 3 and 4}
+The simulation assigns selected outputs to the stateful message hash. The proof bounds how much this reprogramming can affect the result. Let \(L\) be the stateful capacity, \(q_h\) the query limit per message hash, \(n=128\), and \(S=Lq_h+L(L-1)/2+1\). Claim 6.3 of \source{1} adds the domain-separation term \(\varepsilon_{\ds}\) once and obtains
+\begin{align}
+ \PrF^{\mathrm{classical}}&\le T_0+\varepsilon_{\ds}+\Sigma+q_h/2^n, \\
+ \PrF^{\mathrm{quantum}}&\le T_0+\varepsilon_{\ds}
+     +\min\left\{\Sigma+4\sqrt{S/2^n},\ 2\Sigma+32S/2^n\right\}.
+\end{align}
+The two quantum expressions bound the same event. The second uses \(p_3\le 2p_4+32S/2^n\), so the factor of two applies only to the later terms. In each line, \(T_0\) and \(\Sigma\) use the bounds for the corresponding model.
+\note{In the random oracle model (ROM), an oracle represents a random function with consistent answers. The quantum version (QROM) permits superposition queries. Signing requests are classical. The analysis requires almost-sure termination in every game \src{1}{Remarks 4.1, C.1 and C.2}.}
+
+
+\secstart{3}{A signing bound and a universal claim}
+A WOTS+C signature uses a string of 32 hexadecimal digits whose sum must equal 240. The signer varies a 16-bit counter until the grinding hash \(H_{\mathrm{grind}}\) produces such a string. Lemma 3.1(i) of \source{1} establishes that every signature returned by an honest execution verifies. A separate part of that lemma addresses whether the signer returns a signature at all.
+
+\sub{Counting admissible strings}
+For a uniform 128-bit output, let \(\ps\) be the probability of meeting the digit sum. Each factor of the generating function below represents one digit. Extracting the coefficient of \(x^{240}\) counts all admissible strings, so
+\begin{align}
+ \ps
+ &=2^{-128}[x^{240}](1+x+\cdots+x^{15})^{32} \notag\\
+ &=2^{-128}\sum_{j=0}^{15}(-1)^j\binom{32}{j}\binom{271-16j}{31}
+   \ \simeq\ 0.0152263 .
+\end{align}
+The second line follows from \((1+x+\cdots+x^{15})^{32}=(1-x^{16})^{32}(1-x)^{-32}\). This is a counting identity. Interpreting successive trials as independent uniform samples is the additional grinding heuristic in Assumption 3.1.
+
+\sub{Three probability statements with different scopes}
+Write \(f=(1-\ps)^{2^{16}}\). For a fixed seed, address and digest, the counter produces \(2^{16}\) distinct inputs. Under the heuristic, the probability that all trials fail satisfies
+\[
+  \log_2 f=65{,}536\log_2(1-\ps)\simeq-1450.696 .
+\]
+Lemmas 3.1 and 3.2 of \source{1} use a union bound to extend this calculation.
+
+{\tablefont
+\begin{tabularx}{\linewidth}{@{}L{.316\linewidth}Y l@{}}
+\toprule
+\thd{Event}&\thd{Probability space}&\thd{Upper bound}\\
+\midrule
+One stateful call fails & Independent uniform trial outputs & \(f<2^{-1450}\)\\
+\addlinespace[6pt]
+Some call fails in an honest execution & At most \(L\le 2^{64}\) stateful calls under the same heuristic & \(Lf<2^{-1386}\)\\
+\addlinespace[6pt]
+Some allowed input triple has no valid counter & One random choice of the entire ideal hash collection & \(2^{456} f<2^{-994}\)\\
+\bottomrule
+\end{tabularx}\par}
+The last row counts \(2^{128}\) seeds, at most \(2^{72}\) addresses and \(2^{256}\) digests. The union bound needs no independence between triples. The exponent \(456\) comes from adding the three input lengths.
+
+\sub{Conjecture 3.1 in the unforgeability proof}
+The draft assumes that \emph{for every} legal seed, address and digest, \emph{some} allowed counter succeeds for the specified function. Theorems 4.1 and 4.2 use that universal statement. Lemma 3.2 instead assigns a probability to a draw of the ideal function. Once the function is fixed, the universal statement has a definite truth value. The specification still defines a signing error for counter exhaustion \src{2}{On Signing Fallibility}.
+
+
+\secstart{4}{Independence and query accounting}
+The specification instantiates SHRINCS with SHA-256. The proof idealizes the resulting functions and separately specifies how to count calls to them. This distinction matters because a proof can require many more hash calls than the adversary makes.
+
+\sub{Assumption 4.1 models five independent objects}
+The five objects are the collection of tweakable hashes, the two message hashes, the function deriving secret elements and the combined function deriving message randomizers. A \emph{tweak} is a public address that identifies a hash's role or position in a tree. The model groups all the tweakable functions, including the counter hash, into one object.
+
+The public seed is uniform by key generation. The draft additionally treats the two public roots as independent uniform \(n\)-bit values. Under its distributional premises, the chance that the roots coincide is \(2^{-n}\). Ten further pairs of conditions each cost at most \(2^{-2n}\). A union bound gives the following estimate for the term in Theorem 4.1.
+\begin{equation}
+ \varepsilon_{\ds}\le 2^{-n}+10\cdot 2^{-2n}.
+\end{equation}
+This term accounts for the specified domain-separation events. It does not quantify the distance between SHA-256 and a collection of random functions. Assumption 4.1 abstracts away the internal hash calls \src{1}{Lemma 4.3 and \S4.4}.
+
+\sub{Conjecture 4.1 concerns an extra oracle}
+The reduction simulates signatures using classical calls to an auxiliary oracle at tweaks disjoint from the challenge tweaks. Fix a hash property, an evaluation budget \(\xi\), and a challenge limit \(p\). Let \(I_0\) be the maximum success probability or advantage in the stand-alone experiment. Let \(I_\lambda\) denote the same maximum with up to \(q_\lambda\) auxiliary calls. Conjecture 4.1 asserts \(I_\lambda=I_0\) for the specified concrete collection.
+
+Ignoring the extra oracle gives \(I_\lambda\ge I_0\). For an \emph{ideal} collection of independent random functions, Lemma 4.1 proves the following upper bounds on the difference. Here \(D=2^{128}\) is the public parameter space size, and \(\xi_1\) counts first-stage evaluations.
+\begin{equation}
+0\le I_\lambda-I_0\le
+\begin{cases}
+2\xi/D & \text{classical evaluations},\\
+2\xi_1/\sqrt D & \text{quantum evaluations, success probabilities},\\
+4\xi_1/\sqrt D & \text{quantum evaluations, SM-UD and SM-DSPR}.
+\end{cases}
+\end{equation}
+
+\sub{Why a separate convention matters}
+Let \(u\) count the reduction's own additional evaluations. \lead{Convention I} invokes the conjecture and uses \(q=\xi+u\) in a stand-alone bound. \lead{Convention M} charges \(q=\xi+u+q_\lambda\), dispensing with this conjecture. Section 6.8 of \source{1} compares them for classical queries. In an affine bound the extra work changes only the constant term.
+\note{The conjecture covers the collection properties of Definition 4.12. Lemma 4.2 treats the separately modeled message hashes. The two conventions appear in \src{1}{Definition 5.1}.}
+
+
+\secstart{5}{Multi-target hash bounds}
+One public hash function serves many addresses. Write \(p\) for the number of classical challenges and \(q\) for the number of evaluations of the function in a particular experiment. In this section \(\mathcal M\) and \(\mathcal N\) are its input and output spaces for a fixed parameter and tweak. The results below concern ideal random functions.
+
+\sub{Two bounds with proofs in the quantum model}
+Single-function multi-target undetectability (SM-UD) measures how well one can distinguish images of hidden uniform inputs from uniform outputs. Multi-target preimage resistance (SM-PRE) concerns the probability of producing a preimage for a challenge. For bit-string outputs and quantum queries by bitwise XOR, Kudinov gives \src{3}{Theorem 9 and Corollary 12}
+\begin{align}
+ \adv_{\mathrm{SM\text{-}UD}} &\le \frac{4q^2}{|\mathcal M|},\\
+ \succp_{\mathrm{SM\text{-}PRE}} &\le
+    \frac{8(q+1)^2}{|\mathcal N|}+\frac{4(q+1)^2}{|\mathcal M|}.
+\end{align}
+The second summand in (8) is (7) with one extra verification query. These bounds hold uniformly over the allowed target counts. The distinction between advantage and success probability is important for the next property.
+
+\sub{The multi-target decision conjecture}
+Single-function multi-target decisional second-preimage resistance (SM-DSPR) asks whether a selected input \(x\) shares its output with a different input at the same tweak. The experiment reveals the public parameter after the challenge phase. In Definition 4.10 of \source{1}, \(s\) is the probability of a correct answer and \(b\) the probability that the answer is yes for the selected target. The advantage is \(\max\{0,s-b\}\).
+
+For length-preserving functions, Table 6 of \source{1} \lead{conjectures} that the classical (C) and quantum (Q) advantages satisfy
+\begin{equation}
+ \adv_{\mathrm{SM\text{-}DSPR}}^{\mathrm C}\ \le\ \frac{2q+1}{|\mathcal N|},
+ \qquad
+ \adv_{\mathrm{SM\text{-}DSPR}}^{\mathrm Q}\ \le\ \frac{32(q+1)^2}{|\mathcal N|}.
+\end{equation}
+Theorem 4.1 retains a symbolic SM-DSPR term for FORS, the few-time signature scheme on the stateless path. Claim 6.4 substitutes (9). The single-target result discussed in \src{1}{\S7} does not establish these estimates uniformly in \(p\).
+
+\sub{A separate result for the stateless digest}
+Interleaved target-subset resilience (ITSR) bounds the chance that previous digests cover all positions selected by a fresh digest. The classical bound is \((q+1)\Gamma+P(q,p)\). Here \(\Gamma\) is the coverage probability for independent uniform digests, and \(P\) accounts for later challenges that coincide with earlier queries. For \(p=2^{40}\), the draft gives \(\Gamma_{45,10,2^{13}}(p)\le 2^{-130.23}\). The indices denote total hypertree height, number of FORS trees and leaves per FORS tree. For the classical bound see \src{4}{Theorem~2} and \src{1}{Theorem~F.1}. The quantum bound is \src{1}{Theorem~F.3}.
+
+
+\secstart{6}{Reading the numerical bounds}
+Let \(B(\xi)\) denote an upper bound on \(\PrF\) as a function of the adversary's own hash evaluations. The November draft counts up to \(2^{40}\) stateless signatures and all \(L\) stateful positions. The two examples use a balanced tree of depth 20 (\(L=2^{20}\)) and an unbalanced tree of depth 255 (\(L=256\)). Convention I includes the applicable verification costs \src{1}{\S6.3}.
+
+\sub{Classical and quantum expressions}
+With \(\Gamma\) and \(P\) from Section~5 at the stated parameters, Claim 6.4 of \source{1} gives the full classical bound \(\PrF^{\mathrm{classical}}\le\cB(\xi)\), where
+\begin{equation}
+ \cB(\xi)=\frac{92\xi+112115}{2^{128}}
+       +(\xi+2)\Gamma+P(\xi+1,2^{40})+\frac{\xi+12}{2^{256}} .
+\end{equation}
+The coefficient 92 explains the scale of the first term. Writing \(92\xi/2^{128}=\xi/2^Y\) gives \(Y=128-\log_2 92\simeq121.4764\). The table below uses the complete expression.
+
+For either example tree, the draft gives the following rounded quantum upper bounds. Write \(b=52,\ a=42.06\) for the balanced tree and \(b=58,\ a=43.99\) for the unbalanced tree. Define \(\nu_f(\xi)=16f(\xi+2)^2\Gamma+[16(\xi+2)^2+10]/2^{256}\). Then \(\PrF^{\mathrm{quantum}}\le\min\{B_1,B_2\}\), where
+\begin{align}
+ B_1(\xi)&=\frac{\xi^2}{2^{118.83}}+\frac{\xi}{2^{58.24}}+
+        \frac{\sqrt{\xi}}{2^b}+2^{-a}+\nu_1(\xi),\\
+ B_2(\xi)&=\frac{\xi^2}{2^{117.83}}+\frac{\xi}{2^{57.29}}+
+        2^{-42.99}+\nu_2(\xi).
+\end{align}
+
+\sub{What it means for a bound to reach one}
+Let \(\xm\) be the query count at which the bound reaches one. Each row gives \(\log_2 \xm\) and \(\log_2 B(0)\). The latter retains signing and simulation terms even when the adversary makes no hash evaluations of its own.
+\par{\tablefont\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{YY*{4}{>{\raggedleft\arraybackslash}p{.133\linewidth}}}
+\toprule
+ & &\multicolumn{2}{c}{\thd{Classical}}&\multicolumn{2}{c}{\thd{Quantum minimum}}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+\thd{Scope}&\thd{Shape}&\(\log_2\xm\)&\(\log_2 B(0)\)&\(\log_2\xm\)&\(\log_2 B(0)\)\\
+\midrule
+Stateless & None &122.23&\(-111.4\)&58.5&\(-43.9\)\\
+Stateful & BXMSS-20 &122.75&\(-114.2\)&59.2&\(-82.9\)\\
+Stateful & UXMSS-256 &122.75&\(-114.2\)&59.2&\(-101.3\)\\
+\rowcolor{shade}\textbf{Full scheme} & BXMSS-20 &\textbf{121.47}&\(-111.2\)&\textbf{58.0}&\(-42.9\)\\
+\rowcolor{shade}\textbf{Full scheme} & UXMSS-256 &\textbf{121.47}&\(-111.2\)&\textbf{58.0}&\(-43.9\)\\
+\bottomrule
+\end{tabularx}\par}
+\note{Adapted from \src{1}{Table 5, pp.~75--76}. The source rounds the threshold logarithms down and the zero-query logarithms up. The quantum column takes the pointwise minimum of the available bounds.}
+
+At \(\xm\) the inequality says only that a probability is at most one. The table gives neither an achievable success probability nor an estimate of hardware cost. The specification separately states design targets of 128 classical bits and 64 quantum bits \src{2}{Abstract}.
+
+
+\secstart{7}{The December refinement}
+The November proof counts earlier calls when bounding the effect of reprogramming the stateful message oracle. In the 8 December note, Kudinov observes that every stateful message-hash input includes the signing leaf's identifier. Using each leaf only once makes those inputs pairwise distinct \src{5}{Corollary 4 and Remark 10}.
+
+Let \(r_0,r_1\) be the probabilities that the reduction outputs one in the two oracle experiments of the note. Suppose a halting reduction forwards at most \(q\) queries, makes at most \(R\) genuine reprogramming calls on distinct inputs, and obeys the note's padding and final verification conditions. With \(N_R\) possible randomizers, the note gives
+\begin{equation}
+ |r_0-r_1|\le 2\sqrt{Rq/N_R},\qquad
+ r_0\le 2r_1+8Rq/N_R.
+\end{equation}
+For the stateful example \(R=L\) and \(N_R=2^{128}\). The new expressions depend on \(Lq\), so the term \(L(L-1)/2\) in the November count \(S\) disappears from this particular step. The change concerns the simulation of distinct inputs. Section~6 retains the November figures as published.
+
+\sub{Conclusion}
+The three conjectures play different logical roles. Counter completeness is a premise of the full unforgeability theorem. The collection conjecture justifies one way of counting queries. The multi-target SM-DSPR conjecture supplies a numerical value for a term that the theorem leaves symbolic. The December refinement of the simulation bound leaves all three premises in place for the cited numerical result. Applying any of the numerical conclusions to a signer also presupposes the hash model and correct one-time state management.
+
+\sub{Sources and versions}
+{\fontsize{9.95}{12.7}\selectfont\setlength{\parskip}{5pt}
+\paperref{1}{Mikhail Kudinov. \analysislink{SHRINCS-Security-Analysis.pdf}{\emph{SHRINCS: Shrunken SPHINCS+\,---\,Security analysis}}. Draft, 18 November 2026. Especially pp.~28--31, 38, 41--48, 75--86 and 117--120.}
+\paperref{2}{conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Jonas Nick and remix7531. \biplink{\emph{SHRINCS: A Compact Hash-Based Signature Scheme}}. Draft BIP 363, v0.2.0, revision \textsf{72c56c1}, 18~Dec.~2026.}
+\paperref{3}{Mikhail Kudinov. \analysislink{Undetectability.pdf}{\emph{A quadratic quantum bound for multi-target undetectability of tweakable hash functions}}. Draft, 18 November 2026, pp.~12--13.}
+\paperref{4}{Mikhail Kudinov. \analysislink{ITSR-Classical.pdf}{\emph{Interleaved target subset resilience without reprogramming --- classical bounds with exact constants}}. Draft, 18 November 2026, Theorem 2, p.~9.}
+\paperref{5}{Mikhail Kudinov. \analysislink{Reprogramming-Techniques.pdf}{\emph{Note on reprogramming techniques with application to hash-based signatures}}. Draft, 8 December 2026, pp.~26--28.}
+\paperref{6}{Mikhail Kudinov. \analysislink{README.md}{\emph{SHRINCS Security Analysis}}. Repository overview, review status and license. References [1] and [3]--[6] use repository revision \textsf{1507370}, 8~Dec.~2026.}
+}
+\note{Equations and tables adapt Kudinov's drafts under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. This review regroups terms, changes notation and numbering, and condenses the numerical tables. Linked titles open the cited revisions.}
+\end{document}
+
